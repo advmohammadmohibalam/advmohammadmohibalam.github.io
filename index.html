@@ -25,7 +25,7 @@
             background-color: var(--bg);
             color: var(--text);
             line-height: 1.6;
-            padding-bottom: 76px; /* Space for sticky bottom bar */
+            padding-bottom: 76px;
         }
 
         /* Bar Council Disclaimer Modal */
@@ -116,12 +116,21 @@
             color: var(--black);
         }
         .logo-wrap {
-            width: 88px;
-            height: 88px;
-            margin: 0 auto 14px;
+            width: 128px;
+            height: 128px;
+            margin: 0 auto 16px;
             display: flex;
             align-items: center;
             justify-content: center;
+            border-radius: 50%;
+            overflow: hidden;
+            background: var(--black);
+        }
+        .logo-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
         }
         .badge {
             display: inline-block;
@@ -326,20 +335,9 @@
             <button class="lang-btn" id="lang-toggle" onclick="toggleLanguage()">🌐 हिंदी में देखें</button>
         </div>
 
-        <!-- Custom Black & White MMA Advocate Band Monogram SVG -->
+        <!-- Custom Black & White Advocate Emblem Logo -->
         <div class="logo-wrap">
-            <svg width="84" height="84" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <!-- Collar Knot (A) -->
-                <polygon points="40,14 80,14 92,30 74,48 46,48 28,30" stroke="#FFFFFF" stroke-width="5" fill="none" stroke-linejoin="round"/>
-                <line x1="42" y1="24" x2="78" y2="24" stroke="#FFFFFF" stroke-width="4"/>
-                <polygon points="52,32 68,32 60,42" fill="#FFFFFF"/>
-                <!-- Left M & Band -->
-                <polyline points="22,86 32,52 46,68 54,48 44,104 28,94 36,68" stroke="#FFFFFF" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-                <!-- Right M & Band -->
-                <polyline points="98,86 88,52 74,68 66,48 76,104 92,94 84,68" stroke="#FFFFFF" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-                <!-- Center A Bridge -->
-                <polyline points="48,74 60,84 72,74" stroke="#FFFFFF" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
+            <img src="logo.png" alt="Adv. Mohammad Mohib Alam Logo">
         </div>
 
         <div class="badge" data-en="⚖️ Advocate & Legal Practitioner" data-hi="⚖️ अधिवक्ता एवं विधि व्यवसायी">⚖️ Advocate &amp; Legal Practitioner</div>

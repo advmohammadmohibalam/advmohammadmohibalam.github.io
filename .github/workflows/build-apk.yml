@@ -3,6 +3,10 @@ name: Build Android APK
 on:
   push:
     branches: [ main ]
+    paths:
+      - '.github/workflows/build-apk.yml'
+      - 'icon.png'
+      - 'package.json'
   workflow_dispatch:
 
 permissions:
@@ -26,13 +30,23 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Prepare Web Folder & Capacitor
+      - name: Prepare Web Folder & Capacitor Live URL
         run: |
           mkdir -p www assets
           cp index.html www/index.html
-          if [ -f logo.png ]; then cp logo.png www/logo.png; fi
           npm install
           npx cap init "Adv Md Mohib Alam" "com.advmdmohibalam.app" --web-dir=www
+          cat << 'EOF' > capacitor.config.json
+          {
+            "appId": "com.advmdmohibalam.app",
+            "appName": "Adv Md Mohib Alam",
+            "webDir": "www",
+            "server": {
+              "url": "https://advmohammadmohibalam.github.io/",
+              "cleartext": true
+            }
+          }
+          EOF
           npx cap add android
           if [ -f icon.png ]; then
             cp icon.png assets/icon.png

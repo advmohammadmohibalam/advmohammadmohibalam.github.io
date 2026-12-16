@@ -11,7 +11,6 @@
         :root {
             --black: #000000;
             --white: #ffffff;
-            --dark-gray: #111111;
             --border-gray: #e2e8f0;
             --bg: #f8fafc;
             --text: #111827;
@@ -22,12 +21,13 @@
             padding: 0;
             box-sizing: border-box;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
         }
         body {
             background-color: var(--bg);
             color: var(--text);
-            line-height: 1.6;
-            padding-bottom: 125px;
+            line-height: 1.55;
+            padding-bottom: 130px;
         }
 
         /* Bar Council Disclaimer Modal */
@@ -41,25 +41,28 @@
             z-index: 9999;
             padding: 18px;
         }
+        #disclaimer-modal.hidden {
+            display: none !important;
+            pointer-events: none !important;
+        }
         .modal-box {
             background: var(--white);
             max-width: 540px;
             width: 100%;
             border-radius: 12px;
-            padding: 24px;
+            padding: 22px;
             border: 2px solid var(--black);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
         }
         .modal-box h2 {
-            font-size: 1.15rem;
-            margin-bottom: 12px;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
             border-bottom: 1.5px solid var(--black);
             padding-bottom: 8px;
         }
         .modal-box p {
-            font-size: 0.88rem;
+            font-size: 0.86rem;
             color: #374151;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
         .modal-btn {
             width: 100%;
@@ -69,43 +72,45 @@
             border: none;
             border-radius: 8px;
             font-size: 0.95rem;
-            font-weight: 600;
+            font-weight: 700;
             cursor: pointer;
             margin-top: 6px;
         }
 
-        /* Header */
+        /* Compact Side-by-Side Header (Logo Left, Name Middle, Lang Button Right) */
         header {
             background: var(--black);
             color: var(--white);
-            padding: 24px 16px 22px;
-            text-align: center;
-            position: relative;
+            padding: 14px 14px;
+            border-bottom: 1px solid #222222;
         }
-        .lang-btn {
-            position: absolute;
-            top: 14px;
-            right: 14px;
-            background: var(--white);
-            color: var(--black);
-            border: none;
-            padding: 6px 12px;
-            border-radius: 6px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            cursor: pointer;
+        .header-inner {
+            max-width: 760px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            min-width: 0;
+            flex: 1;
         }
         .logo-wrap {
-            width: 74px;
-            height: 74px;
-            margin: 0 auto 12px;
+            width: 52px;
+            height: 52px;
+            min-width: 52px;
             border-radius: 50%;
             background: var(--white);
-            padding: 4px;
+            padding: 3px;
             display: flex;
             align-items: center;
             justify-content: center;
             overflow: hidden;
+            border: 1.5px solid var(--white);
         }
         .logo-wrap img {
             width: 100%;
@@ -113,38 +118,48 @@
             object-fit: contain;
             border-radius: 50%;
         }
-        .badge {
-            display: inline-block;
-            font-size: 0.76rem;
-            background: rgba(255,255,255,0.14);
-            padding: 4px 10px;
-            border-radius: 20px;
-            margin-bottom: 6px;
+        .header-text {
+            text-align: left;
+            min-width: 0;
         }
-        header h1 {
-            font-size: 1.45rem;
+        .header-text h1 {
+            font-size: 1.06rem;
             font-weight: 700;
-            letter-spacing: 0.3px;
+            line-height: 1.25;
+            color: var(--white);
         }
         .subtitle {
-            font-size: 0.9rem;
+            font-size: 0.78rem;
             color: #d1d5db;
             margin-top: 2px;
+            line-height: 1.25;
         }
         .enrol-tag {
             display: inline-block;
-            margin-top: 8px;
-            font-size: 0.8rem;
-            border: 1px solid rgba(255,255,255,0.45);
-            padding: 3px 10px;
+            margin-top: 4px;
+            font-size: 0.72rem;
+            color: #e5e7eb;
+            background: rgba(255,255,255,0.12);
+            padding: 2px 7px;
+            border-radius: 4px;
+        }
+        .lang-btn {
+            background: var(--white);
+            color: var(--black);
+            border: none;
+            padding: 6px 10px;
             border-radius: 6px;
-            color: #f3f4f6;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            flex-shrink: 0;
         }
 
         /* Main Container & Cards */
         .container {
             max-width: 760px;
-            margin: 16px auto;
+            margin: 14px auto;
             padding: 0 14px;
         }
         .tab-panel {
@@ -157,20 +172,75 @@
             background: var(--white);
             border: 1px solid var(--border-gray);
             border-radius: 12px;
-            padding: 18px;
-            margin-bottom: 14px;
+            padding: 16px 18px;
+            margin-bottom: 12px;
             box-shadow: 0 2px 6px rgba(0,0,0,0.03);
         }
         .card h2 {
-            font-size: 1.05rem;
+            font-size: 1.02rem;
             color: var(--black);
             border-bottom: 1.5px solid var(--black);
             padding-bottom: 8px;
             margin-bottom: 12px;
         }
+
+        /* Accordion Cards (Tap to Open / Close) */
+        .accordion-card {
+            padding: 0;
+            overflow: hidden;
+            border: 1.5px solid var(--black);
+        }
+        .accordion-header {
+            width: 100%;
+            background: var(--white);
+            color: var(--black);
+            border: none;
+            padding: 15px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-align: left;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 700;
+        }
+        .accordion-header:active {
+            background: #f1f5f9;
+        }
+        .acc-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .acc-hint {
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: var(--muted);
+            background: #f1f5f9;
+            padding: 3px 8px;
+            border-radius: 6px;
+        }
+        .acc-arrow {
+            font-size: 0.85rem;
+            transition: transform 0.25s ease;
+        }
+        .accordion-card.open .acc-arrow {
+            transform: rotate(180deg);
+        }
+        .accordion-body {
+            display: none;
+            padding: 14px 18px 18px;
+            border-top: 1px solid #e5e7eb;
+            background: #ffffff;
+        }
+        .accordion-card.open .accordion-body {
+            display: block;
+        }
+
+        /* Info Grid & Practice List */
         .info-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
             gap: 10px;
         }
         .info-item {
@@ -181,11 +251,11 @@
         }
         .info-item span {
             display: block;
-            font-size: 0.76rem;
+            font-size: 0.75rem;
             color: var(--muted);
         }
         .info-item strong {
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             color: var(--black);
         }
         .practice-list {
@@ -201,11 +271,11 @@
         }
         .practice-list li strong {
             display: block;
-            font-size: 0.94rem;
+            font-size: 0.92rem;
             color: var(--black);
         }
         .practice-list li p {
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             color: var(--muted);
             margin-top: 2px;
         }
@@ -225,19 +295,18 @@
             border: 1.5px solid var(--black);
             border-radius: 10px;
             text-decoration: none;
-            transition: background 0.2s, color 0.2s;
         }
-        .portal-card-btn:hover {
+        .portal-card-btn:active {
             background: var(--black);
             color: var(--white);
         }
         .portal-card-btn strong {
             display: block;
-            font-size: 0.96rem;
+            font-size: 0.95rem;
         }
         .portal-card-btn small {
             display: block;
-            font-size: 0.8rem;
+            font-size: 0.79rem;
             opacity: 0.8;
             margin-top: 2px;
         }
@@ -251,18 +320,18 @@
             background: var(--black);
             color: var(--white);
             border-radius: 12px;
-            padding: 18px;
-            margin-bottom: 14px;
+            padding: 16px;
+            margin-bottom: 12px;
             text-align: center;
         }
         .app-download-card h2 {
-            font-size: 1.05rem;
+            font-size: 1rem;
             margin-bottom: 6px;
         }
         .app-download-card p {
-            font-size: 0.84rem;
+            font-size: 0.82rem;
             color: #d1d5db;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
         .download-apk-btn {
             display: inline-block;
@@ -270,22 +339,22 @@
             color: var(--black);
             text-decoration: none;
             font-weight: 700;
-            font-size: 0.92rem;
-            padding: 11px 20px;
+            font-size: 0.9rem;
+            padding: 10px 18px;
             border-radius: 8px;
         }
 
         /* Footer */
         footer {
             max-width: 760px;
-            margin: 10px auto 20px;
+            margin: 8px auto 16px;
             padding: 0 14px;
             text-align: center;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             color: var(--muted);
         }
         footer p {
-            margin-bottom: 6px;
+            margin-bottom: 5px;
         }
 
         /* Fixed Bottom Navigation + Contact Bar */
@@ -361,91 +430,116 @@
                data-hi="2. उपयोगकर्ता स्वयं की जानकारी के लिए अधिवक्ता का सामान्य परिचय तथा आधिकारिक न्यायालय/राजस्व पोर्टल लिंक देखना चाहता है।">
                 2. The user wishes to gain basic informational details about the practitioner and access official court/land portals for personal reference.
             </p>
-            <button class="modal-btn" onclick="acceptDisclaimer()" data-en="I Agree & Enter Portal" data-hi="मैं सहमत हूँ — पोर्टल खोलें">I Agree & Enter Portal</button>
+            <button type="button" class="modal-btn" onclick="acceptDisclaimer()" data-en="I Agree & Enter Portal" data-hi="मैं सहमत हूँ — पोर्टल खोलें">I Agree & Enter Portal</button>
         </div>
     </div>
 
-    <!-- Header -->
+    <!-- Compact Header: Logo on Left, Name & Court in Front, Language Toggle on Right -->
     <header>
-        <button class="lang-btn" id="lang-toggle" onclick="toggleLanguage()">हिंदी</button>
-        <div class="logo-wrap">
-            <img src="logo.png" alt="Adv. Mohammad Mohib Alam Logo">
+        <div class="header-inner">
+            <div class="header-left">
+                <div class="logo-wrap">
+                    <img src="logo.png" alt="Adv. Mohammad Mohib Alam Logo">
+                </div>
+                <div class="header-text">
+                    <h1 data-en="Adv. Mohammad Mohib Alam" data-hi="अधिवक्ता मोहम्मद मोहिब आलम">Adv. Mohammad Mohib Alam</h1>
+                    <p class="subtitle" data-en="District & Sessions Court, Varanasi" data-hi="जनपद एवं सत्र न्यायालय, वाराणसी">District & Sessions Court, Varanasi</p>
+                    <span class="enrol-tag" data-en="Enrolment No: UP44367/26" data-hi="पंजीकरण सं.: UP44367/26">Enrolment No: UP44367/26</span>
+                </div>
+            </div>
+            <button type="button" class="lang-btn" id="lang-toggle" onclick="toggleLanguage()">हिंदी</button>
         </div>
-        <div class="badge" data-en="⚖️ Advocate & Legal Practitioner" data-hi="⚖️ अधिवक्ता एवं विधि व्यवसायी">⚖️ Advocate & Legal Practitioner</div>
-        <h1 data-en="Adv. Mohammad Mohib Alam" data-hi="अधिवक्ता मोहम्मद मोहिब आलम">Adv. Mohammad Mohib Alam</h1>
-        <p class="subtitle" data-en="District & Sessions Court, Varanasi, Uttar Pradesh" data-hi="जनपद एवं सत्र न्यायालय, वाराणसी, उत्तर प्रदेश">District & Sessions Court, Varanasi, Uttar Pradesh</p>
-        <div class="enrol-tag" data-en="Bar Council of U.P. Enrolment No.: UP44367/26" data-hi="बार काउंसिल ऑफ यू.पी. पंजीकरण संख्या: UP44367/26">Bar Council of U.P. Enrolment No.: UP44367/26</div>
     </header>
 
     <!-- MAIN CONTENT -->
     <div class="container">
 
-        <!-- TAB 1: PROFILE & PRACTICE -->
+        <!-- TAB 1: HOME (PROFILE & PRACTICE) -->
         <div id="tab-profile" class="tab-panel active">
-            <section class="card">
-                <h2 data-en="🏛️ Professional Profile" data-hi="🏛️ व्यावसायिक परिचय">🏛️ Professional Profile</h2>
-                <p style="font-size: 0.92rem; color: #374151; margin-bottom: 14px;"
-                   data-en="Practicing Advocate enrolled with the Bar Council of Uttar Pradesh, appearing before the District & Sessions Court Varanasi, Revenue Courts, and Civil Courts."
-                   data-hi="बार काउंसिल ऑफ उत्तर प्रदेश में पंजीकृत अधिवक्ता, जो जनपद एवं सत्र न्यायालय वाराणसी, दीवानी न्यायालयों और राजस्व न्यायालयों में विधि व्यवसाय करते हैं।">
-                    Practicing Advocate enrolled with the Bar Council of Uttar Pradesh, appearing before the District & Sessions Court Varanasi, Revenue Courts, and Civil Courts.
-                </p>
-                <div class="info-grid">
-                    <div class="info-item">
-                        <span data-en="Enrolment Number" data-hi="पंजीकरण संख्या">Enrolment Number</span>
-                        <strong>UP44367/26 (Bar Council of U.P.)</strong>
-                    </div>
-                    <div class="info-item">
-                        <span data-en="Primary Court" data-hi="मुख्य न्यायालय">Primary Court</span>
-                        <strong data-en="District & Sessions Court, Varanasi" data-hi="जनपद एवं सत्र न्यायालय, वाराणसी">District & Sessions Court, Varanasi</strong>
-                    </div>
-                    <div class="info-item">
-                        <span data-en="Practice Location" data-hi="कार्यक्षेत्र">Practice Location</span>
-                        <strong data-en="Varanasi & Chandauli (U.P.)" data-hi="वाराणसी एवं चंदौली (उ.प्र.)">Varanasi & Chandauli (U.P.)</strong>
-                    </div>
-                    <div class="info-item">
-                        <span data-en="Languages" data-hi="भाषाएँ">Languages</span>
-                        <strong data-en="English, Hindi, Urdu" data-hi="हिंदी, अंग्रेजी, उर्दू">English, Hindi, Urdu</strong>
+
+            <!-- Accordion 1: Professional Profile (Hidden by default, Tap to Open) -->
+            <section class="card accordion-card" id="acc-profile">
+                <button type="button" class="accordion-header" onclick="toggleAccordion('acc-profile')">
+                    <span data-en="🏛️ Professional Profile" data-hi="🏛️ व्यावसायिक परिचय">🏛️ Professional Profile</span>
+                    <span class="acc-meta">
+                        <span class="acc-hint" data-en="Tap to view" data-hi="विवरण देखें">Tap to view</span>
+                        <span class="acc-arrow">▼</span>
+                    </span>
+                </button>
+                <div class="accordion-body">
+                    <p style="font-size: 0.9rem; color: #374151; margin-bottom: 12px;"
+                       data-en="Practicing Advocate enrolled with the Bar Council of Uttar Pradesh, appearing before the District & Sessions Court Varanasi, Revenue Courts, and Civil Courts."
+                       data-hi="बार काउंसिल ऑफ उत्तर प्रदेश में पंजीकृत अधिवक्ता, जो जनपद एवं सत्र न्यायालय वाराणसी, दीवानी न्यायालयों और राजस्व न्यायालयों में विधि व्यवसाय करते हैं।">
+                        Practicing Advocate enrolled with the Bar Council of Uttar Pradesh, appearing before the District & Sessions Court Varanasi, Revenue Courts, and Civil Courts.
+                    </p>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span data-en="Enrolment Number" data-hi="पंजीकरण संख्या">Enrolment Number</span>
+                            <strong>UP44367/26 (Bar Council of U.P.)</strong>
+                        </div>
+                        <div class="info-item">
+                            <span data-en="Primary Court" data-hi="मुख्य न्यायालय">Primary Court</span>
+                            <strong data-en="District & Sessions Court, Varanasi" data-hi="जनपद एवं सत्र न्यायालय, वाराणसी">District & Sessions Court, Varanasi</strong>
+                        </div>
+                        <div class="info-item">
+                            <span data-en="Practice Location" data-hi="कार्यक्षेत्र">Practice Location</span>
+                            <strong data-en="Varanasi & Chandauli (U.P.)" data-hi="वाराणसी एवं चंदौली (उ.प्र.)">Varanasi & Chandauli (U.P.)</strong>
+                        </div>
+                        <div class="info-item">
+                            <span data-en="Languages" data-hi="भाषाएँ">Languages</span>
+                            <strong data-en="English, Hindi, Urdu" data-hi="हिंदी, अंग्रेजी, उर्दू">English, Hindi, Urdu</strong>
+                        </div>
                     </div>
                 </div>
             </section>
 
-            <section class="card">
-                <h2 data-en="⚖️ Areas of Practice" data-hi="⚖️ कार्य के प्रमुख क्षेत्र">⚖️ Areas of Practice</h2>
-                <ul class="practice-list">
-                    <li>
-                        <strong data-en="Civil Litigation" data-hi="दीवानी मामले (Civil Litigation)">Civil Litigation</strong>
-                        <p data-en="Property disputes, injunction suits, recovery suits, declaration, and civil appeals."
-                           data-hi="संपत्ति विवाद, निषेधाज्ञा (Stay/Injunction), वसूली वाद, घोषणात्मक वाद एवं दीवानी अपील।">
-                            Property disputes, injunction suits, recovery suits, declaration, and civil appeals.
-                        </p>
-                    </li>
-                    <li>
-                        <strong data-en="Revenue & Land Matters" data-hi="राजस्व एवं भूमि विवाद (Revenue Matters)">Revenue & Land Matters</strong>
-                        <p data-en="Mutation (Dakhil-Kharij), demarcation, partition suits, and U.P. Revenue Code matters."
-                           data-hi="दाखिल-खारिज, पैमाइश, बंटवारा वाद एवं उ.प्र. राजस्व संहिता से जुड़े मामले।">
-                            Mutation (Dakhil-Kharij), demarcation, partition suits, and U.P. Revenue Code matters.
-                        </p>
-                    </li>
-                    <li>
-                        <strong data-en="Criminal & Bail Matters" data-hi="फौजदारी एवं जमानत मामले">Criminal & Bail Matters</strong>
-                        <p data-en="Regular & anticipatory bail applications, Section 138 NI Act (Cheque Bounce), and trial defense."
-                           data-hi="नियमित एवं अग्रिम जमानत याचिकाएं, धारा 138 एन.आई. एक्ट (चेक बाउंस) एवं विचारण।">
-                            Regular & anticipatory bail applications, Section 138 NI Act (Cheque Bounce), and trial defense.
-                        </p>
-                    </li>
-                    <li>
-                        <strong data-en="Family & Matrimonial Law" data-hi="पारिवारिक एवं वैवाहिक मामले">Family & Matrimonial Law</strong>
-                        <p data-en="Maintenance (Section 144 BNSS / 125 CrPC), matrimonial disputes, and succession certificates."
-                           data-hi="भरण-पोषण, वैवाहिक विवाद एवं उत्तराधिकार प्रमाण पत्र संबंधी मामले।">
-                            Maintenance (Section 144 BNSS / 125 CrPC), matrimonial disputes, and succession certificates.
-                        </p>
-                    </li>
-                </ul>
+            <!-- Accordion 2: Areas of Practice (Hidden by default, Tap to Open) -->
+            <section class="card accordion-card" id="acc-practice">
+                <button type="button" class="accordion-header" onclick="toggleAccordion('acc-practice')">
+                    <span data-en="⚖️ Areas of Practice" data-hi="⚖️ कार्य के प्रमुख क्षेत्र">⚖️ Areas of Practice</span>
+                    <span class="acc-meta">
+                        <span class="acc-hint" data-en="Tap to view" data-hi="विवरण देखें">Tap to view</span>
+                        <span class="acc-arrow">▼</span>
+                    </span>
+                </button>
+                <div class="accordion-body">
+                    <ul class="practice-list">
+                        <li>
+                            <strong data-en="Civil Litigation" data-hi="दीवानी मामले">Civil Litigation</strong>
+                            <p data-en="Property disputes, injunction suits, recovery suits, declaration, and civil appeals."
+                               data-hi="संपत्ति विवाद, निषेधाज्ञा, वसूली वाद, घोषणात्मक वाद एवं दीवानी अपील।">
+                                Property disputes, injunction suits, recovery suits, declaration, and civil appeals.
+                            </p>
+                        </li>
+                        <li>
+                            <strong data-en="Revenue & Land Matters" data-hi="राजस्व एवं भूमि विवाद">Revenue & Land Matters</strong>
+                            <p data-en="Mutation (Dakhil-Kharij), demarcation, partition suits, and U.P. Revenue Code matters."
+                               data-hi="दाखिल-खारिज, पैमाइश, बंटवारा वाद एवं उ.प्र. राजस्व संहिता से जुड़े मामले।">
+                                Mutation (Dakhil-Kharij), demarcation, partition suits, and U.P. Revenue Code matters.
+                            </p>
+                        </li>
+                        <li>
+                            <strong data-en="Criminal & Bail Matters" data-hi="फौजदारी एवं जमानत मामले">Criminal & Bail Matters</strong>
+                            <p data-en="Regular & anticipatory bail applications, Section 138 NI Act (Cheque Bounce), and trial defense."
+                               data-hi="नियमित एवं अग्रिम जमानत याचिकाएं, धारा 138 एन.आई. एक्ट (चेक बाउंस) एवं विचारण।">
+                                Regular & anticipatory bail applications, Section 138 NI Act (Cheque Bounce), and trial defense.
+                            </p>
+                        </li>
+                        <li>
+                            <strong data-en="Family & Matrimonial Law" data-hi="पारिवारिक एवं वैवाहिक मामले">Family & Matrimonial Law</strong>
+                            <p data-en="Maintenance (Section 144 BNSS / 125 CrPC), matrimonial disputes, and succession certificates."
+                               data-hi="भरण-पोषण, वैवाहिक विवाद एवं उत्तराधिकार प्रमाण पत्र संबंधी मामले।">
+                                Maintenance (Section 144 BNSS / 125 CrPC), matrimonial disputes, and succession certificates.
+                            </p>
+                        </li>
+                    </ul>
+                </div>
             </section>
 
+            <!-- Always Open: Office & Contact Details -->
             <section class="card">
                 <h2 data-en="📍 Office & Contact Details" data-hi="📍 कार्यालय एवं संपर्क विवरण">📍 Office & Contact Details</h2>
-                <p style="font-size: 0.9rem; color: #374151; line-height: 1.8;">
+                <p style="font-size: 0.89rem; color: #374151; line-height: 1.8;">
                     <strong data-en="Court Address:" data-hi="न्यायालय पता:">Court Address:</strong> <span data-en="District & Sessions Court Campus, Kachahari, Varanasi, U.P." data-hi="जनपद एवं सत्र न्यायालय परिसर, कचहरी, वाराणसी, उ.प्र.">District & Sessions Court Campus, Kachahari, Varanasi, U.P.</span><br>
                     <strong data-en="Office Address:" data-hi="कार्यालय पता:">Office Address:</strong> <span data-en="Bahadurpur, Padav, Chandauli / Varanasi, U.P." data-hi="बहादुरपुर, पड़ाव, चंदौली / वाराणसी, उ.प्र.">Bahadurpur, Padav, Chandauli / Varanasi, U.P.</span><br>
                     <strong data-en="Phone:" data-hi="फ़ोन:">Phone:</strong> +91 9473622144<br>
@@ -471,16 +565,16 @@
         <div id="tab-portals" class="tab-panel">
             <section class="card">
                 <h2 data-en="🏛️ Official Court & Land Portals" data-hi="🏛️ आधिकारिक न्यायालय एवं राजस्व पोर्टल">🏛️ Official Court & Land Portals</h2>
-                <p style="font-size: 0.88rem; color: #4b5563; margin-bottom: 14px;"
+                <p style="font-size: 0.86rem; color: #4b5563; margin-bottom: 12px;"
                    data-en="Direct official government portals for checking case status, cause lists, court orders, and land records (Khatauni):"
-                   data-hi="केस की स्थिति, वाद सूची (Cause List), न्यायालय आदेश और खतौनी देखने के लिए सीधे आधिकारिक सरकारी लिंक:">
+                   data-hi="केस की स्थिति, वाद सूची, न्यायालय आदेश और खतौनी देखने के लिए सीधे आधिकारिक सरकारी लिंक:">
                     Direct official government portals for checking case status, cause lists, court orders, and land records (Khatauni):
                 </p>
 
                 <div class="portal-list">
                     <a href="https://services.ecourts.gov.in/" target="_blank" rel="noopener noreferrer" class="portal-card-btn">
                         <div>
-                            <strong data-en="⚖️ eCourts Case Status" data-hi="⚖️ ई-कोर्ट केस स्टेटस (eCourts)">⚖️ eCourts Case Status</strong>
+                            <strong data-en="⚖️ eCourts Case Status" data-hi="⚖️ ई-कोर्ट केस स्टेटस">⚖️ eCourts Case Status</strong>
                             <small data-en="Check case status, next hearing date & court orders via CNR/Case No." data-hi="CNR या केस नंबर से मुकदमे की स्थिति, अगली तारीख और आदेश देखें">Check case status, next hearing date & court orders via CNR/Case No.</small>
                         </div>
                         <span class="portal-arrow">↗</span>
@@ -504,7 +598,7 @@
 
                     <a href="https://igrsup.gov.in/" target="_blank" rel="noopener noreferrer" class="portal-card-btn">
                         <div>
-                            <strong data-en="📑 UP Stamp & Registration (IGRSUP)" data-hi="📑 यूपी स्टाम्प एवं रजिस्ट्री (IGRSUP)">📑 UP Stamp & Registration (IGRSUP)</strong>
+                            <strong data-en="📑 UP Stamp & Registration" data-hi="📑 यूपी स्टाम्प एवं रजिस्ट्री">📑 UP Stamp & Registration</strong>
                             <small data-en="Property registration details, circle rate & stamp duty portal" data-hi="संपत्ति रजिस्ट्री विवरण, सर्किल रेट और स्टाम्प शुल्क पोर्टल">Property registration details, circle rate & stamp duty portal</small>
                         </div>
                         <span class="portal-arrow">↗</span>
@@ -526,11 +620,11 @@
     <!-- Fixed Bottom Navigation + Contact Bar -->
     <div class="bottom-dock">
         <div class="nav-tabs">
-            <button class="nav-tab-btn active" id="nav-btn-profile" onclick="switchTab('profile')">
+            <button type="button" class="nav-tab-btn active" id="nav-btn-profile" onclick="switchTab('profile')">
                 <span>👤</span>
                 <span data-en="Profile & Practice" data-hi="परिचय एवं कार्यक्षेत्र">Profile & Practice</span>
             </button>
-            <button class="nav-tab-btn" id="nav-btn-portals" onclick="switchTab('portals')">
+            <button type="button" class="nav-tab-btn" id="nav-btn-portals" onclick="switchTab('portals')">
                 <span>🏛️</span>
                 <span data-en="Court Portals" data-hi="कोर्ट व भूलेख पोर्टल">Court Portals</span>
             </button>
@@ -546,7 +640,33 @@
         let currentLang = 'en';
 
         function acceptDisclaimer() {
-            document.getElementById('disclaimer-modal').style.display = 'none';
+            const modal = document.getElementById('disclaimer-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function toggleAccordion(id) {
+            const target = document.getElementById(id);
+            const isCurrentlyOpen = target.classList.contains('open');
+
+            document.querySelectorAll('.accordion-card').forEach(card => {
+                card.classList.remove('open');
+                const hint = card.querySelector('.acc-hint');
+                if (hint) {
+                    hint.setAttribute('data-en', 'Tap to view');
+                    hint.setAttribute('data-hi', 'विवरण देखें');
+                    hint.textContent = currentLang === 'en' ? 'Tap to view' : 'विवरण देखें';
+                }
+            });
+
+            if (!isCurrentlyOpen) {
+                target.classList.add('open');
+                const hint = target.querySelector('.acc-hint');
+                if (hint) {
+                    hint.setAttribute('data-en', 'Tap to hide');
+                    hint.setAttribute('data-hi', 'बंद करें');
+                    hint.textContent = currentLang === 'en' ? 'Tap to hide' : 'बंद करें';
+                }
+            }
         }
 
         function switchTab(tabName) {

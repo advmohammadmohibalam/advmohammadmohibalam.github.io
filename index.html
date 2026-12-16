@@ -81,7 +81,7 @@
         .top-navbar {
             background: var(--black);
             color: var(--white);
-            padding: 11px 14px;
+            padding: 11px 12px;
             border-bottom: 1px solid rgba(255, 255, 255, 0.16);
             position: sticky;
             top: 0;
@@ -90,30 +90,71 @@
         .top-navbar-inner {
             max-width: 760px;
             margin: 0 auto;
-            display: grid;
-            grid-template-columns: 76px 1fr 76px;
+            display: flex;
             align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        /* Website Mode: Smooth Round Scrolling Marquee */
+        .brand-marquee-wrap {
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+        }
+        .brand-marquee-track {
+            display: inline-flex;
+            align-items: center;
+            gap: 42px;
+            animation: smoothRoundScroll 9s linear infinite;
+        }
+        .brand-marquee-wrap:hover .brand-marquee-track {
+            animation-play-state: paused;
         }
         .top-brand-title {
-            text-align: center;
-            font-size: 0.96rem;
+            font-size: 0.98rem;
             font-weight: 700;
             color: var(--white);
-            letter-spacing: 0.2px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            letter-spacing: 0.25px;
         }
+        @keyframes smoothRoundScroll {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* App Mode: Static Full Centered Name (No Marquee, No Get App Button) */
+        .top-navbar.in-app-mode .brand-marquee-wrap {
+            overflow: visible;
+            text-align: center;
+            width: 100%;
+        }
+        .top-navbar.in-app-mode .brand-marquee-track {
+            display: block;
+            animation: none !important;
+            transform: none !important;
+            width: 100%;
+            text-align: center;
+        }
+        .top-navbar.in-app-mode .marquee-clone {
+            display: none !important;
+        }
+        .top-navbar.in-app-mode .top-brand-title {
+            font-size: 1.02rem;
+            white-space: normal;
+        }
+
         .get-app-top-btn {
-            justify-self: end;
             background: var(--white);
             color: var(--black);
             text-decoration: none;
-            font-size: 0.75rem;
+            font-size: 0.76rem;
             font-weight: 700;
-            padding: 5px 10px;
+            padding: 5px 11px;
             border-radius: 999px;
             white-space: nowrap;
+            flex-shrink: 0;
             display: inline-flex;
             align-items: center;
             gap: 4px;
@@ -428,11 +469,15 @@
         </div>
     </div>
 
-    <!-- Top App-Like Bar: Centered Name + Right Side 'Get App' Button -->
-    <div class="top-navbar">
+    <!-- Top App-Like Bar: Smooth Round Scrolling on Website, Full Centered Name inside App -->
+    <div class="top-navbar" id="top-navbar">
         <div class="top-navbar-inner">
-            <div></div>
-            <div class="top-brand-title" data-en="Adv Mohammad Mohib Alam" data-hi="अधिवक्ता मोहम्मद मोहिब आलम">Adv Mohammad Mohib Alam</div>
+            <div class="brand-marquee-wrap">
+                <div class="brand-marquee-track">
+                    <span class="top-brand-title" data-en="Adv Mohammad Mohib Alam" data-hi="अधिवक्ता मोहम्मद मोहिब आलम">Adv Mohammad Mohib Alam</span>
+                    <span class="top-brand-title marquee-clone" data-en="Adv Mohammad Mohib Alam" data-hi="अधिवक्ता मोहम्मद मोहिब आलम">Adv Mohammad Mohib Alam</span>
+                </div>
+            </div>
             <a href="https://github.com/advmohammadmohibalam/advmohammadmohibalam.github.io/releases/download/v1.0/Adv-Md-Mohib-Alam.apk"
                class="get-app-top-btn"
                id="top-get-app-btn"
@@ -681,18 +726,20 @@
             window.open(`https://wa.me/919473622144?text=${encodeURIComponent(msg)}`, '_blank');
         }
 
-        function hideAppDownloadInApp() {
+        function applyAppModeUI() {
             const isApp = navigator.userAgent.includes('AdvMohibAndroidApp') ||
                           navigator.userAgent.includes('; wv') ||
                           typeof window.Capacitor !== 'undefined';
             if (isApp) {
                 const topGetApp = document.getElementById('top-get-app-btn');
+                const topNavbar = document.getElementById('top-navbar');
                 if (topGetApp) topGetApp.style.display = 'none';
+                if (topNavbar) topNavbar.classList.add('in-app-mode');
             }
         }
-        hideAppDownloadInApp();
-        window.addEventListener('DOMContentLoaded', hideAppDownloadInApp);
-        window.addEventListener('load', hideAppDownloadInApp);
+        applyAppModeUI();
+        window.addEventListener('DOMContentLoaded', applyAppModeUI);
+        window.addEventListener('load', applyAppModeUI);
     </script>
 </body>
 </html>

@@ -474,7 +474,7 @@
         </section>
 
         <!-- Direct Android App Download Section -->
-        <section class="app-download-card">
+            <section class="app-download-card" id="app-download-section">
             <h2 data-en="📱 Official Android Application" data-hi="📱 आधिकारिक एंड्रॉइड मोबाइल ऐप">📱 Official Android Application</h2>
             <p data-en="Install the Adv Md Mohib Alam mobile app on your Android phone for quick access to legal awareness and office contact details."
                data-hi="सामान्य कानूनी जानकारी और कार्यालय संपर्क विवरण आसानी से देखने के लिए अपने एंड्रॉइड फ़ोन में Adv Md Mohib Alam ऐप डाउनलोड करें।">
@@ -501,7 +501,11 @@
 
     <script>
         let currentLang = 'en';
-
+if (window.Capacitor || navigator.userAgent.includes('; wv')) {
+    const appBox = document.getElementById('app-download-section');
+    if (appBox) appBox.style.display = 'none';
+}
+        
         function acceptDisclaimer() {
             document.getElementById('disclaimer-modal').style.display = 'none';
         }

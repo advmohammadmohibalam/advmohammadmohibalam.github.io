@@ -3,743 +3,574 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-    <title>Adv Mohammad Mohib Alam | Varanasi District Court</title>
-    <meta name="description" content="Official informational profile of Advocate Mohammad Mohib Alam, District & Sessions Court, Varanasi (Bar Council of U.P. Enrolment No. UP44367/26).">
-    <link rel="canonical" href="https://advmohammadmohibalam.github.io/">
+    <title>Adv. Mohammad Mohib Alam | District & Sessions Court, Varanasi</title>
+    <meta name="theme-color" content="#000000">
     <style>
-        :root {
-            --black: #000000;
-            --white: #ffffff;
-            --border-gray: #e2e8f0;
-            --bg: #f8fafc;
-            --text: #111827;
-            --muted: #4b5563;
-        }
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            -webkit-tap-highlight-color: transparent;
+        }
+        :root {
+            --bg: #ffffff;
+            --fg: #000000;
+            --muted: #525252;
+            --line: #d4d4d4;
+            --soft: #f5f5f5;
         }
         body {
-            background-color: var(--bg);
-            color: var(--text);
-            line-height: 1.55;
-            padding-bottom: 130px;
+            background: var(--bg);
+            color: var(--fg);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.5;
+            padding-bottom: 120px;
+            -webkit-font-smoothing: antialiased;
         }
-
-        /* Bar Council Disclaimer Modal */
-        #disclaimer-modal {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.94);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 9999;
-            padding: 18px;
-        }
-        #disclaimer-modal.hidden {
-            display: none !important;
-            pointer-events: none !important;
-        }
-        .modal-box {
-            background: var(--white);
+        .container {
             max-width: 540px;
-            width: 100%;
-            border-radius: 12px;
-            padding: 22px;
-            border: 2px solid var(--black);
-        }
-        .modal-box h2 {
-            font-size: 1.1rem;
-            margin-bottom: 10px;
-            border-bottom: 1.5px solid var(--black);
-            padding-bottom: 8px;
-        }
-        .modal-box p {
-            font-size: 0.86rem;
-            color: #374151;
-            margin-bottom: 10px;
-        }
-        .modal-btn {
-            width: 100%;
-            padding: 12px;
-            background: var(--black);
-            color: var(--white);
-            border: none;
-            border-radius: 8px;
-            font-size: 0.95rem;
-            font-weight: 700;
-            cursor: pointer;
-            margin-top: 6px;
+            margin: 0 auto;
+            padding: 20px 18px 16px;
         }
 
-        /* Top App-Style Header Bar */
-        .top-navbar {
-            background: var(--black);
-            color: var(--white);
-            padding: 11px 12px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.16);
-            position: sticky;
-            top: 0;
-            z-index: 900;
-        }
-        .top-navbar-inner {
-            max-width: 760px;
-            margin: 0 auto;
+        /* Top Bar: Logo + Language Toggle */
+        .top-bar {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 10px;
+            margin-bottom: 22px;
         }
-
-        /* Website Mode: Smooth Round Scrolling Marquee */
-        .brand-marquee-wrap {
-            flex: 1;
-            min-width: 0;
-            overflow: hidden;
-            white-space: nowrap;
-            position: relative;
-        }
-        .brand-marquee-track {
-            display: inline-flex;
-            align-items: center;
-            gap: 42px;
-            animation: smoothRoundScroll 9s linear infinite;
-        }
-        .brand-marquee-wrap:hover .brand-marquee-track {
-            animation-play-state: paused;
-        }
-        .top-brand-title {
-            font-size: 0.98rem;
-            font-weight: 700;
-            color: var(--white);
-            letter-spacing: 0.25px;
-        }
-        @keyframes smoothRoundScroll {
-            0% { transform: translateX(0%); }
-            100% { transform: translateX(-50%); }
-        }
-
-        /* App Mode: Static Full Centered Name (No Marquee, No Get App Button) */
-        .top-navbar.in-app-mode .brand-marquee-wrap {
-            overflow: visible;
-            text-align: center;
-            width: 100%;
-        }
-        .top-navbar.in-app-mode .brand-marquee-track {
-            display: block;
-            animation: none !important;
-            transform: none !important;
-            width: 100%;
-            text-align: center;
-        }
-        .top-navbar.in-app-mode .marquee-clone {
-            display: none !important;
-        }
-        .top-navbar.in-app-mode .top-brand-title {
-            font-size: 1.02rem;
-            white-space: normal;
-        }
-
-        .get-app-top-btn {
-            background: var(--white);
-            color: var(--black);
-            text-decoration: none;
-            font-size: 0.76rem;
-            font-weight: 700;
-            padding: 5px 11px;
-            border-radius: 999px;
-            white-space: nowrap;
-            flex-shrink: 0;
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-        }
-
-        /* Compact Profile Sub-Header */
-        header {
-            background: #111111;
-            color: var(--white);
-            padding: 12px 14px;
-            border-bottom: 1px solid #222222;
-        }
-        .header-inner {
-            max-width: 760px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-        }
-        .header-left {
-            display: flex;
-            align-items: center;
-            gap: 11px;
-            min-width: 0;
-            flex: 1;
-        }
-        .logo-wrap {
-            width: 50px;
-            height: 50px;
-            min-width: 50px;
+        .brand-logo {
+            width: 54px;
+            height: 54px;
             border-radius: 50%;
-            background: var(--white);
-            padding: 3px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            border: 1.5px solid var(--white);
-        }
-        .logo-wrap img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            border-radius: 50%;
-        }
-        .header-text {
-            text-align: left;
-            min-width: 0;
-        }
-        .subtitle {
-            font-size: 0.82rem;
-            font-weight: 600;
-            color: #f3f4f6;
-            line-height: 1.3;
-        }
-        .enrol-tag {
-            display: inline-block;
-            margin-top: 4px;
-            font-size: 0.72rem;
-            color: #e5e7eb;
-            background: rgba(255,255,255,0.14);
-            padding: 2px 8px;
-            border-radius: 4px;
+            object-fit: cover;
+            border: 1.5px solid #000000;
+            background: #000000;
+            filter: grayscale(100%);
         }
         .lang-btn {
-            background: transparent;
-            color: var(--white);
-            border: 1.5px solid var(--white);
-            padding: 5px 11px;
-            border-radius: 6px;
-            font-size: 0.78rem;
-            font-weight: 700;
+            background: #ffffff;
+            color: #000000;
+            border: 1.25px solid #000000;
+            border-radius: 8px;
+            padding: 7px 14px;
+            font-size: 0.88rem;
+            font-weight: 600;
             cursor: pointer;
-            white-space: nowrap;
-            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.15s, color 0.15s;
+        }
+        .lang-btn:active {
+            background: #000000;
+            color: #ffffff;
         }
 
-        /* Main Container & Cards */
-        .container {
-            max-width: 760px;
-            margin: 14px auto;
-            padding: 0 14px;
+        /* Editorial Hero */
+        .hero {
+            padding-bottom: 20px;
+            border-bottom: 1.5px solid #000000;
         }
-        .tab-panel {
+        .hero-name {
+            font-family: Georgia, "Times New Roman", Times, serif;
+            font-size: 2.25rem;
+            font-weight: 700;
+            line-height: 1.06;
+            letter-spacing: -0.4px;
+            color: #000000;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        .hero-sub {
+            font-size: 0.96rem;
+            color: #262626;
+            font-weight: 500;
+            margin-bottom: 14px;
+        }
+        .hero-badges {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+        .enrol-badge {
+            display: inline-block;
+            border: 1.25px solid #000000;
+            border-radius: 7px;
+            padding: 6px 11px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #000000;
+            background: #ffffff;
+        }
+        /* GitHub-Style Install App Button (Hidden automatically inside APK) */
+        .github-install-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: #171717;
+            color: #ffffff;
+            border: 1.25px solid #171717;
+            border-radius: 7px;
+            padding: 6px 13px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: opacity 0.15s;
+        }
+        .github-install-btn:active {
+            opacity: 0.8;
+        }
+        .github-install-btn.hide-in-app {
+            display: none !important;
+        }
+        .github-install-btn svg {
+            width: 15px;
+            height: 15px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+        }
+
+        /* Views */
+        .tab-view {
             display: none;
         }
-        .tab-panel.active {
+        .tab-view.active {
             display: block;
         }
-        .card {
-            background: var(--white);
-            border: 1px solid var(--border-gray);
-            border-radius: 12px;
-            padding: 16px 18px;
-            margin-bottom: 12px;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
-        }
-        .card h2 {
-            font-size: 1.02rem;
-            color: var(--black);
-            border-bottom: 1.5px solid var(--black);
-            padding-bottom: 8px;
-            margin-bottom: 12px;
-        }
 
-        /* Clean Arrow-Only Accordion Cards */
-        .accordion-card {
-            padding: 0;
-            overflow: hidden;
-            border: 1.5px solid var(--black);
+        /* Numbered Editorial Accordion Rows */
+        .row-item {
+            border-bottom: 1px solid #000000;
         }
-        .accordion-header {
+        .row-header {
             width: 100%;
-            background: var(--white);
-            color: var(--black);
+            background: transparent;
             border: none;
-            padding: 15px 18px;
+            padding: 16px 2px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             text-align: left;
             cursor: pointer;
-            font-size: 1rem;
+            color: #000000;
+        }
+        .row-title {
+            font-size: 1.05rem;
             font-weight: 700;
+            letter-spacing: -0.1px;
         }
-        .accordion-header:active {
-            background: #f1f5f9;
+        .row-arrow {
+            font-size: 1.15rem;
+            font-weight: 400;
+            transition: transform 0.2s ease;
         }
-        .acc-arrow {
-            font-size: 0.85rem;
-            transition: transform 0.25s ease;
+        .row-item.open .row-arrow {
+            transform: rotate(90deg);
         }
-        .accordion-card.open .acc-arrow {
-            transform: rotate(180deg);
-        }
-        .accordion-body {
+        .row-content {
             display: none;
-            padding: 14px 18px 18px;
-            border-top: 1px solid #e5e7eb;
-            background: #ffffff;
-        }
-        .accordion-card.open .accordion-body {
-            display: block;
-        }
-
-        /* Info Grid & Practice List */
-        .info-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-            gap: 10px;
-        }
-        .info-item {
-            background: #f8fafc;
-            border: 1px solid #e5e7eb;
-            border-radius: 8px;
-            padding: 10px 12px;
-        }
-        .info-item span {
-            display: block;
-            font-size: 0.75rem;
-            color: var(--muted);
-        }
-        .info-item strong {
-            font-size: 0.88rem;
-            color: var(--black);
-        }
-        .practice-list {
-            list-style: none;
-            display: grid;
-            gap: 10px;
-        }
-        .practice-list li {
-            border-left: 3px solid var(--black);
-            padding: 6px 12px;
-            background: #f8fafc;
-            border-radius: 0 8px 8px 0;
-        }
-        .practice-list li strong {
-            display: block;
+            padding: 0 2px 16px;
             font-size: 0.92rem;
-            color: var(--black);
+            color: #262626;
         }
-        .practice-list li p {
-            font-size: 0.84rem;
-            color: var(--muted);
-            margin-top: 2px;
-        }
-
-        /* Court Portals Buttons */
-        .portal-list {
-            display: grid;
-            gap: 12px;
-        }
-        .portal-card-btn {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 14px 16px;
-            background: var(--white);
-            color: var(--black);
-            border: 1.5px solid var(--black);
-            border-radius: 10px;
-            text-decoration: none;
-        }
-        .portal-card-btn:active {
-            background: var(--black);
-            color: var(--white);
-        }
-        .portal-card-btn strong {
+        .row-item.open .row-content {
             display: block;
-            font-size: 0.95rem;
         }
-        .portal-card-btn small {
-            display: block;
-            font-size: 0.79rem;
-            opacity: 0.8;
-            margin-top: 2px;
+        .row-content ul {
+            padding-left: 18px;
+            margin-top: 6px;
         }
-        .portal-arrow {
-            font-size: 1.2rem;
-            font-weight: 700;
-        }
-
-        /* Footer */
-        footer {
-            max-width: 760px;
-            margin: 8px auto 16px;
-            padding: 0 14px;
-            text-align: center;
-            font-size: 0.76rem;
-            color: var(--muted);
-        }
-        footer p {
+        .row-content li {
             margin-bottom: 5px;
         }
 
-        /* Fixed Bottom Navigation + Contact Bar */
+        /* Section 04: Office & Contact Details */
+        .contact-section {
+            padding-top: 18px;
+            padding-bottom: 16px;
+        }
+        .section-heading {
+            font-size: 1.05rem;
+            font-weight: 700;
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid #000000;
+            display: inline-block;
+        }
+        .detail-line {
+            font-size: 0.92rem;
+            margin-bottom: 8px;
+            color: #171717;
+        }
+        .detail-line strong {
+            color: #000000;
+            font-weight: 700;
+        }
+        .detail-line a {
+            color: #000000;
+            text-decoration: none;
+            border-bottom: 1px dotted #525252;
+        }
+
+        /* Court Portals List */
+        .portal-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 2px;
+            border-bottom: 1px solid #000000;
+            text-decoration: none;
+            color: #000000;
+        }
+        .portal-name {
+            font-size: 1rem;
+            font-weight: 700;
+        }
+        .portal-desc {
+            font-size: 0.82rem;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+        .portal-arrow {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* Footer & Bar Council Disclaimer */
+        .site-footer {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid var(--line);
+            text-align: center;
+            font-size: 0.78rem;
+            color: var(--muted);
+        }
+        .site-footer p {
+            margin-bottom: 6px;
+        }
+
+        /* Fixed Bottom Navigation & Action Bar */
         .bottom-dock {
             position: fixed;
-            bottom: 0;
             left: 0;
             right: 0;
-            background: var(--white);
-            border-top: 1.5px solid var(--black);
+            bottom: 0;
+            background: #ffffff;
+            border-top: 1.5px solid #000000;
             z-index: 1000;
-            box-shadow: 0 -4px 12px rgba(0,0,0,0.08);
         }
-        .nav-tabs {
+        .dock-tabs {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            border-bottom: 1px solid #e5e7eb;
+            border-bottom: 1px solid var(--line);
+            max-width: 540px;
+            margin: 0 auto;
         }
-        .nav-tab-btn {
-            background: var(--white);
-            color: var(--muted);
+        .dock-tab {
+            background: #f5f5f5;
+            color: #525252;
             border: none;
-            padding: 10px 6px;
-            font-size: 0.85rem;
+            padding: 11px 8px;
+            font-size: 0.88rem;
             font-weight: 600;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 6px;
-            border-top: 3px solid transparent;
         }
-        .nav-tab-btn.active {
-            color: var(--black);
-            background: #f8fafc;
-            border-top: 3px solid var(--black);
+        .dock-tab:first-child {
+            border-right: 1px solid var(--line);
+        }
+        .dock-tab.active {
+            background: #ffffff;
+            color: #000000;
             font-weight: 700;
         }
-        .sticky-contact {
+        .dot-indicator {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #000000;
+            display: none;
+        }
+        .dock-tab.active .dot-indicator {
+            display: inline-block;
+        }
+        .dock-actions {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            background: var(--black);
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 8px;
+            padding: 9px 10px 10px;
+            background: #ffffff;
+            max-width: 540px;
+            margin: 0 auto;
         }
-        .sticky-btn {
-            color: var(--white);
+        .action-btn {
+            background: #171717;
+            color: #ffffff;
             text-decoration: none;
-            text-align: center;
-            padding: 10px 4px;
+            border-radius: 7px;
+            padding: 10px 6px;
             font-size: 0.84rem;
-            font-weight: 600;
-            border-right: 1px solid rgba(255,255,255,0.2);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
         }
-        .sticky-btn:last-child {
-            border-right: none;
+        .action-btn:active {
+            opacity: 0.82;
+        }
+        .action-btn svg {
+            width: 15px;
+            height: 15px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+        }
+
+        @media (max-width: 390px) {
+            .hero-name {
+                font-size: 1.95rem;
+            }
+            .enrol-badge, .github-install-btn {
+                font-size: 0.78rem;
+                padding: 6px 10px;
+            }
         }
     </style>
 </head>
 <body>
 
-    <!-- Bar Council Rule 36 Disclaimer Modal -->
-    <div id="disclaimer-modal">
-        <div class="modal-box">
-            <h2 data-en="⚖️ Bar Council Disclaimer & Notice" data-hi="⚖️ बार काउंसिल अस्वीकरण एवं सूचना">⚖️ Bar Council Disclaimer & Notice</h2>
-            <p data-en="As per the rules of the Bar Council of India, advocates are prohibited from soliciting work or advertising. By proceeding to access this portal, the user acknowledges that:"
-               data-hi="बार काउंसिल ऑफ इंडिया के नियमों के अनुसार, अधिवक्ताओं द्वारा कार्य की याचना या विज्ञापन करना वर्जित है। इस पोर्टल पर आगे बढ़कर उपयोगकर्ता यह स्वीकार करता है कि:">
-                As per the rules of the Bar Council of India, advocates are prohibited from soliciting work or advertising. By proceeding to access this portal, the user acknowledges that:
-            </p>
-            <p data-en="1. There has been no advertisement, personal communication, solicitation, invitation, or inducement of any sort whatsoever from Adv Mohammad Mohib Alam."
-               data-hi="1. अधिवक्ता मोहम्मद मोहिब आलम की ओर से किसी भी प्रकार का विज्ञापन, व्यक्तिगत संपर्क, याचना या प्रलोभन नहीं दिया गया है।">
-                1. There has been no advertisement, personal communication, solicitation, invitation, or inducement of any sort whatsoever from Adv Mohammad Mohib Alam.
-            </p>
-            <p data-en="2. The user wishes to gain basic informational details about the practitioner and access official court/land portals for personal reference."
-               data-hi="2. उपयोगकर्ता स्वयं की जानकारी के लिए अधिवक्ता का सामान्य परिचय तथा आधिकारिक न्यायालय/राजस्व पोर्टल लिंक देखना चाहता है।">
-                2. The user wishes to gain basic informational details about the practitioner and access official court/land portals for personal reference.
-            </p>
-            <button type="button" class="modal-btn" onclick="acceptDisclaimer()" data-en="I Agree & Enter Portal" data-hi="मैं सहमत हूँ — पोर्टल खोलें">I Agree & Enter Portal</button>
-        </div>
-    </div>
-
-    <!-- Top App-Like Bar: Smooth Round Scrolling on Website, Full Centered Name inside App -->
-    <div class="top-navbar" id="top-navbar">
-        <div class="top-navbar-inner">
-            <div class="brand-marquee-wrap">
-                <div class="brand-marquee-track">
-                    <span class="top-brand-title" data-en="Adv Mohammad Mohib Alam" data-hi="अधिवक्ता मोहम्मद मोहिब आलम">Adv Mohammad Mohib Alam</span>
-                    <span class="top-brand-title marquee-clone" data-en="Adv Mohammad Mohib Alam" data-hi="अधिवक्ता मोहम्मद मोहिब आलम">Adv Mohammad Mohib Alam</span>
-                </div>
-            </div>
-            <a href="https://github.com/advmohammadmohibalam/advmohammadmohibalam.github.io/releases/download/v1.0/Adv-Md-Mohib-Alam.apk"
-               class="get-app-top-btn"
-               id="top-get-app-btn"
-               data-en="Get App"
-               data-hi="ऐप लें">Get App</a>
-        </div>
-    </div>
-
-    <!-- Compact Sub-Header: Logo Left, Court & Enrolment Middle, Language Toggle Right -->
-    <header>
-        <div class="header-inner">
-            <div class="header-left">
-                <div class="logo-wrap">
-                    <img src="logo.png" alt="Adv Mohammad Mohib Alam Logo">
-                </div>
-                <div class="header-text">
-                    <p class="subtitle" data-en="District & Sessions Court, Varanasi" data-hi="जनपद एवं सत्र न्यायालय, वाराणसी">District & Sessions Court, Varanasi</p>
-                    <span class="enrol-tag" data-en="Enrolment No: UP44367/26" data-hi="पंजीकरण सं.: UP44367/26">Enrolment No: UP44367/26</span>
-                </div>
-            </div>
-            <button type="button" class="lang-btn" id="lang-toggle" onclick="toggleLanguage()">हिंदी</button>
-        </div>
-    </header>
-
-    <!-- MAIN CONTENT -->
     <div class="container">
+        <!-- Top Bar -->
+        <header class="top-bar">
+            <img src="logo.png" alt="Adv Mohammad Mohib Alam Logo" class="brand-logo" onerror="this.style.visibility='hidden'">
+            <button type="button" class="lang-btn" id="lang-toggle" onclick="toggleLanguage()">हिंदी</button>
+        </header>
 
-        <!-- TAB 1: HOME (PROFILE & PRACTICE) -->
-        <div id="tab-profile" class="tab-panel active">
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1 class="hero-name" id="hero-name">Mohammad<br>Mohib Alam</h1>
+            <p class="hero-sub" id="hero-sub">/ ADVOCATE &middot; District &amp; Sessions Court, Varanasi</p>
+            <div class="hero-badges">
+                <span class="enrol-badge" id="enrol-badge">Enrolment No: UP44367/26</span>
+                <a href="https://advmohammadmohibalam.github.io/app.apk" class="github-install-btn" id="install-btn" download="Adv-Mohib-Alam.apk">
+                    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="7 10 12 15 17 10"/>
+                        <line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                    <span id="install-text">Install App</span>
+                </a>
+            </div>
+        </section>
 
-            <!-- Accordion 1: Professional Profile -->
-            <section class="card accordion-card" id="acc-profile">
-                <button type="button" class="accordion-header" onclick="toggleAccordion('acc-profile')">
-                    <span data-en="🏛️ Professional Profile" data-hi="🏛️ व्यावसायिक परिचय">🏛️ Professional Profile</span>
-                    <span class="acc-arrow">▼</span>
+        <!-- TAB 1: Profile & Practice -->
+        <main id="view-profile" class="tab-view active">
+            <!-- 01 / Professional Profile -->
+            <div class="row-item">
+                <button type="button" class="row-header" onclick="toggleRow(this)">
+                    <span class="row-title" id="t-row1">01 / Professional Profile</span>
+                    <span class="row-arrow">&rsaquo;</span>
                 </button>
-                <div class="accordion-body">
-                    <p style="font-size: 0.9rem; color: #374151; margin-bottom: 12px;"
-                       data-en="Practicing Advocate enrolled with the Bar Council of Uttar Pradesh, appearing before the District & Sessions Court Varanasi, Revenue Courts, and Civil Courts."
-                       data-hi="बार काउंसिल ऑफ उत्तर प्रदेश में पंजीकृत अधिवक्ता, जो जनपद एवं सत्र न्यायालय वाराणसी, दीवानी न्यायालयों और राजस्व न्यायालयों में विधि व्यवसाय करते हैं।">
-                        Practicing Advocate enrolled with the Bar Council of Uttar Pradesh, appearing before the District & Sessions Court Varanasi, Revenue Courts, and Civil Courts.
-                    </p>
-                    <div class="info-grid">
-                        <div class="info-item">
-                            <span data-en="Enrolment Number" data-hi="पंजीकरण संख्या">Enrolment Number</span>
-                            <strong>UP44367/26 (Bar Council of U.P.)</strong>
-                        </div>
-                        <div class="info-item">
-                            <span data-en="Primary Court" data-hi="मुख्य न्यायालय">Primary Court</span>
-                            <strong data-en="District & Sessions Court, Varanasi" data-hi="जनपद एवं सत्र न्यायालय, वाराणसी">District & Sessions Court, Varanasi</strong>
-                        </div>
-                        <div class="info-item">
-                            <span data-en="Practice Location" data-hi="कार्यक्षेत्र">Practice Location</span>
-                            <strong data-en="Varanasi & Chandauli (U.P.)" data-hi="वाराणसी एवं चंदौली (उ.प्र.)">Varanasi & Chandauli (U.P.)</strong>
-                        </div>
-                        <div class="info-item">
-                            <span data-en="Languages" data-hi="भाषाएँ">Languages</span>
-                            <strong data-en="English, Hindi, Urdu" data-hi="हिंदी, अंग्रेजी, उर्दू">English, Hindi, Urdu</strong>
-                        </div>
-                    </div>
+                <div class="row-content" id="c-row1">
+                    <p>Advocate enrolled with the Bar Council of Uttar Pradesh (Enrolment No: <strong>UP44367/26</strong>), practicing at the District &amp; Sessions Court, Varanasi.</p>
+                    <p style="margin-top:8px;">Committed to diligent legal representation, clear documentation, and strict adherence to professional ethics under the Bar Council of India rules.</p>
                 </div>
-            </section>
+            </div>
 
-            <!-- Accordion 2: Areas of Practice -->
-            <section class="card accordion-card" id="acc-practice">
-                <button type="button" class="accordion-header" onclick="toggleAccordion('acc-practice')">
-                    <span data-en="⚖️ Areas of Practice" data-hi="⚖️ कार्य के प्रमुख क्षेत्र">⚖️ Areas of Practice</span>
-                    <span class="acc-arrow">▼</span>
+            <!-- 02 / Areas of Practice -->
+            <div class="row-item">
+                <button type="button" class="row-header" onclick="toggleRow(this)">
+                    <span class="row-title" id="t-row2">02 / Areas of Practice</span>
+                    <span class="row-arrow">&rsaquo;</span>
                 </button>
-                <div class="accordion-body">
-                    <ul class="practice-list">
-                        <li>
-                            <strong data-en="Civil Litigation" data-hi="दीवानी मामले">Civil Litigation</strong>
-                            <p data-en="Property disputes, injunction suits, recovery suits, declaration, and civil appeals."
-                               data-hi="संपत्ति विवाद, निषेधाज्ञा, वसूली वाद, घोषणात्मक वाद एवं दीवानी अपील।">
-                                Property disputes, injunction suits, recovery suits, declaration, and civil appeals.
-                            </p>
-                        </li>
-                        <li>
-                            <strong data-en="Revenue & Land Matters" data-hi="राजस्व एवं भूमि विवाद">Revenue & Land Matters</strong>
-                            <p data-en="Mutation (Dakhil-Kharij), demarcation, partition suits, and U.P. Revenue Code matters."
-                               data-hi="दाखिल-खारिज, पैमाइश, बंटवारा वाद एवं उ.प्र. राजस्व संहिता से जुड़े मामले।">
-                                Mutation (Dakhil-Kharij), demarcation, partition suits, and U.P. Revenue Code matters.
-                            </p>
-                        </li>
-                        <li>
-                            <strong data-en="Criminal & Bail Matters" data-hi="फौजदारी एवं जमानत मामले">Criminal & Bail Matters</strong>
-                            <p data-en="Regular & anticipatory bail applications, Section 138 NI Act (Cheque Bounce), and trial defense."
-                               data-hi="नियमित एवं अग्रिम जमानत याचिकाएं, धारा 138 एन.आई. एक्ट (चेक बाउंस) एवं विचारण।">
-                                Regular & anticipatory bail applications, Section 138 NI Act (Cheque Bounce), and trial defense.
-                            </p>
-                        </li>
-                        <li>
-                            <strong data-en="Family & Matrimonial Law" data-hi="पारिवारिक एवं वैवाहिक मामले">Family & Matrimonial Law</strong>
-                            <p data-en="Maintenance (Section 144 BNSS / 125 CrPC), matrimonial disputes, and succession certificates."
-                               data-hi="भरण-पोषण, वैवाहिक विवाद एवं उत्तराधिकार प्रमाण पत्र संबंधी मामले।">
-                                Maintenance (Section 144 BNSS / 125 CrPC), matrimonial disputes, and succession certificates.
-                            </p>
-                        </li>
+                <div class="row-content" id="c-row2">
+                    <ul>
+                        <li>Civil Suits, Injunctions &amp; Property Disputes</li>
+                        <li>Criminal Matters &amp; Bail Applications</li>
+                        <li>Revenue &amp; Land Record Matters</li>
+                        <li>Legal Notices, Agreements &amp; Drafting</li>
+                        <li>Family &amp; Matrimonial Disputes</li>
                     </ul>
                 </div>
+            </div>
+
+            <!-- 03 / Court Portals Shortcut -->
+            <div class="row-item">
+                <button type="button" class="row-header" onclick="switchTab('portals')">
+                    <span class="row-title" id="t-row3">03 / Court Portals</span>
+                    <span class="row-arrow">&rsaquo;</span>
+                </button>
+            </div>
+
+            <!-- 04 / Office & Contact Details -->
+            <section class="contact-section">
+                <h2 class="section-heading" id="t-row4">04 / Office &amp; Contact Details</h2>
+                <p class="detail-line"><strong id="lbl-court">Court Address:</strong> <span id="val-court">District &amp; Sessions Court Campus, Kachahari, Varanasi, U.P.</span></p>
+                <p class="detail-line"><strong id="lbl-office">Office Address:</strong> <span id="val-office">Bahadurpur, Padav, Chandauli / Varanasi, U.P.</span></p>
+                <p class="detail-line"><strong id="lbl-phone">Phone:</strong> <a href="tel:+919473622144">+91 9473622144</a></p>
+                <p class="detail-line"><strong id="lbl-email">Email:</strong> <a href="mailto:advmohibalam@gmail.com">advmohibalam@gmail.com</a></p>
+                <p class="detail-line"><strong id="lbl-hours">Consultation Hours:</strong> <span id="val-hours">Mon to Sat (10:00 AM - 4:30 PM)</span></p>
             </section>
+        </main>
 
-            <!-- Always Open: Office & Contact Details -->
-            <section class="card">
-                <h2 data-en="📍 Office & Contact Details" data-hi="📍 कार्यालय एवं संपर्क विवरण">📍 Office & Contact Details</h2>
-                <p style="font-size: 0.89rem; color: #374151; line-height: 1.8;">
-                    <strong data-en="Court Address:" data-hi="न्यायालय पता:">Court Address:</strong> <span data-en="District & Sessions Court Campus, Kachahari, Varanasi, U.P." data-hi="जनपद एवं सत्र न्यायालय परिसर, कचहरी, वाराणसी, उ.प्र.">District & Sessions Court Campus, Kachahari, Varanasi, U.P.</span><br>
-                    <strong data-en="Office Address:" data-hi="कार्यालय पता:">Office Address:</strong> <span data-en="Bahadurpur, Padav, Chandauli / Varanasi, U.P." data-hi="बहादुरपुर, पड़ाव, चंदौली / वाराणसी, उ.प्र.">Bahadurpur, Padav, Chandauli / Varanasi, U.P.</span><br>
-                    <strong data-en="Phone:" data-hi="फ़ोन:">Phone:</strong> +91 9473622144<br>
-                    <strong data-en="Email:" data-hi="ईमेल:">Email:</strong> advmohibalam@gmail.com<br>
-                    <strong data-en="Consultation Hours:" data-hi="संपर्क समय:">Consultation Hours:</strong> <span data-en="Monday to Saturday (10:00 AM - 4:30 PM)" data-hi="सोमवार से शनिवार (सुबह 10:00 से शाम 4:30 तक)">Monday to Saturday (10:00 AM - 4:30 PM)</span>
-                </p>
-            </section>
-        </div>
-
-        <!-- TAB 2: OFFICIAL COURT & LAND PORTALS -->
-        <div id="tab-portals" class="tab-panel">
-            <section class="card">
-                <h2 data-en="🏛️ Official Court & Land Portals" data-hi="🏛️ आधिकारिक न्यायालय एवं राजस्व पोर्टल">🏛️ Official Court & Land Portals</h2>
-                <p style="font-size: 0.86rem; color: #4b5563; margin-bottom: 12px;"
-                   data-en="Direct official government portals for checking case status, cause lists, court orders, and land records (Khatauni):"
-                   data-hi="केस की स्थिति, वाद सूची, न्यायालय आदेश और खतौनी देखने के लिए सीधे आधिकारिक सरकारी लिंक:">
-                    Direct official government portals for checking case status, cause lists, court orders, and land records (Khatauni):
-                </p>
-
-                <div class="portal-list">
-                    <a href="https://services.ecourts.gov.in/" target="_blank" rel="noopener noreferrer" class="portal-card-btn">
-                        <div>
-                            <strong data-en="⚖️ eCourts Case Status" data-hi="⚖️ ई-कोर्ट केस स्टेटस">⚖️ eCourts Case Status</strong>
-                            <small data-en="Check case status, next hearing date & court orders via CNR/Case No." data-hi="CNR या केस नंबर से मुकदमे की स्थिति, अगली तारीख और आदेश देखें">Check case status, next hearing date & court orders via CNR/Case No.</small>
-                        </div>
-                        <span class="portal-arrow">↗</span>
-                    </a>
-
-                    <a href="https://upbhulekh.gov.in/" target="_blank" rel="noopener noreferrer" class="portal-card-btn">
-                        <div>
-                            <strong data-en="📜 UP Bhulekh (Khatauni)" data-hi="📜 यूपी भूलेख (खतौनी नकल)">📜 UP Bhulekh (Khatauni)</strong>
-                            <small data-en="View official Uttar Pradesh land records & Khatauni copy online" data-hi="उत्तर प्रदेश की खतौनी और भूमि अभिलेख ऑनलाइन देखें">View official Uttar Pradesh land records & Khatauni copy online</small>
-                        </div>
-                        <span class="portal-arrow">↗</span>
-                    </a>
-
-                    <a href="https://varanasi.dcourts.gov.in/" target="_blank" rel="noopener noreferrer" class="portal-card-btn">
-                        <div>
-                            <strong data-en="🏛️ District Court Varanasi" data-hi="🏛️ जिला एवं सत्र न्यायालय वाराणसी">🏛️ District Court Varanasi</strong>
-                            <small data-en="Official Varanasi District Court daily cause list, notices & judges list" data-hi="वाराणसी कचहरी की दैनिक वाद सूची, सूचनाएं और न्यायाधीश सूची">Official Varanasi District Court daily cause list, notices & judges list</small>
-                        </div>
-                        <span class="portal-arrow">↗</span>
-                    </a>
-
-                    <a href="https://igrsup.gov.in/" target="_blank" rel="noopener noreferrer" class="portal-card-btn">
-                        <div>
-                            <strong data-en="📑 UP Stamp & Registration" data-hi="📑 यूपी स्टाम्प एवं रजिस्ट्री">📑 UP Stamp & Registration</strong>
-                            <small data-en="Property registration details, circle rate & stamp duty portal" data-hi="संपत्ति रजिस्ट्री विवरण, सर्किल रेट और स्टाम्प शुल्क पोर्टल">Property registration details, circle rate & stamp duty portal</small>
-                        </div>
-                        <span class="portal-arrow">↗</span>
-                    </a>
+        <!-- TAB 2: Official Public Court Portals -->
+        <section id="view-portals" class="tab-view">
+            <a href="https://services.ecourts.gov.in/ecourtindia_v6/" target="_blank" rel="noopener" class="portal-item">
+                <div>
+                    <div class="portal-name">eCourts Services</div>
+                    <div class="portal-desc">Case Status, Cause List &amp; Court Orders</div>
                 </div>
-            </section>
-        </div>
+                <span class="portal-arrow">&rsaquo;</span>
+            </a>
+            <a href="https://allahabadhighcourt.in/" target="_blank" rel="noopener" class="portal-item">
+                <div>
+                    <div class="portal-name">Allahabad High Court</div>
+                    <div class="portal-desc">Judgments, Case Status &amp; Filing</div>
+                </div>
+                <span class="portal-arrow">&rsaquo;</span>
+            </a>
+            <a href="https://upbhulekh.gov.in/" target="_blank" rel="noopener" class="portal-item">
+                <div>
+                    <div class="portal-name">UP Bhulekh</div>
+                    <div class="portal-desc">Khatauni &amp; Land Record Verification</div>
+                </div>
+                <span class="portal-arrow">&rsaquo;</span>
+            </a>
+            <a href="https://vaad.up.nic.in/" target="_blank" rel="noopener" class="portal-item">
+                <div>
+                    <div class="portal-name">UP Revenue Court (RCCMS)</div>
+                    <div class="portal-desc">Revenue Case Status &amp; Orders</div>
+                </div>
+                <span class="portal-arrow">&rsaquo;</span>
+            </a>
+            <a href="https://districts.ecourts.gov.in/varanasi" target="_blank" rel="noopener" class="portal-item">
+                <div>
+                    <div class="portal-name">District Court Varanasi</div>
+                    <div class="portal-desc">Official District Court Portal</div>
+                </div>
+                <span class="portal-arrow">&rsaquo;</span>
+            </a>
+        </section>
 
+        <!-- Footer -->
+        <footer class="site-footer">
+            <p>&copy; 2026 Adv Mohammad Mohib Alam | Enrolment No. UP44367/26. All Rights Reserved.</p>
+            <p id="disclaimer">Disclaimer: This portal is strictly for informational purposes and provides direct links to official public portals in compliance with Bar Council of India rules.</p>
+        </footer>
     </div>
 
-    <footer>
-        <p>© 2026 Adv Mohammad Mohib Alam | Enrolment No. UP44367/26. All Rights Reserved.</p>
-        <p data-en="Disclaimer: This portal is strictly for informational purposes and provides direct links to official public portals in compliance with Bar Council of India rules."
-           data-hi="अस्वीकरण: यह पोर्टल केवल सामान्य सूचना के उद्देश्य से है और बार काउंसिल ऑफ इंडिया के नियमों के अनुरूप आधिकारिक सार्वजनिक पोर्टलों के सीधे लिंक प्रदान करता है।">
-            Disclaimer: This portal is strictly for informational purposes and provides direct links to official public portals in compliance with Bar Council of India rules.
-        </p>
-    </footer>
-
-    <!-- Fixed Bottom Navigation + Contact Bar -->
+    <!-- Fixed Bottom Dock -->
     <div class="bottom-dock">
-        <div class="nav-tabs">
-            <button type="button" class="nav-tab-btn active" id="nav-btn-profile" onclick="switchTab('profile')">
-                <span>👤</span>
-                <span data-en="Profile & Practice" data-hi="परिचय एवं कार्यक्षेत्र">Profile & Practice</span>
+        <div class="dock-tabs">
+            <button type="button" class="dock-tab active" id="tab-profile" onclick="switchTab('profile')">
+                <span class="dot-indicator"></span>
+                <span id="lbl-tab-profile">Profile &amp; Practice</span>
             </button>
-            <button type="button" class="nav-tab-btn" id="nav-btn-portals" onclick="switchTab('portals')">
-                <span>🏛️</span>
-                <span data-en="Court Portals" data-hi="कोर्ट व भूलेख पोर्टल">Court Portals</span>
+            <button type="button" class="dock-tab" id="tab-portals" onclick="switchTab('portals')">
+                <span class="dot-indicator"></span>
+                <span id="lbl-tab-portals">Court Portals</span>
             </button>
         </div>
-        <div class="sticky-contact">
-            <a href="tel:+919473622144" class="sticky-btn">📞 <span data-en="Call" data-hi="कॉल">Call</span></a>
-            <a href="#" onclick="openSmartWhatsApp(event)" class="sticky-btn">💬 <span>WhatsApp</span></a>
-            <a href="mailto:advmohibalam@gmail.com" class="sticky-btn">✉️ <span data-en="Email" data-hi="ईमेल">Email</span></a>
+        <div class="dock-actions">
+            <a href="tel:+919473622144" class="action-btn">
+                <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+                <span id="btn-call">Call</span>
+            </a>
+            <a href="https://wa.me/919473622144" target="_blank" rel="noopener" class="action-btn">
+                <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                </svg>
+                <span id="btn-wa">WhatsApp</span>
+            </a>
+            <a href="mailto:advmohibalam@gmail.com" class="action-btn">
+                <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                    <polyline points="22,6 12,13 2,6"/>
+                </svg>
+                <span id="btn-email">Email</span>
+            </a>
         </div>
     </div>
 
     <script>
         let currentLang = 'en';
 
-        function acceptDisclaimer() {
-            const modal = document.getElementById('disclaimer-modal');
-            if (modal) modal.classList.add('hidden');
-        }
+        // Hide "Install App" button automatically when running inside APK / WebView / Standalone PWA
+        (function hideInstallInApp() {
+            const ua = navigator.userAgent || '';
+            const isAndroidWebView = /; wv\)/i.test(ua) || (/\bAndroid\b/i.test(ua) && /\bVersion\/\d/i.test(ua));
+            const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+            const isCapacitor = typeof window.Capacitor !== 'undefined';
 
-        function toggleAccordion(id) {
-            const target = document.getElementById(id);
-            const isCurrentlyOpen = target.classList.contains('open');
-
-            document.querySelectorAll('.accordion-card').forEach(card => {
-                card.classList.remove('open');
-            });
-
-            if (!isCurrentlyOpen) {
-                target.classList.add('open');
+            if (isAndroidWebView || isStandalone || isCapacitor) {
+                const btn = document.getElementById('install-btn');
+                if (btn) btn.classList.add('hide-in-app');
             }
+        })();
+
+        function toggleRow(btn) {
+            btn.parentElement.classList.toggle('open');
         }
 
-        function switchTab(tabName) {
-            document.getElementById('tab-profile').classList.remove('active');
-            document.getElementById('tab-portals').classList.remove('active');
-            document.getElementById('nav-btn-profile').classList.remove('active');
-            document.getElementById('nav-btn-portals').classList.remove('active');
-
-            document.getElementById('tab-' + tabName).classList.add('active');
-            document.getElementById('nav-btn-' + tabName).classList.add('active');
+        function switchTab(tab) {
+            document.getElementById('view-profile').classList.toggle('active', tab === 'profile');
+            document.getElementById('view-portals').classList.toggle('active', tab === 'portals');
+            document.getElementById('tab-profile').classList.toggle('active', tab === 'profile');
+            document.getElementById('tab-portals').classList.toggle('active', tab === 'portals');
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function toggleLanguage() {
             currentLang = currentLang === 'en' ? 'hi' : 'en';
-            const btn = document.getElementById('lang-toggle');
-            btn.textContent = currentLang === 'en' ? 'हिंदी' : 'English';
+            const isHi = currentLang === 'hi';
 
-            document.querySelectorAll('[data-en]').forEach(el => {
-                el.textContent = el.getAttribute('data-' + currentLang);
-            });
+            document.getElementById('lang-toggle').textContent = isHi ? 'English' : 'हिंदी';
+            document.getElementById('hero-name').innerHTML = isHi ? 'मोहम्मद<br>मोहिब आलम' : 'Mohammad<br>Mohib Alam';
+            document.getElementById('hero-sub').textContent = isHi ? '/ अधिवक्ता · जिला एवं सत्र न्यायालय, वाराणसी' : '/ ADVOCATE · District & Sessions Court, Varanasi';
+            document.getElementById('enrol-badge').textContent = isHi ? 'पंजीकरण सं.: UP44367/26' : 'Enrolment No: UP44367/26';
+            document.getElementById('install-text').textContent = isHi ? 'ऐप इंस्टॉल करें' : 'Install App';
+
+            document.getElementById('t-row1').textContent = isHi ? '01 / पेशेवर परिचय' : '01 / Professional Profile';
+            document.getElementById('c-row1').innerHTML = isHi
+                ? '<p>बार काउंसिल ऑफ उत्तर प्रदेश में पंजीकृत अधिवक्ता (पंजीकरण सं.: <strong>UP44367/26</strong>), जिला एवं सत्र न्यायालय, वाराणसी में कार्यरत।</p><p style="margin-top:8px;">बार काउंसिल ऑफ इंडिया के नियमों के पालन के साथ स्पष्ट कानूनी दस्तावेज़ीकरण और न्यायिक प्रक्रिया के प्रति समर्पित।</p>'
+                : '<p>Advocate enrolled with the Bar Council of Uttar Pradesh (Enrolment No: <strong>UP44367/26</strong>), practicing at the District &amp; Sessions Court, Varanasi.</p><p style="margin-top:8px;">Committed to diligent legal representation, clear documentation, and strict adherence to professional ethics under the Bar Council of India rules.</p>';
+
+            document.getElementById('t-row2').textContent = isHi ? '02 / कार्य क्षेत्र' : '02 / Areas of Practice';
+            document.getElementById('c-row2').innerHTML = isHi
+                ? '<ul><li>दीवानी वाद, निषेधाज्ञा एवं संपत्ति विवाद</li><li>फौजदारी मामले एवं जमानत प्रार्थना पत्र</li><li>राजस्व एवं भूमि अभिलेख (खतौनी) मामले</li><li>लीगल नोटिस, अनुबंध एवं ड्राफ्टिंग</li><li>पारिवारिक एवं वैवाहिक विवाद</li></ul>'
+                : '<ul><li>Civil Suits, Injunctions &amp; Property Disputes</li><li>Criminal Matters &amp; Bail Applications</li><li>Revenue &amp; Land Record Matters</li><li>Legal Notices, Agreements &amp; Drafting</li><li>Family &amp; Matrimonial Disputes</li></ul>';
+
+            document.getElementById('t-row3').textContent = isHi ? '03 / न्यायालय पोर्टल' : '03 / Court Portals';
+            document.getElementById('t-row4').textContent = isHi ? '04 / कार्यालय एवं संपर्क विवरण' : '04 / Office & Contact Details';
+            document.getElementById('lbl-court').textContent = isHi ? 'न्यायालय पता:' : 'Court Address:';
+            document.getElementById('val-court').textContent = isHi ? 'जिला एवं सत्र न्यायालय परिसर, कचहरी, वाराणसी, उ.प्र.' : 'District & Sessions Court Campus, Kachahari, Varanasi, U.P.';
+            document.getElementById('lbl-office').textContent = isHi ? 'कार्यालय पता:' : 'Office Address:';
+            document.getElementById('val-office').textContent = isHi ? 'बहादुरपुर, पड़ाव, चंदौली / वाराणसी, उ.प्र.' : 'Bahadurpur, Padav, Chandauli / Varanasi, U.P.';
+            document.getElementById('lbl-phone').textContent = isHi ? 'फ़ोन:' : 'Phone:';
+            document.getElementById('lbl-email').textContent = isHi ? 'ईमेल:' : 'Email:';
+            document.getElementById('lbl-hours').textContent = isHi ? 'परामर्श समय:' : 'Consultation Hours:';
+            document.getElementById('val-hours').textContent = isHi ? 'सोमवार से शनिवार (सुबह 10:00 - शाम 4:30 बजे)' : 'Mon to Sat (10:00 AM - 4:30 PM)';
+
+            document.getElementById('disclaimer').textContent = isHi
+                ? 'अस्वीकरण: यह पोर्टल केवल सूचनात्मक उद्देश्यों के लिए है और बार काउंसिल ऑफ इंडिया के नियमों के अनुसार आधिकारिक सार्वजनिक पोर्टलों के सीधे लिंक प्रदान करता है।'
+                : 'Disclaimer: This portal is strictly for informational purposes and provides direct links to official public portals in compliance with Bar Council of India rules.';
+
+            document.getElementById('lbl-tab-profile').textContent = isHi ? 'प्रोफ़ाइल व कार्य' : 'Profile & Practice';
+            document.getElementById('lbl-tab-portals').textContent = isHi ? 'कोर्ट पोर्टल' : 'Court Portals';
+            document.getElementById('btn-call').textContent = isHi ? 'कॉल' : 'Call';
+            document.getElementById('btn-wa').textContent = isHi ? 'व्हाट्सएप' : 'WhatsApp';
+            document.getElementById('btn-email').textContent = isHi ? 'ईमेल' : 'Email';
         }
-
-        function openSmartWhatsApp(e) {
-            e.preventDefault();
-            const hour = new Date().getHours();
-            let greeting = currentLang === 'hi' ? 'नमस्ते' : 'Hello';
-            if (hour < 12) greeting = currentLang === 'hi' ? 'सुप्रभात' : 'Good Morning';
-            else if (hour < 17) greeting = currentLang === 'hi' ? 'नमस्कार' : 'Good Afternoon';
-            else greeting = currentLang === 'hi' ? 'शुभ संध्या' : 'Good Evening';
-
-            const msg = currentLang === 'hi'
-                ? `${greeting} Adv Mohammad Mohib Alam जी, मुझे एक सामान्य कानूनी जानकारी के संबंध में संपर्क करना है।`
-                : `${greeting} Adv Mohammad Mohib Alam, I would like to connect regarding a general legal query.`;
-
-            window.open(`https://wa.me/919473622144?text=${encodeURIComponent(msg)}`, '_blank');
-        }
-
-        function applyAppModeUI() {
-            const isApp = navigator.userAgent.includes('AdvMohibAndroidApp') ||
-                          navigator.userAgent.includes('; wv') ||
-                          typeof window.Capacitor !== 'undefined';
-            if (isApp) {
-                const topGetApp = document.getElementById('top-get-app-btn');
-                const topNavbar = document.getElementById('top-navbar');
-                if (topGetApp) topGetApp.style.display = 'none';
-                if (topNavbar) topNavbar.classList.add('in-app-mode');
-            }
-        }
-        applyAppModeUI();
-        window.addEventListener('DOMContentLoaded', applyAppModeUI);
-        window.addEventListener('load', applyAppModeUI);
     </script>
 </body>
 </html>

@@ -2,177 +2,372 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Adv. Mohammad Mohib Alam</title>
+
+  <!-- Favicon & Social Preview Meta Tags (#18) -->
+  <link rel="icon" type="image/png" href="logo.png">
+  <meta name="description" content="Adv. Mohammad Mohib Alam | District & Sessions Court, Varanasi. Enrolment No: UP44367/26. Informational profile compliant with BCI Rule 36.">
+  <meta property="og:title" content="Adv. Mohammad Mohib Alam">
+  <meta property="og:description" content="District & Sessions Court, Varanasi | Enrolment No: UP44367/26">
+  <meta property="og:image" content="https://advmohammadmohibalam.github.io/logo.png">
+  <meta property="og:url" content="https://advmohammadmohibalam.github.io">
+  <meta property="og:type" content="website">
+
+  <!-- Premium Google Fonts (#2) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
   <style>
+    :root {
+      --bg: #f4f5f7;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --navy: #0b162c;
+      --gold: #c9a227;
+      --gold-soft: rgba(201, 162, 39, 0.14);
+      --surface: #f8fafc;
+      --shadow: 0 10px 30px rgba(11, 22, 44, 0.08);
+    }
+    body.dark {
+      --bg: #070d19;
+      --card: #0f1a2e;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #1e2e4a;
+      --navy: #060b14;
+      --surface: #15233d;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+    html {
+      scroll-behavior: smooth;
     }
     body {
-      background-color: #f4f6f9;
-      color: #1e293b;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
       line-height: 1.6;
-      padding: 20px 16px;
+      padding: 16px 14px 86px;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
-    .container {
-      max-width: 680px;
-      margin: 0 auto;
-      background: #ffffff;
-      border-radius: 14px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
-      overflow: hidden;
-    }
-    .header {
-      background: #0f172a;
+
+    /* App Splash Screen (#12) */
+    #splash {
+      position: fixed;
+      inset: 0;
+      background: #0b162c;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       color: #ffffff;
-      text-align: center;
-      padding: 30px 20px 28px;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
     }
-    #greeting-msg {
-      font-size: 13px;
-      color: #facc15;
-      font-weight: 600;
-      margin-bottom: 14px;
-      letter-spacing: 0.4px;
+    #splash.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
     }
-    .logo {
+    #splash img {
       width: 96px;
       height: 96px;
       border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid rgba(255, 255, 255, 0.3);
+      border: 2px solid var(--gold);
+      background: #000000;
+      box-shadow: 0 0 28px rgba(201, 162, 39, 0.35);
       margin-bottom: 14px;
-      background-color: #000000;
+      animation: pulse 1.2s ease-in-out infinite alternate;
     }
+    #splash h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      letter-spacing: 0.4px;
+      color: #ffffff;
+    }
+    @keyframes pulse {
+      from { transform: scale(0.96); }
+      to { transform: scale(1.03); }
+    }
+
+    /* Offline Notice Banner (#20) */
+    #offline-banner {
+      display: none;
+      position: sticky;
+      top: 8px;
+      z-index: 900;
+      max-width: 680px;
+      margin: 0 auto 12px;
+      background: #b91c1c;
+      color: #ffffff;
+      text-align: center;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 4px 14px rgba(185, 28, 28, 0.3);
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    /* Header */
+    .header {
+      position: relative;
+      background: linear-gradient(160deg, var(--navy) 0%, #152544 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 54px 20px 30px;
+      border-bottom: 3px solid var(--gold);
+    }
+    .top-controls {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .ctrl-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+    }
+    #greeting-msg {
+      font-size: 12.5px;
+      color: #f3d266;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 14px;
+    }
+    .logo {
+      width: 102px;
+      height: 102px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--gold);
+      box-shadow: 0 0 24px rgba(201, 162, 39, 0.35);
+      background-color: #000000;
+      margin-bottom: 14px;
+    }
+    /* Responsive single-line name (#3) */
     .header h1 {
-      font-size: 24px;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(19px, 5.2vw, 27px);
       font-weight: 700;
-      letter-spacing: 0.3px;
+      white-space: nowrap;
+      letter-spacing: 0.2px;
       margin-bottom: 6px;
     }
     .header .subtitle {
       font-size: 14px;
       color: #cbd5e1;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
     .badge {
       display: inline-block;
-      background: rgba(255, 255, 255, 0.12);
-      color: #f8fafc;
+      background: var(--gold-soft);
+      border: 1px solid rgba(201, 162, 39, 0.45);
+      color: #f8e5a0;
       font-size: 12px;
-      padding: 4px 12px;
+      font-weight: 600;
+      padding: 5px 14px;
       border-radius: 20px;
       letter-spacing: 0.4px;
     }
+
+    /* Sections & Scroll Animations (#19) */
     .content {
-      padding: 26px 22px;
+      padding: 24px 20px;
     }
     .section {
       margin-bottom: 24px;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .section.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
     .section h2 {
-      font-size: 16px;
-      color: #0f172a;
-      border-bottom: 2px solid #e2e8f0;
-      padding-bottom: 6px;
-      margin-bottom: 12px;
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      color: var(--text);
+      padding-bottom: 7px;
+      margin-bottom: 14px;
+      border-bottom: 2px solid var(--border);
+      position: relative;
     }
-    .info-list {
-      list-style: none;
+    .section h2::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 48px;
+      height: 2px;
+      background: var(--gold);
+    }
+
+    .about-text {
       font-size: 14px;
-      color: #334155;
+      color: var(--muted);
     }
-    .info-list li {
-      padding: 7px 0;
-      border-bottom: 1px dashed #e2e8f0;
+
+    /* Education Timeline (#15) */
+    .timeline {
+      position: relative;
+      padding-left: 22px;
+      border-left: 2px solid var(--gold);
     }
-    .info-list li:last-child {
-      border-bottom: none;
+    .timeline-item {
+      position: relative;
+      margin-bottom: 16px;
     }
-    .info-list strong {
-      color: #0f172a;
+    .timeline-item:last-child {
+      margin-bottom: 0;
     }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -28px;
+      top: 6px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 2px solid var(--card);
+      box-shadow: 0 0 0 2px var(--gold);
+    }
+    .timeline-title {
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--text);
+    }
+    .timeline-sub {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Chamber Card & Live Status (#6, #14) */
     .address-box {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
       font-size: 14px;
-      color: #334155;
+      color: var(--text);
       margin-bottom: 12px;
     }
-    .timing-text {
-      margin-top: 8px;
-      padding-top: 8px;
-      border-top: 1px dashed #cbd5e1;
+    .status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
       font-size: 13px;
-      color: #0f172a;
     }
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+    .live-open {
+      background: rgba(22, 163, 74, 0.14);
+      color: #16a34a;
+    }
+    .live-closed {
+      background: rgba(220, 38, 38, 0.12);
+      color: #dc2626;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    /* Action Buttons */
     .buttons {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 12px;
+      gap: 10px;
     }
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      flex: 1 1 200px;
-      padding: 12px 18px;
-      border-radius: 8px;
+      flex: 1 1 190px;
+      padding: 12px 16px;
+      border-radius: 10px;
       text-decoration: none;
       font-size: 14px;
       font-weight: 600;
+      border: none;
+      cursor: pointer;
       transition: transform 0.15s ease, opacity 0.2s ease;
     }
-    .btn:hover {
-      opacity: 0.92;
-      transform: translateY(-1px);
+    .btn:active {
+      transform: scale(0.98);
     }
-    .btn-call {
-      background-color: #16a34a;
-      color: #ffffff;
-    }
-    .btn-whatsapp {
-      background-color: #25D366;
-      color: #ffffff;
-    }
-    .btn-linkedin {
-      background-color: #0A66C2;
-      color: #ffffff;
-    }
-    .btn-email {
-      background-color: #0f172a;
-      color: #ffffff;
-    }
-    .btn-map {
-      background-color: #ea4335;
-      color: #ffffff;
-      width: 100%;
-    }
-    /* Stylish APK Download Section (Sirf Website par dikhega) */
+    .btn-call { background: #16a34a; color: #ffffff; }
+    .btn-whatsapp { background: #25D366; color: #ffffff; }
+    .btn-linkedin { background: #0A66C2; color: #ffffff; }
+    .btn-email { background: #0b162c; color: #ffffff; border: 1px solid rgba(255,255,255,0.12); }
+    .btn-map { background: #ea4335; color: #ffffff; width: 100%; }
+    .btn-vcard { background: var(--gold); color: #0b162c; }
+    .btn-share { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+
+    /* Website Only: APK Download Box */
     .apk-section {
       text-align: center;
-      margin-top: 28px;
+      margin-top: 26px;
       padding: 20px 16px;
-      background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%);
-      border: 1px solid #cbd5e1;
-      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
     }
     .apk-section h2 {
       border-bottom: none;
-      margin-bottom: 6px;
-      font-size: 16px;
-      color: #0f172a;
+      margin-bottom: 4px;
+    }
+    .apk-section h2::after {
+      display: none;
     }
     .apk-section p {
       font-size: 13px;
-      color: #475569;
+      color: var(--muted);
       margin-bottom: 14px;
     }
     .btn-apk {
@@ -181,38 +376,37 @@
       justify-content: center;
       gap: 10px;
       padding: 13px 26px;
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      background: linear-gradient(135deg, #0b162c 0%, #1e3a8a 100%);
       color: #ffffff;
       text-decoration: none;
       border-radius: 10px;
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 600;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25);
-      transition: transform 0.15s ease, box-shadow 0.2s ease;
+      box-shadow: 0 6px 16px rgba(11, 22, 44, 0.25);
+      border: 1px solid rgba(201, 162, 39, 0.4);
     }
-    .btn-apk:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.35);
-    }
-    /* QR Section (Sirf App ke andar dikhega) */
+
+    /* App Only: QR Box */
     .qr-section {
       display: none;
       text-align: center;
-      margin-top: 28px;
+      margin-top: 26px;
       padding-top: 20px;
-      border-top: 1px solid #e2e8f0;
+      border-top: 1px solid var(--border);
     }
     .qr-section h2 {
       border-bottom: none;
       margin-bottom: 4px;
     }
+    .qr-section h2::after {
+      display: none;
+    }
     .qr-link {
       display: inline-block;
       padding: 12px;
       background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      border: 2px solid var(--gold);
+      border-radius: 14px;
       margin-top: 10px;
     }
     .qr-link img {
@@ -221,55 +415,163 @@
     }
     .qr-url {
       margin-top: 8px;
-      font-size: 12px;
-      color: #475569;
+      font-size: 12.5px;
+      color: var(--muted);
       font-weight: 600;
     }
+
     .footer {
-      background: #f8fafc;
-      border-top: 1px solid #e2e8f0;
-      padding: 16px 22px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 16px 20px;
       font-size: 12px;
-      color: #64748b;
+      color: var(--muted);
       text-align: center;
+    }
+
+    /* Sticky Bottom Quick Bar (#13) */
+    .sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 12px;
+      z-index: 800;
+      box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.08);
+    }
+    .sticky-bar a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    /* BCI Rule 36 Disclaimer Modal (#17) */
+    #bci-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 13, 25, 0.78);
+      backdrop-filter: blur(4px);
+      z-index: 9500;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-card {
+      background: var(--card);
+      color: var(--text);
+      max-width: 480px;
+      width: 100%;
+      border-radius: 16px;
+      padding: 24px 20px;
+      border: 1px solid var(--gold);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+    }
+    .modal-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 19px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    .modal-card p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 18px;
+      line-height: 1.55;
+    }
+    .modal-btn {
+      width: 100%;
+      padding: 12px;
+      background: #0b162c;
+      color: #ffffff;
+      border: 1px solid var(--gold);
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
     }
   </style>
 </head>
 <body>
 
+  <!-- Splash Screen -->
+  <div id="splash">
+    <img src="logo.png" alt="Logo">
+    <h2>Adv. Mohammad Mohib Alam</h2>
+  </div>
+
+  <!-- BCI Rule 36 Disclaimer Pop-up -->
+  <div id="bci-modal">
+    <div class="modal-card">
+      <h3>Disclaimer (BCI Rule 36)</h3>
+      <p>
+        As per the rules of the Bar Council of India, advocates are prohibited from soliciting work or advertising. This website is strictly for informational purposes only and is not intended to solicit or advertise. By clicking "I Agree", you acknowledge that you are seeking information of your own accord.
+      </p>
+      <button id="bci-agree" class="modal-btn">I Agree &amp; Continue</button>
+    </div>
+  </div>
+
+  <!-- Offline Notice Banner -->
+  <div id="offline-banner">
+    You are offline &mdash; Call, Address &amp; Profile details are still available.
+  </div>
+
   <div class="container">
     <div class="header">
+      <div class="top-controls">
+        <button id="lang-btn" class="ctrl-btn" aria-label="Switch Language">&#127760; हिंदी</button>
+        <button id="theme-btn" class="ctrl-btn" aria-label="Toggle Theme">&#127769; Dark</button>
+      </div>
       <p id="greeting-msg"></p>
       <img src="logo.png" alt="Adv. Mohammad Mohib Alam Logo" class="logo">
       <h1>Adv. Mohammad Mohib Alam</h1>
-      <p class="subtitle">District &amp; Sessions Court, Varanasi</p>
+      <p class="subtitle" data-en="District &amp; Sessions Court, Varanasi" data-hi="ज़िला एवं सत्र न्यायालय, वाराणसी">District &amp; Sessions Court, Varanasi</p>
       <span class="badge">Enrolment No: UP44367/26</span>
     </div>
 
     <div class="content">
-      <div class="section">
-        <h2>About</h2>
-        <p style="font-size: 14px; color: #334155;">
+      <div class="section visible">
+        <h2 data-en="About" data-hi="परिचय">About</h2>
+        <p class="about-text" data-en="Advocate enrolled with the Bar Council of Uttar Pradesh (Enrolment No: UP44367/26), practicing at the District &amp; Sessions Court, Varanasi. Committed to diligent legal representation, clear documentation, and strict adherence to professional ethics under Bar Council of India rules." data-hi="बार काउंसिल ऑफ उत्तर प्रदेश में पंजीकृत अधिवक्ता (एनरोलमेंट नं: UP44367/26), ज़िला एवं सत्र न्यायालय, वाराणसी में कार्यरत। बार काउंसिल ऑफ इंडिया के नियमों और पेशेवर नैतिकता के पूर्ण पालन के साथ समर्पित कानूनी प्रतिनिधित्व।">
           Advocate enrolled with the Bar Council of Uttar Pradesh (Enrolment No: UP44367/26), practicing at the District &amp; Sessions Court, Varanasi. Committed to diligent legal representation, clear documentation, and strict adherence to professional ethics under Bar Council of India rules.
         </p>
       </div>
 
       <div class="section">
-        <h2>Education</h2>
-        <ul class="info-list">
-          <li><strong>LL.B.</strong> &mdash; Mahatma Gandhi Kashi Vidyapith (MGKVP), Varanasi</li>
-          <li><strong>B.A.</strong> &mdash; Prof. Rajendra Singh (Rajju Bhaiya) University, Prayagraj</li>
-          <li><strong>10th &amp; 12th</strong> &mdash; Shree Harishchandra Intermediate College, Varanasi</li>
-        </ul>
+        <h2 data-en="Education" data-hi="शिक्षा">Education</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-title">LL.B.</div>
+            <div class="timeline-sub">Mahatma Gandhi Kashi Vidyapith (MGKVP), Varanasi</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-title">B.A.</div>
+            <div class="timeline-sub">Prof. Rajendra Singh (Rajju Bhaiya) University, Prayagraj</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-title">10th &amp; 12th</div>
+            <div class="timeline-sub">Shree Harishchandra Intermediate College, Varanasi</div>
+          </div>
+        </div>
       </div>
 
       <div class="section">
-        <h2>Chamber</h2>
+        <h2 data-en="Chamber" data-hi="चैंबर">Chamber</h2>
         <div class="address-box">
           Nai Basti, Bahadurpur, Padav, Post Jalilpur,<br>
           Dist. Chandauli, Uttar Pradesh &ndash; 232101
-          <div class="timing-text">
-            <strong>Chamber Timings:</strong> Monday &ndash; Saturday, 6:00 PM &ndash; 9:00 PM
+          <div class="status-row">
+            <span><strong>Timings:</strong> Mon &ndash; Sat, 6:00 PM &ndash; 9:00 PM</span>
+            <span id="chamber-status" class="live-badge live-closed"><span class="dot"></span>Checking...</span>
           </div>
         </div>
         <a href="https://maps.app.goo.gl/HfDVKMHDSuFqcHky5" target="_blank" rel="noopener noreferrer" class="btn btn-map">
@@ -278,30 +580,36 @@
       </div>
 
       <div class="section">
-        <h2>Connect</h2>
+        <h2 data-en="Connect" data-hi="संपर्क करें">Connect</h2>
         <div class="buttons">
           <a href="tel:+919473622144" class="btn btn-call">
-            &#128222; Call Now
+            &#128222; <span data-en="Call Now" data-hi="कॉल करें">Call Now</span>
           </a>
-          <a href="https://wa.me/919473622144" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+          <a id="wa-btn" href="https://wa.me/919473622144" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
             &#128172; WhatsApp
           </a>
           <a href="https://www.linkedin.com/in/advmohammadmohibalam" target="_blank" rel="noopener noreferrer" class="btn btn-linkedin">
             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
               <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
             </svg>
-            Connect on LinkedIn
+            LinkedIn
           </a>
           <a href="mailto:advmohibalam@gmail.com" class="btn btn-email">
             &#9993; advmohibalam@gmail.com
           </a>
+          <button id="vcard-btn" class="btn btn-vcard">
+            &#128100; <span data-en="Save Contact" data-hi="नंबर सेव करें">Save Contact</span>
+          </button>
+          <button id="share-btn" class="btn btn-share">
+            &#128228; <span data-en="Share Profile" data-hi="प्रोफ़ाइल शेयर करें">Share Profile</span>
+          </button>
         </div>
       </div>
 
       <!-- Sirf Website Browser par dikhega -->
       <div id="apk-box" class="section apk-section">
-        <h2>Official Android App</h2>
-        <p>Fast access aur offline profile ke liye hamara official Android app download karein.</p>
+        <h2 data-en="Official Android App" data-hi="आधिकारिक एंड्रॉइड ऐप">Official Android App</h2>
+        <p data-en="Download the official Android app for quick access." data-hi="तुरंत एक्सेस के लिए आधिकारिक एंड्रॉइड ऐप डाउनलोड करें।">Download the official Android app for quick access.</p>
         <a href="app.apk" download class="btn-apk">
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
             <path d="M12 16l4-5h-3V4h-2v7H8l4 5zm-7 4h14v-2H5v2z"/>
@@ -313,9 +621,7 @@
       <!-- Sirf App (APK / PWA) ke andar dikhega -->
       <div id="qr-box" class="section qr-section">
         <h2>Share / Scan Website</h2>
-        <p style="font-size: 13px; color: #64748b;">
-          Scan QR code or tap on it to open the website
-        </p>
+        <p style="font-size: 13px; color: var(--muted);">Scan QR code or tap on it to open the website</p>
         <a href="https://advmohammadmohibalam.github.io" target="_blank" rel="noopener noreferrer" class="qr-link">
           <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https://advmohammadmohibalam.github.io"
                alt="QR Code - Adv. Mohammad Mohib Alam"
@@ -332,33 +638,168 @@
     </div>
   </div>
 
+  <!-- Sticky Bottom Action Bar -->
+  <nav class="sticky-bar" aria-label="Quick Actions">
+    <a href="tel:+919473622144"><span>&#128222;</span><span>Call</span></a>
+    <a id="wa-sticky" href="https://wa.me/919473622144" target="_blank" rel="noopener noreferrer"><span>&#128172;</span><span>WhatsApp</span></a>
+    <a href="https://maps.app.goo.gl/HfDVKMHDSuFqcHky5" target="_blank" rel="noopener noreferrer"><span>&#128205;</span><span>Location</span></a>
+  </nav>
+
   <script>
     (function () {
-      // Time-based Greeting Message
-      var hour = new Date().getHours();
-      var greet = document.getElementById('greeting-msg');
-      if (greet) {
-        if (hour < 12) greet.textContent = "Good Morning! Welcome to Official Profile";
-        else if (hour < 17) greet.textContent = "Good Afternoon! Welcome to Official Profile";
-        else greet.textContent = "Good Evening! Welcome to Official Profile";
+      // 1. Splash Screen
+      window.addEventListener('load', function () {
+        setTimeout(function () {
+          var s = document.getElementById('splash');
+          if (s) s.classList.add('hide');
+        }, 850);
+      });
+
+      // 2. Time-based Greeting & WhatsApp Dynamic Message (#9)
+      var now = new Date();
+      var hour = now.getHours();
+      var day = now.getDay(); // 0=Sun, 1=Mon..6=Sat
+      var timeGreet = hour < 12 ? "Good Morning" : (hour < 17 ? "Good Afternoon" : "Good Evening");
+
+      var greetEl = document.getElementById('greeting-msg');
+      if (greetEl) greetEl.textContent = timeGreet + "! Welcome to Official Profile";
+
+      var waMsg = encodeURIComponent(timeGreet + " Adv. Mohammad Mohib Alam, mujhe ek legal matter ke baare mein baat karni hai.");
+      var waUrl = "https://wa.me/919473622144?text=" + waMsg;
+      var waBtn = document.getElementById('wa-btn');
+      var waSticky = document.getElementById('wa-sticky');
+      if (waBtn) waBtn.href = waUrl;
+      if (waSticky) waSticky.href = waUrl;
+
+      // 3. Live Chamber Open / Closed Badge (Mon-Sat, 6 PM - 9 PM)
+      var statusEl = document.getElementById('chamber-status');
+      if (statusEl) {
+        var isOpen = (day >= 1 && day <= 6) && (hour >= 18 && hour < 21);
+        if (isOpen) {
+          statusEl.className = "live-badge live-open";
+          statusEl.innerHTML = '<span class="dot"></span>Open Now';
+        } else {
+          statusEl.className = "live-badge live-closed";
+          statusEl.innerHTML = '<span class="dot"></span>Closed &bull; Opens 6 PM';
+        }
       }
 
-      // Website vs App Toggle (APK Download vs QR Code)
+      // 4. BCI Rule 36 Disclaimer Modal
+      var modal = document.getElementById('bci-modal');
+      var agreeBtn = document.getElementById('bci-agree');
+      if (modal && !localStorage.getItem('bci_agreed_v1')) {
+        modal.style.display = 'flex';
+      }
+      if (agreeBtn) {
+        agreeBtn.addEventListener('click', function () {
+          localStorage.setItem('bci_agreed_v1', '1');
+          modal.style.display = 'none';
+        });
+      }
+
+      // 5. Dark / Light Mode Toggle
+      var themeBtn = document.getElementById('theme-btn');
+      if (localStorage.getItem('theme') === 'dark') {
+        document.body.classList.add('dark');
+        if (themeBtn) themeBtn.innerHTML = '&#9728;&#65039; Light';
+      }
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          var isDark = document.body.classList.toggle('dark');
+          localStorage.setItem('theme', isDark ? 'dark' : 'light');
+          themeBtn.innerHTML = isDark ? '&#9728;&#65039; Light' : '&#127769; Dark';
+        });
+      }
+
+      // 6. Language Toggle (English / Hindi)
+      var langBtn = document.getElementById('lang-btn');
+      var currentLang = 'en';
+      if (langBtn) {
+        langBtn.addEventListener('click', function () {
+          currentLang = currentLang === 'en' ? 'hi' : 'en';
+          langBtn.innerHTML = currentLang === 'en' ? '&#127760; हिंदी' : '&#127760; EN';
+          document.querySelectorAll('[data-en]').forEach(function (el) {
+            el.innerHTML = el.getAttribute('data-' + currentLang);
+          });
+        });
+      }
+
+      // 7. Save Contact (.vcf vCard)
+      var vcardBtn = document.getElementById('vcard-btn');
+      if (vcardBtn) {
+        vcardBtn.addEventListener('click', function () {
+          var vcard = [
+            "BEGIN:VCARD",
+            "VERSION:3.0",
+            "FN:Adv. Mohammad Mohib Alam",
+            "ORG:District & Sessions Court, Varanasi",
+            "TITLE:Advocate (Enrolment No: UP44367/26)",
+            "TEL;TYPE=CELL:+919473622144",
+            "EMAIL:advmohibalam@gmail.com",
+            "ADR;TYPE=WORK:;;Nai Basti, Bahadurpur, Padav, Post Jalilpur;Chandauli;UP;232101;India",
+            "URL:https://advmohammadmohibalam.github.io",
+            "END:VCARD"
+          ].join("\n");
+          var blob = new Blob([vcard], { type: "text/vcard" });
+          var a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = "Adv_Mohammad_Mohib_Alam.vcf";
+          a.click();
+        });
+      }
+
+      // 8. Native Share Profile
+      var shareBtn = document.getElementById('share-btn');
+      if (shareBtn) {
+        shareBtn.addEventListener('click', function () {
+          var shareData = {
+            title: "Adv. Mohammad Mohib Alam",
+            text: "Official profile — District & Sessions Court, Varanasi",
+            url: "https://advmohammadmohibalam.github.io"
+          };
+          if (navigator.share) {
+            navigator.share(shareData).catch(function () {});
+          } else {
+            window.open("https://wa.me/?text=" + encodeURIComponent(shareData.title + " - " + shareData.url), "_blank");
+          }
+        });
+      }
+
+      // 9. Website vs App Toggle (APK Download vs QR Code)
       var ua = navigator.userAgent || "";
       var isWebView = /; wv\)|\bWebView\b/i.test(ua);
       var isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-      var isApp = isWebView || isStandalone;
-
       var apkBox = document.getElementById('apk-box');
       var qrBox = document.getElementById('qr-box');
-
-      if (isApp) {
+      if (isWebView || isStandalone) {
         if (apkBox) apkBox.style.display = 'none';
         if (qrBox) qrBox.style.display = 'block';
       } else {
         if (apkBox) apkBox.style.display = 'block';
         if (qrBox) qrBox.style.display = 'none';
       }
+
+      // 10. Scroll Fade-In Animations
+      var sections = document.querySelectorAll('.section');
+      if ('IntersectionObserver' in window) {
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) entry.target.classList.add('visible');
+          });
+        }, { threshold: 0.12 });
+        sections.forEach(function (sec) { obs.observe(sec); });
+      } else {
+        sections.forEach(function (sec) { sec.classList.add('visible'); });
+      }
+
+      // 11. Offline Banner
+      var offlineBanner = document.getElementById('offline-banner');
+      function updateOnline() {
+        if (offlineBanner) offlineBanner.style.display = navigator.onLine ? 'none' : 'block';
+      }
+      window.addEventListener('online', updateOnline);
+      window.addEventListener('offline', updateOnline);
+      updateOnline();
     })();
   </script>
 

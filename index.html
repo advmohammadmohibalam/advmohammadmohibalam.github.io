@@ -29,16 +29,23 @@
       background: #0f172a;
       color: #ffffff;
       text-align: center;
-      padding: 36px 20px 28px;
+      padding: 30px 20px 28px;
+    }
+    #greeting-msg {
+      font-size: 13px;
+      color: #facc15;
+      font-weight: 600;
+      margin-bottom: 14px;
+      letter-spacing: 0.4px;
     }
     .logo {
-      width: 90px;
-      height: 90px;
+      width: 96px;
+      height: 96px;
       border-radius: 50%;
       object-fit: cover;
-      border: 3px solid rgba(255, 255, 255, 0.25);
+      border: 3px solid rgba(255, 255, 255, 0.3);
       margin-bottom: 14px;
-      background-color: #ffffff;
+      background-color: #000000;
     }
     .header h1 {
       font-size: 24px;
@@ -79,7 +86,7 @@
       color: #334155;
     }
     .info-list li {
-      padding: 6px 0;
+      padding: 7px 0;
       border-bottom: 1px dashed #e2e8f0;
     }
     .info-list li:last-child {
@@ -88,11 +95,20 @@
     .info-list strong {
       color: #0f172a;
     }
+    .address-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 14px;
+      color: #334155;
+      margin-bottom: 12px;
+    }
     .buttons {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-top: 14px;
+      margin-top: 12px;
     }
     .btn {
       display: inline-flex;
@@ -126,6 +142,11 @@
     .btn-email {
       background-color: #0f172a;
       color: #ffffff;
+    }
+    .btn-map {
+      background-color: #ea4335;
+      color: #ffffff;
+      width: 100%;
     }
     /* Stylish APK Download Section (Sirf Website par dikhega) */
     .apk-section {
@@ -211,9 +232,10 @@
 
   <div class="container">
     <div class="header">
-      <img src="icon.png" alt="Adv. Mohammad Mohib Alam Logo" class="logo">
+      <p id="greeting-msg"></p>
+      <img src="logo.png" alt="Adv. Mohammad Mohib Alam Logo" class="logo">
       <h1>Adv. Mohammad Mohib Alam</h1>
-      <p class="subtitle">Advocate &bull; District &amp; Sessions Court, Varanasi</p>
+      <p class="subtitle">District &amp; Sessions Court, Varanasi</p>
       <span class="badge">Enrolment No: UP44367/26</span>
     </div>
 
@@ -230,16 +252,28 @@
         <ul class="info-list">
           <li><strong>LL.B.</strong> &mdash; Mahatma Gandhi Kashi Vidyapith (MGKVP), Varanasi</li>
           <li><strong>B.A.</strong> &mdash; Prof. Rajendra Singh (Rajju Bhaiya) University, Prayagraj</li>
+          <li><strong>10th &amp; 12th</strong> &mdash; Shree Harishchandra Intermediate College, Varanasi</li>
         </ul>
+      </div>
+
+      <div class="section">
+        <h2>Chamber Address</h2>
+        <div class="address-box">
+          Nai Basti, Bahadurpur, Padav, Post Jalilpur,<br>
+          Dist. Chandauli, Uttar Pradesh &ndash; 232101
+        </div>
+        <a href="https://maps.app.goo.gl/HfDVKMHDSuFqcHky5" target="_blank" rel="noopener noreferrer" class="btn btn-map">
+          &#128205; Open Chamber Location on Google Maps
+        </a>
       </div>
 
       <div class="section">
         <h2>Connect</h2>
         <div class="buttons">
-          <a href="tel:+91XXXXXXXXXX" class="btn btn-call">
-            &#128222; Call Now
+          <a href="tel:+919473622144" class="btn btn-call">
+            &#128222; Call: +91 9473622144
           </a>
-          <a href="https://wa.me/91XXXXXXXXXX" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+          <a href="https://wa.me/919473622144" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
             &#128172; WhatsApp
           </a>
           <a href="https://www.linkedin.com/in/advmohammadmohibalam" target="_blank" rel="noopener noreferrer" class="btn btn-linkedin">
@@ -290,6 +324,16 @@
 
   <script>
     (function () {
+      // Time-based Greeting Message
+      var hour = new Date().getHours();
+      var greet = document.getElementById('greeting-msg');
+      if (greet) {
+        if (hour < 12) greet.textContent = "Good Morning! Welcome to Official Profile";
+        else if (hour < 17) greet.textContent = "Good Afternoon! Welcome to Official Profile";
+        else greet.textContent = "Good Evening! Welcome to Official Profile";
+      }
+
+      // Website vs App Toggle (APK Download vs QR Code)
       var ua = navigator.userAgent || "";
       var isWebView = /; wv\)|\bWebView\b/i.test(ua);
       var isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;

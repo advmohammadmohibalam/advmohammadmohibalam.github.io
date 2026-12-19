@@ -94,6 +94,12 @@
     }
     #splash h2 { font-family: 'Playfair Display', serif; font-size: 20px; letter-spacing: 0.4px; }
 
+    #holiday-banner {
+      display: none; max-width: 680px; margin: 0 auto 12px;
+      background: #ea580c; color: #ffffff; text-align: center;
+      padding: 10px 14px; border-radius: 10px; font-size: 13px; font-weight: 600;
+    }
+
     #offline-banner {
       display: none; position: sticky; top: 8px; z-index: 900; max-width: 680px; margin: 0 auto 12px;
       background: #b91c1c; color: #ffffff; text-align: center; padding: 9px 14px; border-radius: 10px; font-size: 13px;
@@ -120,8 +126,15 @@
       color: #ffffff; text-align: center; padding: 62px 18px 28px; border-bottom: 3px solid var(--gold);
     }
     .top-controls {
-      position: absolute; top: 10px; left: 10px; right: 10px;
+      position: fixed; top: 0; left: 0; right: 0; z-index: 850;
+      max-width: 680px; margin: 0 auto; padding: 10px 12px;
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 4px;
+      transition: background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .top-controls.scrolled {
+      background: rgba(11, 22, 44, 0.94);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(6px);
     }
     .ctrl-group { display: flex; align-items: center; gap: 4px; }
     .ctrl-btn {
@@ -134,7 +147,14 @@
     .logo-wrap { width: 100px; height: 100px; margin: 0 auto 12px; border-radius: 50%; background: #000; border: 3px solid var(--gold); box-shadow: 0 0 22px rgba(201,162,39,0.35); overflow: hidden; }
     .logo { width: 100%; height: 100%; object-fit: cover; display: block; }
     .header h1 { font-family: 'Playfair Display', serif; font-size: clamp(19px, 5.2vw, 27px); font-weight: 700; white-space: nowrap; margin-bottom: 6px; }
-    .header .subtitle { font-size: calc(14px * var(--font-scale)); color: #cbd5e1; margin-bottom: 10px; }
+    .header .subtitle {
+      font-size: calc(14px * var(--font-scale)); color: #cbd5e1; margin-bottom: 10px;
+      animation: fadeSlide 0.9s ease both;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
     .badge { display: inline-block; background: var(--gold-soft); border: 1px solid rgba(201,162,39,0.45); color: #f8e5a0; font-size: 12px; font-weight: 600; padding: 5px 14px; border-radius: 20px; }
 
     .content { padding: 22px 18px; }
@@ -158,7 +178,8 @@
     .live-soon { background: rgba(234, 88, 12, 0.15); color: #ea580c; }
     .live-closed { background: rgba(220, 38, 38, 0.12); color: #dc2626; }
     .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
-    .chamber-note { margin-top: 8px; font-size: 12px; color: var(--muted); font-style: italic; }
+    .chamber-note { margin-top: 8px; font-size: 12px; color: var(--muted); }
+    .landmark-note { margin-top: 6px; font-size: 12px; color: var(--muted); font-style: italic; }
 
     .buttons { display: flex; flex-wrap: wrap; gap: 10px; }
     .btn {
@@ -172,16 +193,17 @@
     .btn-linkedin { background: #0A66C2; color: #fff; }
     .btn-email { background: #0b162c; color: #fff; border: 1px solid rgba(255,255,255,0.12); }
     .btn-map { background: #ea4335; color: #fff; }
-    .btn-cal, .btn-share, .btn-pdf { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .btn-cal, .btn-share, .btn-pdf, .btn-clear { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
     .btn-vcard { background: var(--gold); color: #0b162c; }
 
-    /* Interactive Utilities Cards */
     .tool-box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
     .tool-box label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; color: var(--muted); }
     .tool-input, .tool-select, .tool-textarea {
       width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border);
       background: var(--card); color: var(--text); font-size: 13.5px; margin-bottom: 10px; font-family: inherit;
     }
+    .row-2 { display: flex; gap: 8px; }
+    .row-2 > * { flex: 1; }
     .tool-result { padding: 10px 12px; border-radius: 8px; background: var(--card); border-left: 3px solid var(--gold); font-size: 13px; color: var(--text); }
     details.acc { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; margin-bottom: 8px; }
     details.acc summary { font-weight: 600; font-size: 13.5px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
@@ -195,7 +217,16 @@
       padding: 10px 12px; font-size: 12px; color: var(--muted); text-align: center; margin-top: 10px;
     }
 
-    /* APK Box (Web Only) */
+    .helpline-strip {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px;
+    }
+    .hl-item {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 10px 8px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; text-decoration: none; color: var(--text); font-size: 12px; font-weight: 600;
+    }
+    .hl-item strong { color: var(--gold); font-size: 15px; }
+
     .apk-section { text-align: center; margin-top: 22px; padding: 18px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }
     .apk-section h2, .qr-section h2 { border-bottom: none; margin-bottom: 4px; }
     .apk-section h2::after, .qr-section h2::after { display: none; }
@@ -206,7 +237,6 @@
       border-radius: 10px; font-size: 14px; font-weight: 600; border: 1px solid rgba(201,162,39,0.45);
     }
 
-    /* Multi-Channel QR Switcher (App Only) */
     .qr-section { display: none; text-align: center; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border); }
     .qr-tabs { display: flex; justify-content: center; gap: 6px; margin: 10px 0 8px; }
     .qr-tab { padding: 6px 12px; border-radius: 20px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 12px; font-weight: 600; cursor: pointer; }
@@ -238,7 +268,7 @@
 
     @media print {
       body { background: #fff; padding: 0; color: #000; }
-      #splash, #bci-modal, #offline-banner, #busy-toast, #progress-bar, .top-controls, .sticky-bar, #top-btn, #apk-box, .qr-section, .buttons, .tools-hide-print { display: none !important; }
+      #splash, #bci-modal, #offline-banner, #holiday-banner, #busy-toast, #progress-bar, .top-controls, .sticky-bar, #top-btn, #apk-box, .qr-section, .buttons, .tools-hide-print { display: none !important; }
       .container { box-shadow: none; border: 1px solid #cbd5e1; max-width: 100%; border-radius: 0; }
       .section { opacity: 1 !important; transform: none !important; }
       .header { background: #0b162c !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 22px 16px; }
@@ -271,6 +301,9 @@
     </div>
   </div>
 
+  <!-- Holiday Override Notice -->
+  <div id="holiday-banner">Notice: Chamber is closed today. Please message on WhatsApp for urgent queries.</div>
+
   <div id="offline-banner">You are offline &mdash; Call, Address &amp; Profile details are still available.</div>
 
   <div id="busy-toast">
@@ -278,21 +311,21 @@
     <a id="busy-wa" href="https://wa.me/919473622144" target="_blank" rel="noopener noreferrer">WhatsApp &rarr;</a>
   </div>
 
+  <div id="top-controls" class="top-controls">
+    <div class="ctrl-group">
+      <button id="lang-btn" class="ctrl-btn">&#127760; हिंदी</button>
+      <button id="speak-btn" class="ctrl-btn" aria-label="Read Aloud">&#128266; Listen</button>
+    </div>
+    <div class="ctrl-group">
+      <button id="font-dec" class="ctrl-btn">A-</button>
+      <button id="font-inc" class="ctrl-btn">A+</button>
+      <button id="theme-btn" class="ctrl-btn">&#127769;</button>
+      <button id="lite-btn" class="ctrl-btn" title="Lite OLED Mode">&#9889;</button>
+    </div>
+  </div>
+
   <div class="container">
     <div class="header">
-      <div class="top-controls">
-        <div class="ctrl-group">
-          <button id="lang-btn" class="ctrl-btn">&#127760; हिंदी</button>
-          <button id="speak-btn" class="ctrl-btn" aria-label="Read Aloud">&#128266; Listen</button>
-        </div>
-        <div class="ctrl-group">
-          <button id="font-dec" class="ctrl-btn">A-</button>
-          <button id="font-inc" class="ctrl-btn">A+</button>
-          <button id="theme-btn" class="ctrl-btn">&#127769;</button>
-          <button id="lite-btn" class="ctrl-btn" title="Lite OLED Mode">&#9889;</button>
-        </div>
-      </div>
-
       <div class="greet-row">
         <span id="greeting-msg"></span>
         <span id="date-pill" class="date-pill"></span>
@@ -309,7 +342,7 @@
     <div class="content">
       <div class="section visible">
         <h2 data-en="About" data-hi="परिचय">About</h2>
-        <p id="about-copy" class="about-text" data-en="Advocate enrolled with the Bar Council of Uttar Pradesh (Enrolment No: UP44367/26), practicing at the District &amp; Sessions Court, Varanasi. This profile is maintained purely for informational purposes in accordance with the rules of the Bar Council of India." data-hi="बार काउंसिल ऑफ उत्तर प्रदेश में पंजीकृत अधिवक्ता (एनरोलमेंट नं: UP44367/26), ज़िला एवं सत्र न्यायालय, वाराणसी में कार्यरत। यह प्रोफ़ाइल बार काउंसिल ऑफ इंडिया के नियमों के अनुसार केवल जानकारी के उद्देश्य से बनाई गई है।">
+        <p class="about-text" data-en="Advocate enrolled with the Bar Council of Uttar Pradesh (Enrolment No: UP44367/26), practicing at the District &amp; Sessions Court, Varanasi. This profile is maintained purely for informational purposes in accordance with the rules of the Bar Council of India." data-hi="बार काउंसिल ऑफ उत्तर प्रदेश में पंजीकृत अधिवक्ता (एनरोलमेंट नं: UP44367/26), ज़िला एवं सत्र न्यायालय, वाराणसी में कार्यरत। यह प्रोफ़ाइल बार काउंसिल ऑफ इंडिया के नियमों के अनुसार केवल जानकारी के उद्देश्य से बनाई गई है।">
           Advocate enrolled with the Bar Council of Uttar Pradesh (Enrolment No: UP44367/26), practicing at the District &amp; Sessions Court, Varanasi. This profile is maintained purely for informational purposes in accordance with the rules of the Bar Council of India.
         </p>
       </div>
@@ -342,7 +375,8 @@
             <span data-en="<strong>Chamber Hours:</strong> Mon &ndash; Sat, 6:00 PM &ndash; 9:00 PM" data-hi="<strong>चैंबर समय:</strong> सोम &ndash; शनि, शाम 6:00 &ndash; रात 9:00 बजे"><strong>Chamber Hours:</strong> Mon &ndash; Sat, 6:00 PM &ndash; 9:00 PM</span>
             <span id="chamber-status" class="live-badge live-closed"><span class="dot"></span>Checking...</span>
           </div>
-          <div class="chamber-note" data-en="Note: Sunday Closed. Please confirm availability before visiting." data-hi="नोट: रविवार बंद। आने से पहले समय की पुष्टि कर लें।">Note: Sunday Closed. Please confirm availability before visiting.</div>
+          <div class="chamber-note" data-en="Court Hours: 10:00 AM &ndash; 4:00 PM &bull; Sunday Closed" data-hi="कोर्ट समय: सुबह 10:00 &ndash; शाम 4:00 बजे &bull; रविवार बंद">Court Hours: 10:00 AM &ndash; 4:00 PM &bull; Sunday Closed</div>
+          <div class="landmark-note" data-en="Landmark: Near Padav Chauraha, Jalilpur Road, Bahadurpur." data-hi="लैंडमार्क: पड़ाव चौराहा, जलीलपुर रोड के पास, बहादुरपुर।">Landmark: Near Padav Chauraha, Jalilpur Road, Bahadurpur.</div>
         </div>
         <div class="buttons">
           <a href="https://maps.app.goo.gl/HfDVKMHDSuFqcHky5" target="_blank" rel="noopener noreferrer" class="btn btn-map">
@@ -360,14 +394,14 @@
           <a id="call-btn" href="tel:+919473622144" class="btn btn-call">&#128222; <span data-en="Call Now" data-hi="कॉल करें">Call Now</span></a>
           <a id="wa-btn" href="https://wa.me/919473622144" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">&#128172; WhatsApp</a>
           <a href="https://www.linkedin.com/in/advmohammadmohibalam" target="_blank" rel="noopener noreferrer" class="btn btn-linkedin">LinkedIn</a>
-          <a href="mailto:advmohibalam@gmail.com" class="btn btn-email">&#9993; advmohibalam@gmail.com</a>
+          <a href="mailto:advmohibalam@gmail.com?subject=Inquiry%20via%20Official%20Profile" class="btn btn-email">&#9993; advmohibalam@gmail.com</a>
           <button id="vcard-btn" class="btn btn-vcard">&#128100; <span data-en="Save Contact" data-hi="नंबर सेव करें">Save Contact</span></button>
           <button id="pdf-btn" class="btn btn-pdf">&#128424; <span data-en="Visiting Card (PDF)" data-hi="विजिटिंग कार्ड (PDF)">Visiting Card (PDF)</span></button>
           <button id="share-btn" class="btn btn-share">&#128228; <span data-en="Share Profile" data-hi="प्रोफ़ाइल शेयर करें">Share Profile</span></button>
         </div>
       </div>
 
-      <!-- Pre-Visit Matter Summary Slip (#2) -->
+      <!-- Pre-Visit Matter Summary Slip (Auto-Save + Clear) -->
       <div class="section tools-hide-print">
         <h2 data-en="Pre-Visit Matter Summary" data-hi="मुलाकात से पहले संक्षिप्त जानकारी">Pre-Visit Matter Summary</h2>
         <div class="tool-box">
@@ -384,25 +418,82 @@
           </select>
           <label for="m-desc" data-en="Short Summary" data-hi="संक्षिप्त विवरण">Short Summary</label>
           <textarea id="m-desc" class="tool-textarea" rows="2" placeholder="Briefly describe the matter..."></textarea>
-          <button id="m-send" class="btn btn-whatsapp" style="width:100%;">&#128172; <span data-en="Send Summary on WhatsApp" data-hi="WhatsApp पर जानकारी भेजें">Send Summary on WhatsApp</span></button>
+          <div class="buttons">
+            <button id="m-send" class="btn btn-whatsapp">&#128172; <span data-en="Send Summary" data-hi="WhatsApp पर भेजें">Send Summary</span></button>
+            <button id="m-clear" class="btn btn-clear" style="flex:0 0 auto;">&#128465; Clear</button>
+          </div>
         </div>
-        <div class="privacy-note" data-en="Privacy: This app does not store any client documents or personal data on any server." data-hi="गोपनीयता: यह ऐप किसी भी सर्वर पर आपके दस्तावेज़ या निजी डेटा सेव नहीं करता।">
-          Privacy: This app does not store any client documents or personal data on any server.
+        <div class="privacy-note" data-en="Privacy: Drafts stay only on your phone. No data is stored on any server." data-hi="गोपनीयता: जानकारी केवल आपके फोन में रहती है, किसी सर्वर पर सेव नहीं होती।">
+          Privacy: Drafts stay only on your phone. No data is stored on any server.
         </div>
       </div>
 
-      <!-- Smart Legal Utilities (#1, #3, #4, #5, #7, #8, #18) -->
+      <!-- Callback Request Form -->
       <div class="section tools-hide-print">
-        <h2 data-en="Useful Guides &amp; Tools" data-hi="उपयोगी गाइड और टूल्स">Useful Guides &amp; Tools</h2>
+        <h2 data-en="Request a Callback" data-hi="कॉल-बैक अनुरोध">Request a Callback</h2>
+        <div class="tool-box">
+          <div class="row-2">
+            <div>
+              <label for="cb-name" data-en="Name" data-hi="नाम">Name</label>
+              <input id="cb-name" class="tool-input" type="text" placeholder="Your name">
+            </div>
+            <div>
+              <label for="cb-phone" data-en="Phone" data-hi="फोन नंबर">Phone</label>
+              <input id="cb-phone" class="tool-input" type="tel" placeholder="10-digit number">
+            </div>
+          </div>
+          <label for="cb-time" data-en="Preferred Time" data-hi="संपर्क का समय">Preferred Time</label>
+          <select id="cb-time" class="tool-select">
+            <option>Evening (6 PM – 9 PM)</option>
+            <option>Afternoon (1 PM – 3 PM)</option>
+            <option>Anytime Today</option>
+          </select>
+          <button id="cb-send" class="btn btn-call" style="width:100%;">&#128222; <span data-en="Send Callback Request" data-hi="कॉल-बैक अनुरोध भेजें">Send Callback Request</span></button>
+        </div>
+      </div>
 
-        <!-- IPC to BNS Converter (#7) -->
+      <!-- Legal Reference & Utilities -->
+      <div class="section tools-hide-print">
+        <h2 data-en="Legal Tools &amp; Utilities" data-hi="कानूनी टूल्स और गाइड">Legal Tools &amp; Utilities</h2>
+
         <div class="tool-box">
           <label for="ipc-input" data-en="Quick IPC &harr; BNS Section Lookup" data-hi="पुरानी IPC &harr; नई BNS धारा खोजें">Quick IPC &harr; BNS Section Lookup</label>
           <input id="ipc-input" class="tool-input" type="text" placeholder="Type IPC section e.g. 302, 420, 376, 498A...">
           <div id="ipc-result" class="tool-result">Common sections available offline (e.g. 302, 307, 376, 379, 420, 498A, 504, 506).</div>
         </div>
 
-        <!-- Limitation Period Estimator (#8) -->
+        <div class="tool-box">
+          <label for="crpc-input" data-en="Quick CrPC &harr; BNSS Section Lookup" data-hi="पुरानी CrPC &harr; नई BNSS धारा खोजें">Quick CrPC &harr; BNSS Section Lookup</label>
+          <input id="crpc-input" class="tool-input" type="text" placeholder="Type CrPC section e.g. 125, 154, 438, 439, 482...">
+          <div id="crpc-result" class="tool-result">Common sections available offline (e.g. 125, 154, 156, 161, 437, 438, 439, 482).</div>
+        </div>
+
+        <!-- Area Converter (Bigha / Biswa / Sq. Ft. / Gaj) -->
+        <div class="tool-box">
+          <label data-en="Land Area Converter (UP Approx.)" data-hi="ज़मीन क्षेत्रफल कनवर्टर (यूपी अनुमानित)">Land Area Converter (UP Approx.)</label>
+          <div class="row-2">
+            <input id="area-val" class="tool-input" type="number" min="0" step="any" placeholder="Enter value">
+            <select id="area-unit" class="tool-select">
+              <option value="sqft">Sq. Ft.</option>
+              <option value="gaj">Gaj (Sq. Yd.)</option>
+              <option value="biswa">Biswa (~1,361 sq.ft.)</option>
+              <option value="bigha">Bigha (~27,225 sq.ft.)</option>
+            </select>
+          </div>
+          <div id="area-result" class="tool-result">Enter a number to convert between Sq. Ft., Gaj, Biswa, and Bigha. (Note: Bigha size varies by district/local measurement.)</div>
+        </div>
+
+        <!-- Date / Age Difference Calculator -->
+        <div class="tool-box">
+          <label data-en="Age / Date Difference Calculator" data-hi="उम्र / तारीख अंतर कैलकुलेटर">Age / Date Difference Calculator</label>
+          <div class="row-2">
+            <input id="date-from" class="tool-input" type="date">
+            <input id="date-to" class="tool-input" type="date">
+          </div>
+          <div id="date-result" class="tool-result">Select two dates to calculate exact years, months, and days.</div>
+        </div>
+
+        <!-- Limitation Period Estimator -->
         <div class="tool-box">
           <label for="lim-select" data-en="Limitation Period Estimator (Approx.)" data-hi="समय-सीमा अनुमान (अनुमानित)">Limitation Period Estimator (Approx.)</label>
           <select id="lim-select" class="tool-select">
@@ -415,7 +506,6 @@
           <div id="lim-result" class="tool-result">Select a matter above to see typical statutory time limits.</div>
         </div>
 
-        <!-- Document Checklists (#1) -->
         <details class="acc">
           <summary data-en="Document Checklist (Case-wise)" data-hi="दस्तावेज़ चेकलिस्ट (केस अनुसार)">Document Checklist (Case-wise)</summary>
           <ul>
@@ -426,18 +516,30 @@
           </ul>
         </details>
 
-        <!-- Hearing Day Checklist (#4) -->
+        <details class="acc">
+          <summary data-en="Common Affidavits &amp; ID Needed" data-hi="सामान्य शपथ पत्र (Affidavit) सूची">Common Affidavits &amp; ID Needed</summary>
+          <ul>
+            <li><strong>Income / Domicile / Caste Affidavit:</strong> Aadhaar, Ration Card / Old Certificate, Passport Photo.</li>
+            <li><strong>Name Change / Spelling Correction:</strong> Marksheet, Aadhaar, PAN, Supporting Document.</li>
+            <li><strong>Lost Document Affidavit:</strong> Police NCR/Online Report Copy, Aadhaar, Available Copy of Document.</li>
+          </ul>
+        </details>
+
+        <details class="acc">
+          <summary data-en="Stamp Paper &amp; Court Fee (General Guide)" data-hi="स्टांप पेपर और कोर्ट फीस (सामान्य जानकारी)">Stamp Paper &amp; Court Fee (General Guide)</summary>
+          <p>Affidavits commonly use non-judicial stamp paper (typically ₹10 or ₹100 depending on purpose), while rent agreements, power of attorney, and civil suits vary based on value/rent and UP stamp rules. Always confirm the exact stamp value before purchase.</p>
+        </details>
+
         <details class="acc">
           <summary data-en="Hearing Day Checklist" data-hi="तारीख (पेशी) के दिन ध्यान रखें">Hearing Day Checklist</summary>
           <ul>
             <li>Carry original Aadhaar / valid Govt ID proof.</li>
             <li>Keep photocopy of important documents and last order sheet.</li>
-            <li>Reach court premises 20–30 minutes before the call time.</li>
+            <li>Reach court premises 20–30 minutes before call time.</li>
             <li>Keep mobile phone on silent inside the courtroom.</li>
           </ul>
         </details>
 
-        <!-- Emergency Rights Quick Card (#5) -->
         <details class="acc">
           <summary data-en="Basic Legal Rights (Informational)" data-hi="बुनियादी कानूनी अधिकार (जानकारी हेतु)">Basic Legal Rights (Informational)</summary>
           <ul>
@@ -448,13 +550,11 @@
           </ul>
         </details>
 
-        <!-- Court Holidays (#3) -->
         <details class="acc">
           <summary data-en="Typical Court Holidays (UP / Varanasi)" data-hi="न्यायालय अवकाश (सामान्य जानकारी)">Typical Court Holidays (UP / Varanasi)</summary>
-          <p>Courts usually remain closed on Sundays, Second Saturdays, Republic Day (26 Jan), Independence Day (15 Aug), Gandhi Jayanti (2 Oct), Holi, Deepawali, Eid, and annual June civil vacation. Always verify against the official District Court calendar for exact dates.</p>
+          <p>Courts usually remain closed on Sundays, Second Saturdays, Republic Day (26 Jan), Independence Day (15 Aug), Gandhi Jayanti (2 Oct), Holi, Deepawali, Eid, and annual June civil vacation. Always verify against the official District Court calendar.</p>
         </details>
 
-        <!-- Bilingual Legal Glossary (#18) -->
         <details class="acc">
           <summary data-en="Legal Words in Simple Hindi" data-hi="कानूनी शब्दों का सरल अर्थ">Legal Words in Simple Hindi</summary>
           <ul>
@@ -465,6 +565,28 @@
             <li><strong>Vakalatnama (वकालतनामा):</strong> अधिवक्ता को पैरवी के लिए दिया गया अधिकार पत्र।</li>
           </ul>
         </details>
+
+        <details class="acc">
+          <summary data-en="Urdu / Court Words Glossary" data-hi="उर्दू / कचहरी शब्दावली">Urdu / Court Words Glossary</summary>
+          <ul>
+            <li><strong>Fard / Khatauni (खतौनी):</strong> ज़मीन के मालिकाना हक और क्षेत्रफल का सरकारी रिकॉर्ड।</li>
+            <li><strong>Nakal (नकल):</strong> कोर्ट के आदेश या किसी रिकॉर्ड की प्रमाणित प्रति (Certified Copy)।</li>
+            <li><strong>Parwana (परवाना):</strong> अदालत या अधिकारी द्वारा जारी लिखित आदेश।</li>
+            <li><strong>Mutalba (मुतालबा):</strong> बकाया रकम या कानूनी मांग।</li>
+            <li><strong>Misil (मिसिल):</strong> केस की पूरी फाइल।</li>
+          </ul>
+        </details>
+      </div>
+
+      <!-- Emergency Helplines -->
+      <div class="section tools-hide-print">
+        <h2 data-en="Emergency Helplines (India)" data-hi="आपातकालीन हेल्पलाइन (भारत)">Emergency Helplines (India)</h2>
+        <div class="helpline-strip">
+          <a href="tel:112" class="hl-item"><strong>112</strong><span>Police / Emergency</span></a>
+          <a href="tel:1090" class="hl-item"><strong>1090</strong><span>UP Women Power Line</span></a>
+          <a href="tel:1098" class="hl-item"><strong>1098</strong><span>Childline</span></a>
+          <a href="tel:1930" class="hl-item"><strong>1930</strong><span>Cyber Crime</span></a>
+        </div>
       </div>
 
       <!-- Website Only: APK Download Box -->
@@ -474,7 +596,7 @@
         <a href="app.apk" download class="btn-apk">&#11015; <span data-en="Download Android App (APK)" data-hi="एंड्रॉइड ऐप डाउनलोड करें (APK)">Download Android App (APK)</span></a>
       </div>
 
-      <!-- App Only: 3-in-1 QR Switcher (#20) -->
+      <!-- App Only: 3-in-1 QR Switcher with Wake Lock -->
       <div id="qr-box" class="section qr-section">
         <h2 data-en="Scan / Share QR" data-hi="QR स्कैन / शेयर करें">Scan / Share QR</h2>
         <div class="qr-tabs">
@@ -508,6 +630,13 @@
 
   <script>
     (function () {
+      // Holiday override switch: set to true when chamber is closed for a day
+      var CHAMBER_CLOSED_TODAY = false;
+      if (CHAMBER_CLOSED_TODAY) {
+        var hb = document.getElementById('holiday-banner');
+        if (hb) hb.style.display = 'block';
+      }
+
       window.addEventListener('load', function () {
         setTimeout(function () {
           var s = document.getElementById('splash');
@@ -535,8 +664,7 @@
       });
 
       // Call Busy Fallback Toast
-      var callBtn = document.getElementById('call-btn');
-      var busyToast = document.getElementById('busy-toast');
+      var callBtn = document.getElementById('call-btn'), busyToast = document.getElementById('busy-toast');
       if (callBtn && busyToast) {
         callBtn.addEventListener('click', function () {
           setTimeout(function () {
@@ -549,20 +677,25 @@
       // Live Chamber Countdown
       var statusEl = document.getElementById('chamber-status');
       if (statusEl) {
-        var minsNow = hour * 60 + min, openMins = 18 * 60, closeMins = 21 * 60;
-        var isWorkDay = (day >= 1 && day <= 6);
-        if (isWorkDay && minsNow >= openMins && minsNow < closeMins) {
-          if (minsNow >= closeMins - 30) { statusEl.className = "live-badge live-soon"; statusEl.innerHTML = '<span class="dot"></span>Closing Soon &bull; 9 PM'; }
-          else { statusEl.className = "live-badge live-open"; statusEl.innerHTML = '<span class="dot"></span>Open Now'; }
-        } else if (day === 0) {
-          statusEl.className = "live-badge live-closed"; statusEl.innerHTML = '<span class="dot"></span>Closed &bull; Opens Mon 6 PM';
-        } else if (minsNow < openMins) {
-          var diff = openMins - minsNow;
+        if (CHAMBER_CLOSED_TODAY) {
           statusEl.className = "live-badge live-closed";
-          statusEl.innerHTML = '<span class="dot"></span>Opens in ' + (Math.floor(diff / 60) > 0 ? Math.floor(diff / 60) + 'h ' : '') + (diff % 60) + 'm';
+          statusEl.innerHTML = '<span class="dot"></span>Closed Today';
         } else {
-          statusEl.className = "live-badge live-closed";
-          statusEl.innerHTML = '<span class="dot"></span>Closed &bull; ' + (day === 6 ? "Opens Mon 6 PM" : "Opens Tomorrow 6 PM");
+          var minsNow = hour * 60 + min, openMins = 18 * 60, closeMins = 21 * 60;
+          var isWorkDay = (day >= 1 && day <= 6);
+          if (isWorkDay && minsNow >= openMins && minsNow < closeMins) {
+            if (minsNow >= closeMins - 30) { statusEl.className = "live-badge live-soon"; statusEl.innerHTML = '<span class="dot"></span>Closing Soon &bull; 9 PM'; }
+            else { statusEl.className = "live-badge live-open"; statusEl.innerHTML = '<span class="dot"></span>Open Now'; }
+          } else if (day === 0) {
+            statusEl.className = "live-badge live-closed"; statusEl.innerHTML = '<span class="dot"></span>Closed &bull; Opens Mon 6 PM';
+          } else if (minsNow < openMins) {
+            var diff = openMins - minsNow;
+            statusEl.className = "live-badge live-closed";
+            statusEl.innerHTML = '<span class="dot"></span>Opens in ' + (Math.floor(diff / 60) > 0 ? Math.floor(diff / 60) + 'h ' : '') + (diff % 60) + 'm';
+          } else {
+            statusEl.className = "live-badge live-closed";
+            statusEl.innerHTML = '<span class="dot"></span>Closed &bull; ' + (day === 6 ? "Opens Mon 6 PM" : "Opens Tomorrow 6 PM");
+          }
         }
       }
 
@@ -623,19 +756,39 @@
       if (fDec) fDec.addEventListener('click', function () { fontScale = Math.max(0.88, +(fontScale - 0.06).toFixed(2)); document.documentElement.style.setProperty('--font-scale', fontScale); localStorage.setItem('font_scale', fontScale); });
       if (fInc) fInc.addEventListener('click', function () { fontScale = Math.min(1.22, +(fontScale + 0.06).toFixed(2)); document.documentElement.style.setProperty('--font-scale', fontScale); localStorage.setItem('font_scale', fontScale); });
 
-      // Pre-Visit Matter Summary -> WhatsApp
-      var mSend = document.getElementById('m-send');
-      if (mSend) {
-        mSend.addEventListener('click', function () {
-          var n = (document.getElementById('m-name').value || '').trim() || 'Not provided';
-          var t = document.getElementById('m-type').value;
-          var d = (document.getElementById('m-desc').value || '').trim() || 'Will discuss in detail';
-          var msg = greetEn + " Adv. Mohammad Mohib Alam,\nName: " + n + "\nMatter: " + t + "\nDetails: " + d;
+      // Pre-Visit Summary Auto-Save + Clear + Send
+      var mName = document.getElementById('m-name'), mType = document.getElementById('m-type'), mDesc = document.getElementById('m-desc');
+      if (mName && mType && mDesc) {
+        try {
+          var saved = JSON.parse(localStorage.getItem('matter_draft') || '{}');
+          if (saved.n) mName.value = saved.n;
+          if (saved.t) mType.value = saved.t;
+          if (saved.d) mDesc.value = saved.d;
+        } catch (e) {}
+        function saveDraft() {
+          localStorage.setItem('matter_draft', JSON.stringify({ n: mName.value, t: mType.value, d: mDesc.value }));
+        }
+        [mName, mType, mDesc].forEach(function (el) { el.addEventListener('input', saveDraft); });
+        document.getElementById('m-clear').addEventListener('click', function () {
+          mName.value = ''; mDesc.value = ''; localStorage.removeItem('matter_draft');
+        });
+        document.getElementById('m-send').addEventListener('click', function () {
+          var msg = greetEn + " Adv. Mohammad Mohib Alam,\nName: " + (mName.value.trim() || 'Not provided') + "\nMatter: " + mType.value + "\nDetails: " + (mDesc.value.trim() || 'Will discuss in detail');
           window.open("https://wa.me/919473622144?text=" + encodeURIComponent(msg), "_blank");
         });
       }
 
-      // IPC -> BNS Quick Lookup
+      // Callback Request -> WhatsApp
+      var cbSend = document.getElementById('cb-send');
+      if (cbSend) cbSend.addEventListener('click', function () {
+        var n = (document.getElementById('cb-name').value || '').trim() || 'Not provided';
+        var p = (document.getElementById('cb-phone').value || '').trim() || 'Not provided';
+        var t = document.getElementById('cb-time').value;
+        var msg = greetEn + " Adv. Mohammad Mohib Alam,\nCallback Request:\nName: " + n + "\nPhone: " + p + "\nPreferred Time: " + t;
+        window.open("https://wa.me/919473622144?text=" + encodeURIComponent(msg), "_blank");
+      });
+
+      // IPC -> BNS Lookup
       var ipcMap = {
         "302": "IPC 302 (Murder) → BNS Section 103",
         "307": "IPC 307 (Attempt to Murder) → BNS Section 109",
@@ -649,15 +802,54 @@
         "34": "IPC 34 (Common Intention) → BNS Section 3(5)"
       };
       var ipcIn = document.getElementById('ipc-input'), ipcOut = document.getElementById('ipc-result');
-      if (ipcIn && ipcOut) {
-        ipcIn.addEventListener('input', function () {
-          var key = ipcIn.value.trim().toUpperCase().replace(/[^0-9A-Z]/g, '');
-          if (!key) { ipcOut.textContent = "Common sections available offline (e.g. 302, 307, 376, 379, 420, 498A, 504, 506)."; return; }
-          ipcOut.textContent = ipcMap[key] || "Section not in quick offline list. Please consult official BNS Bare Act.";
-        });
-      }
+      if (ipcIn && ipcOut) ipcIn.addEventListener('input', function () {
+        var key = ipcIn.value.trim().toUpperCase().replace(/[^0-9A-Z]/g, '');
+        ipcOut.textContent = !key ? "Common sections available offline (e.g. 302, 307, 376, 379, 420, 498A, 504, 506)." : (ipcMap[key] || "Section not in quick offline list. Please consult official BNS Bare Act.");
+      });
 
-      // Limitation Period Estimator
+      // CrPC -> BNSS Lookup
+      var crpcMap = {
+        "125": "CrPC 125 (Maintenance) → BNSS Section 144",
+        "154": "CrPC 154 (FIR) → BNSS Section 173",
+        "156": "CrPC 156(3) (Magistrate Order for Investigation) → BNSS Section 175(3)",
+        "161": "CrPC 161 (Examination of Witnesses by Police) → BNSS Section 180",
+        "437": "CrPC 437 (Bail in Non-Bailable Offence) → BNSS Section 480",
+        "438": "CrPC 438 (Anticipatory Bail) → BNSS Section 482",
+        "439": "CrPC 439 (Special Powers of HC/Sessions for Bail) → BNSS Section 483",
+        "482": "CrPC 482 (Inherent Powers of High Court) → BNSS Section 528"
+      };
+      var crpcIn = document.getElementById('crpc-input'), crpcOut = document.getElementById('crpc-result');
+      if (crpcIn && crpcOut) crpcIn.addEventListener('input', function () {
+        var key = crpcIn.value.trim().toUpperCase().replace(/[^0-9A-Z]/g, '');
+        crpcOut.textContent = !key ? "Common sections available offline (e.g. 125, 154, 156, 161, 437, 438, 439, 482)." : (crpcMap[key] || "Section not in quick offline list. Please consult official BNSS Bare Act.");
+      });
+
+      // Land Area Converter
+      var aVal = document.getElementById('area-val'), aUnit = document.getElementById('area-unit'), aOut = document.getElementById('area-result');
+      var factors = { sqft: 1, gaj: 9, biswa: 1361.25, bigha: 27225 };
+      function calcArea() {
+        var v = parseFloat(aVal.value);
+        if (!v || v < 0) { aOut.textContent = "Enter a number to convert between Sq. Ft., Gaj, Biswa, and Bigha. (Note: Bigha size varies by district.)"; return; }
+        var sq = v * factors[aUnit.value];
+        aOut.innerHTML = "<strong>Sq. Ft.:</strong> " + sq.toFixed(1) + " &bull; <strong>Gaj:</strong> " + (sq / 9).toFixed(2) + " &bull; <strong>Biswa:</strong> " + (sq / 1361.25).toFixed(3) + " &bull; <strong>Bigha:</strong> " + (sq / 27225).toFixed(4);
+      }
+      if (aVal && aUnit && aOut) { aVal.addEventListener('input', calcArea); aUnit.addEventListener('change', calcArea); }
+
+      // Age / Date Difference Calculator
+      var dFrom = document.getElementById('date-from'), dTo = document.getElementById('date-to'), dOut = document.getElementById('date-result');
+      if (dTo) dTo.value = now.toISOString().split('T')[0];
+      function calcDate() {
+        if (!dFrom.value || !dTo.value) return;
+        var a = new Date(dFrom.value), b = new Date(dTo.value);
+        if (b < a) { var tmp = a; a = b; b = tmp; }
+        var y = b.getFullYear() - a.getFullYear(), m = b.getMonth() - a.getMonth(), d = b.getDate() - a.getDate();
+        if (d < 0) { m--; d += new Date(b.getFullYear(), b.getMonth(), 0).getDate(); }
+        if (m < 0) { y--; m += 12; }
+        dOut.textContent = "Difference: " + y + " Years, " + m + " Months, " + d + " Days";
+      }
+      if (dFrom && dTo && dOut) { dFrom.addEventListener('change', calcDate); dTo.addEventListener('change', calcDate); }
+
+      // Limitation Estimator
       var limMap = {
         "cheque": "Notice within 30 days of bank memo; payment wait 15 days; complaint within 30 days thereafter (typical statutory timeline).",
         "money": "Generally 3 years from the date the money became due or acknowledgment.",
@@ -665,22 +857,16 @@
         "property": "Generally 12 years for suit of possession based on title/adverse possession (varies by facts)."
       };
       var limSel = document.getElementById('lim-select'), limOut = document.getElementById('lim-result');
-      if (limSel && limOut) {
-        limSel.addEventListener('change', function () {
-          limOut.textContent = limMap[limSel.value] || "Select a matter above to see typical statutory time limits.";
-        });
-      }
+      if (limSel && limOut) limSel.addEventListener('change', function () { limOut.textContent = limMap[limSel.value] || "Select a matter above to see typical statutory time limits."; });
 
-      // Save Contact (.vcf), PDF Print, Calendar (.ics), Share
+      // Save Contact, PDF, Calendar, Share
       var vcardBtn = document.getElementById('vcard-btn');
       if (vcardBtn) vcardBtn.addEventListener('click', function () {
         var v = ["BEGIN:VCARD","VERSION:3.0","FN:Adv. Mohammad Mohib Alam","ORG:District & Sessions Court, Varanasi","TITLE:Advocate (UP44367/26)","TEL;TYPE=CELL:+919473622144","EMAIL:advmohibalam@gmail.com","ADR;TYPE=WORK:;;Nai Basti, Bahadurpur, Padav, Post Jalilpur;Chandauli;UP;232101;India","URL:https://advmohammadmohibalam.github.io","END:VCARD"].join("\n");
         var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([v], { type: "text/vcard" })); a.download = "Adv_Mohammad_Mohib_Alam.vcf"; a.click();
       });
-
       var pdfBtn = document.getElementById('pdf-btn');
       if (pdfBtn) pdfBtn.addEventListener('click', function () { window.print(); });
-
       var icsBtn = document.getElementById('ics-btn');
       if (icsBtn) icsBtn.addEventListener('click', function () {
         var d = new Date(); if (d.getDay() === 0) d.setDate(d.getDate() + 1);
@@ -688,7 +874,6 @@
         var ics = ["BEGIN:VCALENDAR","VERSION:2.0","BEGIN:VEVENT","SUMMARY:Chamber Visit - Adv. Mohammad Mohib Alam","LOCATION:Nai Basti, Bahadurpur, Padav, Post Jalilpur, Dist. Chandauli (232101)","DTSTART:"+dt+"T180000","DTEND:"+dt+"T210000","END:VEVENT","END:VCALENDAR"].join("\n");
         var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" })); a.download = "Chamber_Visit_Reminder.ics"; a.click();
       });
-
       var shareBtn = document.getElementById('share-btn');
       if (shareBtn) shareBtn.addEventListener('click', function () {
         var sd = { title: "Adv. Mohammad Mohib Alam", text: "Official profile — District & Sessions Court, Varanasi", url: "https://advmohammadmohibalam.github.io" };
@@ -696,41 +881,44 @@
         else window.open("https://wa.me/?text=" + encodeURIComponent(sd.title + " - " + sd.url), "_blank");
       });
 
-      // Website vs App Toggle + 3-in-1 QR Switcher
+      // Website vs App Toggle + 3-in-1 QR Switcher + Screen Wake Lock
       var isApp = /; wv\)|\bWebView\b/i.test(navigator.userAgent || "") || window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
       var apkBox = document.getElementById('apk-box'), qrBox = document.getElementById('qr-box');
       if (isApp) { if (apkBox) apkBox.style.display = 'none'; if (qrBox) qrBox.style.display = 'block'; }
       else { if (apkBox) apkBox.style.display = 'block'; if (qrBox) qrBox.style.display = 'none'; }
 
       var currentQrData = "https://advmohammadmohibalam.github.io", currentQrTitle = "Website QR", currentQrLabel = "advmohammadmohibalam.github.io";
+      var wakeLock = null;
       document.querySelectorAll('.qr-tab').forEach(function (tab) {
         tab.addEventListener('click', function () {
           document.querySelectorAll('.qr-tab').forEach(function (t) { t.classList.remove('active'); });
           tab.classList.add('active');
-          currentQrData = tab.getAttribute('data-qr');
-          currentQrLabel = tab.getAttribute('data-label');
-          currentQrTitle = tab.getAttribute('data-title');
+          currentQrData = tab.getAttribute('data-qr'); currentQrLabel = tab.getAttribute('data-label'); currentQrTitle = tab.getAttribute('data-title');
           document.getElementById('qr-anchor').href = currentQrData;
           document.getElementById('qr-img').src = "https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=" + encodeURIComponent(currentQrData);
           document.getElementById('qr-url').textContent = currentQrLabel;
         });
       });
-
       var qrExpand = document.getElementById('qr-expand'), qrModal = document.getElementById('qr-modal'), qrClose = document.getElementById('qr-close');
-      if (qrExpand && qrModal) qrExpand.addEventListener('click', function () {
+      if (qrExpand && qrModal) qrExpand.addEventListener('click', async function () {
         document.getElementById('qr-modal-title').textContent = currentQrTitle;
         document.getElementById('qr-modal-sub').textContent = currentQrLabel;
         document.getElementById('qr-big-img').src = "https://api.qrserver.com/v1/create-qr-code/?size=280x280&data=" + encodeURIComponent(currentQrData);
         qrModal.style.display = 'flex';
+        try { if ('wakeLock' in navigator) wakeLock = await navigator.wakeLock.request('screen'); } catch (e) {}
       });
-      if (qrClose && qrModal) qrClose.addEventListener('click', function () { qrModal.style.display = 'none'; });
+      if (qrClose && qrModal) qrClose.addEventListener('click', function () {
+        qrModal.style.display = 'none';
+        try { if (wakeLock) { wakeLock.release(); wakeLock = null; } } catch (e) {}
+      });
 
-      // Progress Bar, Auto-Hide Sticky Bar & Back-to-Top
-      var progressBar = document.getElementById('progress-bar'), stickyBar = document.getElementById('sticky-bar'), topBtn = document.getElementById('top-btn'), lastScroll = 0;
+      // Scroll Progress Bar, Top Bar Shadow, Auto-Hide Sticky Bar & Back-to-Top
+      var progressBar = document.getElementById('progress-bar'), topControls = document.getElementById('top-controls'), stickyBar = document.getElementById('sticky-bar'), topBtn = document.getElementById('top-btn'), lastScroll = 0;
       window.addEventListener('scroll', function () {
         var st = window.pageYOffset || document.documentElement.scrollTop;
         var docH = document.documentElement.scrollHeight - document.documentElement.clientHeight;
         if (progressBar && docH > 0) progressBar.style.width = ((st / docH) * 100) + '%';
+        if (topControls) topControls.classList.toggle('scrolled', st > 40);
         if (stickyBar) stickyBar.classList.toggle('hidden', st > lastScroll && st > 120);
         if (topBtn) topBtn.style.display = st > 240 ? 'flex' : 'none';
         lastScroll = st <= 0 ? 0 : st;

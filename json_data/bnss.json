@@ -1,0 +1,3206 @@
+[
+  {
+    "act": "BNSS",
+    "section": "1",
+    "title": "Short title, extent and commencement.",
+    "text": "1. Short title, extent and commencement."
+  },
+  {
+    "act": "BNSS",
+    "section": "2",
+    "title": "Definitions.",
+    "text": "2. Definitions."
+  },
+  {
+    "act": "BNSS",
+    "section": "3",
+    "title": "Construction of references.",
+    "text": "3. Construction of references."
+  },
+  {
+    "act": "BNSS",
+    "section": "4",
+    "title": "Trial of offences under Bhartiya Nyaya Sanhita and other laws.",
+    "text": "4. Trial of offences under Bhartiya Nyaya Sanhita and other laws."
+  },
+  {
+    "act": "BNSS",
+    "section": "5",
+    "title": "Saving.",
+    "text": "5. Saving.\nCHAPTER  II\nCONSTITUTION OF CRIMINAL COURTS AND OFFICES"
+  },
+  {
+    "act": "BNSS",
+    "section": "6",
+    "title": "Classes of Criminal Courts.",
+    "text": "6. Classes of Criminal Courts."
+  },
+  {
+    "act": "BNSS",
+    "section": "7",
+    "title": "Territorial divisions.",
+    "text": "7. Territorial divisions."
+  },
+  {
+    "act": "BNSS",
+    "section": "8",
+    "title": "Court of Session.",
+    "text": "8. Court of Session."
+  },
+  {
+    "act": "BNSS",
+    "section": "9",
+    "title": "Courts of Judicial Magistrates.",
+    "text": "9. Courts of Judicial Magistrates."
+  },
+  {
+    "act": "BNSS",
+    "section": "10",
+    "title": "Chief Judicial Magistrate and Additional Chief Judicial Magistrate, etc.",
+    "text": "10. Chief Judicial Magistrate and Additional Chief Judicial Magistrate, etc."
+  },
+  {
+    "act": "BNSS",
+    "section": "11",
+    "title": "Special Judicial Magistrates.",
+    "text": "11. Special Judicial Magistrates."
+  },
+  {
+    "act": "BNSS",
+    "section": "12",
+    "title": "Local jurisdiction of Judicial Magistrates.",
+    "text": "12. Local jurisdiction of Judicial Magistrates."
+  },
+  {
+    "act": "BNSS",
+    "section": "13",
+    "title": "Subordination of Judicial Magistrates.",
+    "text": "13. Subordination of Judicial Magistrates."
+  },
+  {
+    "act": "BNSS",
+    "section": "14",
+    "title": "Executive Magistrates.",
+    "text": "14. Executive Magistrates."
+  },
+  {
+    "act": "BNSS",
+    "section": "15",
+    "title": "Special Executive Magistrates.",
+    "text": "15. Special Executive Magistrates."
+  },
+  {
+    "act": "BNSS",
+    "section": "16",
+    "title": "Local Jurisdiction of Executive Magistrates.",
+    "text": "16. Local Jurisdiction of Executive Magistrates."
+  },
+  {
+    "act": "BNSS",
+    "section": "17",
+    "title": "Subordination of Executive Magistrates.",
+    "text": "17. Subordination of Executive Magistrates."
+  },
+  {
+    "act": "BNSS",
+    "section": "18",
+    "title": "Public Prosecutors.",
+    "text": "18. Public Prosecutors."
+  },
+  {
+    "act": "BNSS",
+    "section": "19",
+    "title": "Assistant Public Prosecutors.",
+    "text": "19. Assistant Public Prosecutors."
+  },
+  {
+    "act": "BNSS",
+    "section": "20",
+    "title": "Directorate of Prosecution.",
+    "text": "20. Directorate of Prosecution.\nCHAPTER  III\nPOWER OF COURTS"
+  },
+  {
+    "act": "BNSS",
+    "section": "21",
+    "title": "Courts by which offences are triable.",
+    "text": "21. Courts by which offences are triable."
+  },
+  {
+    "act": "BNSS",
+    "section": "22",
+    "title": "Sentences which High Courts and Sessions Judges may pass.",
+    "text": "22. Sentences which High Courts and Sessions Judges may pass."
+  },
+  {
+    "act": "BNSS",
+    "section": "23",
+    "title": "Sentences which Magistrates may pass.",
+    "text": "23. Sentences which Magistrates may pass."
+  },
+  {
+    "act": "BNSS",
+    "section": "24",
+    "title": "Sentence of imprisonment in default of fine.",
+    "text": "24. Sentence of imprisonment in default of fine.\nBill No. 122 of  2023\nAS INTRODUCED IN LOK SABHA\n(ii)\nCLAUSES"
+  },
+  {
+    "act": "BNSS",
+    "section": "25",
+    "title": "Sentence in cases of conviction of several offences at one trial.",
+    "text": "25. Sentence in cases of conviction of several offences at one trial."
+  },
+  {
+    "act": "BNSS",
+    "section": "26",
+    "title": "Mode of conferring powers.",
+    "text": "26. Mode of conferring powers."
+  },
+  {
+    "act": "BNSS",
+    "section": "27",
+    "title": "Powers of officers appointed.",
+    "text": "27. Powers of officers appointed."
+  },
+  {
+    "act": "BNSS",
+    "section": "28",
+    "title": "Withdrawal of powers.",
+    "text": "28. Withdrawal of powers."
+  },
+  {
+    "act": "BNSS",
+    "section": "29",
+    "title": "Powers of Judges and Magistrates exercisable by their successors-in-office.",
+    "text": "29. Powers of Judges and Magistrates exercisable by their successors-in-office.\nCHAPTER  IV\nPOWERS OF SUPERIOR OFFICERS OF POLICE AND AID TO THE MAGISTRATES AND THE POLICE"
+  },
+  {
+    "act": "BNSS",
+    "section": "30",
+    "title": "Powers of superior officers of police.",
+    "text": "30. Powers of superior officers of police."
+  },
+  {
+    "act": "BNSS",
+    "section": "31",
+    "title": "Public when to assist Magistrates and police.",
+    "text": "31. Public when to assist Magistrates and police."
+  },
+  {
+    "act": "BNSS",
+    "section": "32",
+    "title": "Aid to person, other than police officer, executing warrant.",
+    "text": "32. Aid to person, other than police officer, executing warrant."
+  },
+  {
+    "act": "BNSS",
+    "section": "33",
+    "title": "Public to give information of certain offences.",
+    "text": "33. Public to give information of certain offences."
+  },
+  {
+    "act": "BNSS",
+    "section": "34",
+    "title": "Duty of officers employed in connection with the affairs of a village to make certain",
+    "text": "34. Duty of officers employed in connection with the affairs of a village to make certain\nreport.\nCHAPTER V\nARREST OF PERSONS"
+  },
+  {
+    "act": "BNSS",
+    "section": "35",
+    "title": "When policemay arrest without warrant.",
+    "text": "35. When policemay arrest without warrant."
+  },
+  {
+    "act": "BNSS",
+    "section": "36",
+    "title": "Procedure of arrest and duties of officer making arrest.",
+    "text": "36. Procedure of arrest and duties of officer making arrest."
+  },
+  {
+    "act": "BNSS",
+    "section": "37",
+    "title": "Designated Police Officer.",
+    "text": "37. Designated Police Officer."
+  },
+  {
+    "act": "BNSS",
+    "section": "38",
+    "title": "Right of arrested person to meet an advocate of his choice during interrogation.",
+    "text": "38. Right of arrested person to meet an advocate of his choice during interrogation."
+  },
+  {
+    "act": "BNSS",
+    "section": "39",
+    "title": "Arrest on refusal to give name and residence.",
+    "text": "39. Arrest on refusal to give name and residence."
+  },
+  {
+    "act": "BNSS",
+    "section": "40",
+    "title": "Arrest by private person and procedure on such arrest.",
+    "text": "40. Arrest by private person and procedure on such arrest."
+  },
+  {
+    "act": "BNSS",
+    "section": "41",
+    "title": "Arrest by Magistrate.",
+    "text": "41. Arrest by Magistrate."
+  },
+  {
+    "act": "BNSS",
+    "section": "42",
+    "title": "Protection of members of the Armed Forces from arrest.",
+    "text": "42. Protection of members of the Armed Forces from arrest."
+  },
+  {
+    "act": "BNSS",
+    "section": "43",
+    "title": "Arrest how made.",
+    "text": "43. Arrest how made."
+  },
+  {
+    "act": "BNSS",
+    "section": "44",
+    "title": "Search of place entered by person sought to be arrested.",
+    "text": "44. Search of place entered by person sought to be arrested."
+  },
+  {
+    "act": "BNSS",
+    "section": "45",
+    "title": "Pursuit of offenders into other jurisdictions.",
+    "text": "45. Pursuit of offenders into other jurisdictions."
+  },
+  {
+    "act": "BNSS",
+    "section": "46",
+    "title": "No unnecessary restraint.",
+    "text": "46. No unnecessary restraint."
+  },
+  {
+    "act": "BNSS",
+    "section": "47",
+    "title": "Person arrested to be informed of grounds of arrest and of right to bail.",
+    "text": "47. Person arrested to be informed of grounds of arrest and of right to bail."
+  },
+  {
+    "act": "BNSS",
+    "section": "48",
+    "title": "Obligation of person making arrest to inform about the arrest, etc., to relative or",
+    "text": "48. Obligation of person making arrest to inform about the arrest, etc., to relative or\nfriend."
+  },
+  {
+    "act": "BNSS",
+    "section": "49",
+    "title": "Search of arrested person.",
+    "text": "49. Search of arrested person."
+  },
+  {
+    "act": "BNSS",
+    "section": "50",
+    "title": "Power to seize offensive weapons.",
+    "text": "50. Power to seize offensive weapons."
+  },
+  {
+    "act": "BNSS",
+    "section": "51",
+    "title": "Examination of accused by medical practitioner at the request of police officer.",
+    "text": "51. Examination of accused by medical practitioner at the request of police officer."
+  },
+  {
+    "act": "BNSS",
+    "section": "52",
+    "title": "Examination of person accused of rape by medical practitioner.",
+    "text": "52. Examination of person accused of rape by medical practitioner."
+  },
+  {
+    "act": "BNSS",
+    "section": "53",
+    "title": "Examination of arrested person by medical officer.",
+    "text": "53. Examination of arrested person by medical officer."
+  },
+  {
+    "act": "BNSS",
+    "section": "54",
+    "title": "Identification of person arrested.",
+    "text": "54. Identification of person arrested."
+  },
+  {
+    "act": "BNSS",
+    "section": "55",
+    "title": "Procedure when police officer deputes subordinate to arrest without warrant.",
+    "text": "55. Procedure when police officer deputes subordinate to arrest without warrant."
+  },
+  {
+    "act": "BNSS",
+    "section": "56",
+    "title": "Health and safety of arrested person.",
+    "text": "56. Health and safety of arrested person.\n(iii)\nCLAUSES"
+  },
+  {
+    "act": "BNSS",
+    "section": "57",
+    "title": "Person arrested to be taken before Magistrate or officer in charge of police station.",
+    "text": "57. Person arrested to be taken before Magistrate or officer in charge of police station."
+  },
+  {
+    "act": "BNSS",
+    "section": "58",
+    "title": "Person arrested not to be detained more than twenty-four hours.",
+    "text": "58. Person arrested not to be detained more than twenty-four hours."
+  },
+  {
+    "act": "BNSS",
+    "section": "59",
+    "title": "Police to report apprehensions.",
+    "text": "59. Police to report apprehensions."
+  },
+  {
+    "act": "BNSS",
+    "section": "60",
+    "title": "Discharge of person apprehended.",
+    "text": "60. Discharge of person apprehended."
+  },
+  {
+    "act": "BNSS",
+    "section": "61",
+    "title": "Power, on escape, to pursue and retake.",
+    "text": "61. Power, on escape, to pursue and retake."
+  },
+  {
+    "act": "BNSS",
+    "section": "62",
+    "title": "Arrest to be made strictly according to the Sanhita.",
+    "text": "62. Arrest to be made strictly according to the Sanhita.\nCHAPTER VI\nPROCESSES TO COMPEL APPEARANCE\nA.—Summons"
+  },
+  {
+    "act": "BNSS",
+    "section": "63",
+    "title": "Form of summons.",
+    "text": "63. Form of summons."
+  },
+  {
+    "act": "BNSS",
+    "section": "64",
+    "title": "Summons how served.",
+    "text": "64. Summons how served."
+  },
+  {
+    "act": "BNSS",
+    "section": "65",
+    "title": "Service of summons on corporate bodies, firms, and societies.",
+    "text": "65. Service of summons on corporate bodies, firms, and societies."
+  },
+  {
+    "act": "BNSS",
+    "section": "66",
+    "title": "Service when persons summoned cannot be found.",
+    "text": "66. Service when persons summoned cannot be found."
+  },
+  {
+    "act": "BNSS",
+    "section": "67",
+    "title": "Procedure when service cannot be effected as before provided.",
+    "text": "67. Procedure when service cannot be effected as before provided."
+  },
+  {
+    "act": "BNSS",
+    "section": "68",
+    "title": "Service on Government servant.",
+    "text": "68. Service on Government servant."
+  },
+  {
+    "act": "BNSS",
+    "section": "69",
+    "title": "Service of summons outside local limits.",
+    "text": "69. Service of summons outside local limits."
+  },
+  {
+    "act": "BNSS",
+    "section": "70",
+    "title": "Proof of service in such cases and when serving officer not present.",
+    "text": "70. Proof of service in such cases and when serving officer not present."
+  },
+  {
+    "act": "BNSS",
+    "section": "71",
+    "title": "Service of summons on witness by post.",
+    "text": "71. Service of summons on witness by post.\nB.—Warrant of arrest"
+  },
+  {
+    "act": "BNSS",
+    "section": "72",
+    "title": "Form of warrant of arrest and duration.",
+    "text": "72. Form of warrant of arrest and duration."
+  },
+  {
+    "act": "BNSS",
+    "section": "73",
+    "title": "Power to direct security to be taken.",
+    "text": "73. Power to direct security to be taken."
+  },
+  {
+    "act": "BNSS",
+    "section": "74",
+    "title": "Warrants to whom directed.",
+    "text": "74. Warrants to whom directed."
+  },
+  {
+    "act": "BNSS",
+    "section": "75",
+    "title": "Warrant may be directed to any person.",
+    "text": "75. Warrant may be directed to any person."
+  },
+  {
+    "act": "BNSS",
+    "section": "76",
+    "title": "Warrant directed to police officer.",
+    "text": "76. Warrant directed to police officer."
+  },
+  {
+    "act": "BNSS",
+    "section": "77",
+    "title": "Notification of substance of warrant.",
+    "text": "77. Notification of substance of warrant."
+  },
+  {
+    "act": "BNSS",
+    "section": "78",
+    "title": "Where warrant may be executed.",
+    "text": "78. Where warrant may be executed."
+  },
+  {
+    "act": "BNSS",
+    "section": "79",
+    "title": "Where warrant may be executed.",
+    "text": "79. Where warrant may be executed."
+  },
+  {
+    "act": "BNSS",
+    "section": "80",
+    "title": "Warrant forwarded for execution outside jurisdiction.",
+    "text": "80. Warrant forwarded for execution outside jurisdiction."
+  },
+  {
+    "act": "BNSS",
+    "section": "81",
+    "title": "Warrant directed to police officer for execution outside jurisdiction.",
+    "text": "81. Warrant directed to police officer for execution outside jurisdiction."
+  },
+  {
+    "act": "BNSS",
+    "section": "82",
+    "title": "Procedure on arrest of person against whom warrant issued.",
+    "text": "82. Procedure on arrest of person against whom warrant issued."
+  },
+  {
+    "act": "BNSS",
+    "section": "83",
+    "title": "Procedure by Magistrate before whom such person arrested is brought.",
+    "text": "83. Procedure by Magistrate before whom such person arrested is brought.\nC.—Proclamation and attachment"
+  },
+  {
+    "act": "BNSS",
+    "section": "84",
+    "title": "Proclamation for person absconding.",
+    "text": "84. Proclamation for person absconding."
+  },
+  {
+    "act": "BNSS",
+    "section": "85",
+    "title": "Attachment of property of person absconding.",
+    "text": "85. Attachment of property of person absconding."
+  },
+  {
+    "act": "BNSS",
+    "section": "86",
+    "title": "Identification and attachment of property of proclaimed person.",
+    "text": "86. Identification and attachment of property of proclaimed person."
+  },
+  {
+    "act": "BNSS",
+    "section": "87",
+    "title": "Claims and objections to attachment.",
+    "text": "87. Claims and objections to attachment."
+  },
+  {
+    "act": "BNSS",
+    "section": "88",
+    "title": "Release, sale and restoration of attached property.",
+    "text": "88. Release, sale and restoration of attached property."
+  },
+  {
+    "act": "BNSS",
+    "section": "89",
+    "title": "Appeal from order rejecting application for restoration of attached property.",
+    "text": "89. Appeal from order rejecting application for restoration of attached property.\n(iv)\nCLAUSES\nD.—Other rules regarding processes"
+  },
+  {
+    "act": "BNSS",
+    "section": "90",
+    "title": "Issue of warrant in lieu of, or in addition to, summons.",
+    "text": "90. Issue of warrant in lieu of, or in addition to, summons."
+  },
+  {
+    "act": "BNSS",
+    "section": "91",
+    "title": "Power to take bond for appearance.",
+    "text": "91. Power to take bond for appearance."
+  },
+  {
+    "act": "BNSS",
+    "section": "92",
+    "title": "Arrest on breach of bond for appearance.",
+    "text": "92. Arrest on breach of bond for appearance."
+  },
+  {
+    "act": "BNSS",
+    "section": "93",
+    "title": "Provisions of this Chapter generally applicable to summonses and warrants of arrest.",
+    "text": "93. Provisions of this Chapter generally applicable to summonses and warrants of arrest.\nCHAPTER VII\nPROCESS TO COMPEL THE PRODUCTION OF THINGS\nA.—Summons to produce"
+  },
+  {
+    "act": "BNSS",
+    "section": "94",
+    "title": "Summons to produce document or other thing.",
+    "text": "94. Summons to produce document or other thing."
+  },
+  {
+    "act": "BNSS",
+    "section": "95",
+    "title": "Procedure as to letters and telegrams.",
+    "text": "95. Procedure as to letters and telegrams.\nB.—Search-warrants"
+  },
+  {
+    "act": "BNSS",
+    "section": "96",
+    "title": "When search-warrant may be issued.",
+    "text": "96. When search-warrant may be issued."
+  },
+  {
+    "act": "BNSS",
+    "section": "97",
+    "title": "Search of place suspected to contain stolen property, forged documents, etc.",
+    "text": "97. Search of place suspected to contain stolen property, forged documents, etc."
+  },
+  {
+    "act": "BNSS",
+    "section": "98",
+    "title": "Power to declare certain publications forfeited and to issue search-warrants for the",
+    "text": "98. Power to declare certain publications forfeited and to issue search-warrants for the\nsame."
+  },
+  {
+    "act": "BNSS",
+    "section": "99",
+    "title": "Application to High Court to set aside declaration of forfeiture.",
+    "text": "99. Application to High Court to set aside declaration of forfeiture."
+  },
+  {
+    "act": "BNSS",
+    "section": "100",
+    "title": "Search for persons wrongfully confined.",
+    "text": "100. Search for persons wrongfully confined."
+  },
+  {
+    "act": "BNSS",
+    "section": "101",
+    "title": "Power to compel restoration of abducted females.",
+    "text": "101. Power to compel restoration of abducted females."
+  },
+  {
+    "act": "BNSS",
+    "section": "102",
+    "title": "Direction, etc., of search-warrants.",
+    "text": "102. Direction, etc., of search-warrants."
+  },
+  {
+    "act": "BNSS",
+    "section": "103",
+    "title": "Persons in charge of closed place to allow search.",
+    "text": "103. Persons in charge of closed place to allow search."
+  },
+  {
+    "act": "BNSS",
+    "section": "104",
+    "title": "Disposal of things found in search beyond jurisdiction.",
+    "text": "104. Disposal of things found in search beyond jurisdiction.\nC.—Miscellaneous"
+  },
+  {
+    "act": "BNSS",
+    "section": "105",
+    "title": "Recording of search and seizure through audio-video electronic means.",
+    "text": "105. Recording of search and seizure through audio-video electronic means."
+  },
+  {
+    "act": "BNSS",
+    "section": "106",
+    "title": "Power of police officer to seize certain property.",
+    "text": "106. Power of police officer to seize certain property."
+  },
+  {
+    "act": "BNSS",
+    "section": "107",
+    "title": "Attachment,  forfeiture or restoration of property.",
+    "text": "107. Attachment,  forfeiture or restoration of property."
+  },
+  {
+    "act": "BNSS",
+    "section": "108",
+    "title": "Magistrate may direct search in his presence.",
+    "text": "108. Magistrate may direct search in his presence."
+  },
+  {
+    "act": "BNSS",
+    "section": "109",
+    "title": "Power to impound document, etc., produced.",
+    "text": "109. Power to impound document, etc., produced."
+  },
+  {
+    "act": "BNSS",
+    "section": "110",
+    "title": "Reciprocal arrangements regarding processes.",
+    "text": "110. Reciprocal arrangements regarding processes.\nCHAPTER VIII\nRECIPROCAL ARRANGEMENTS FOR ASSISTANCE IN CERTAIN MATTERS AND PROCEDURE FOR\nATTACHMENT AND FORFEITURE OF PROPERTY"
+  },
+  {
+    "act": "BNSS",
+    "section": "111",
+    "title": "Definitions.",
+    "text": "111. Definitions."
+  },
+  {
+    "act": "BNSS",
+    "section": "112",
+    "title": "Letter of request to competent authority for investigation in a country or place",
+    "text": "112. Letter of request to competent authority for investigation in a country or place\noutside India."
+  },
+  {
+    "act": "BNSS",
+    "section": "113",
+    "title": "Letter of request from a country or place outside India to a Court or an authority for",
+    "text": "113. Letter of request from a country or place outside India to a Court or an authority for\ninvestigation in India."
+  },
+  {
+    "act": "BNSS",
+    "section": "114",
+    "title": "Assistance in securing transfer of persons.",
+    "text": "114. Assistance in securing transfer of persons."
+  },
+  {
+    "act": "BNSS",
+    "section": "115",
+    "title": "Assistance in relation to orders of attachment or forfeiture of property.",
+    "text": "115. Assistance in relation to orders of attachment or forfeiture of property."
+  },
+  {
+    "act": "BNSS",
+    "section": "116",
+    "title": "Identifying unlawfully acquired property.",
+    "text": "116. Identifying unlawfully acquired property."
+  },
+  {
+    "act": "BNSS",
+    "section": "117",
+    "title": "Seizure or attachment of property.",
+    "text": "117. Seizure or attachment of property.\n(v)\nCLAUSES"
+  },
+  {
+    "act": "BNSS",
+    "section": "118",
+    "title": "Management of properties seized or forfeited under this Chapter.",
+    "text": "118. Management of properties seized or forfeited under this Chapter."
+  },
+  {
+    "act": "BNSS",
+    "section": "119",
+    "title": "Notice of forfeiture of property.",
+    "text": "119. Notice of forfeiture of property."
+  },
+  {
+    "act": "BNSS",
+    "section": "120",
+    "title": "Forfeiture of property in certain cases.",
+    "text": "120. Forfeiture of property in certain cases."
+  },
+  {
+    "act": "BNSS",
+    "section": "121",
+    "title": "Fine in lieu of forfeiture.",
+    "text": "121. Fine in lieu of forfeiture."
+  },
+  {
+    "act": "BNSS",
+    "section": "122",
+    "title": "Certain transfers to be null and void.",
+    "text": "122. Certain transfers to be null and void."
+  },
+  {
+    "act": "BNSS",
+    "section": "123",
+    "title": "Procedure in respect of letter of request.",
+    "text": "123. Procedure in respect of letter of request."
+  },
+  {
+    "act": "BNSS",
+    "section": "124",
+    "title": "Application of this Chapter.",
+    "text": "124. Application of this Chapter.\nCHAPTER IX\nSECURITY FOR KEEPING THE PEACE AND FOR GOOD BEHAVIOUR"
+  },
+  {
+    "act": "BNSS",
+    "section": "125",
+    "title": "Security for keeping the peace on conviction.",
+    "text": "125. Security for keeping the peace on conviction."
+  },
+  {
+    "act": "BNSS",
+    "section": "126",
+    "title": "Security for keeping the peace in other cases.",
+    "text": "126. Security for keeping the peace in other cases."
+  },
+  {
+    "act": "BNSS",
+    "section": "127",
+    "title": "Security for good behaviour from persons disseminating seditious matters.",
+    "text": "127. Security for good behaviour from persons disseminating seditious matters."
+  },
+  {
+    "act": "BNSS",
+    "section": "128",
+    "title": "Security for good behaviour from suspected persons.",
+    "text": "128. Security for good behaviour from suspected persons."
+  },
+  {
+    "act": "BNSS",
+    "section": "129",
+    "title": "Security for good behaviour from habitual offenders.",
+    "text": "129. Security for good behaviour from habitual offenders."
+  },
+  {
+    "act": "BNSS",
+    "section": "130",
+    "title": "Order to be made.",
+    "text": "130. Order to be made."
+  },
+  {
+    "act": "BNSS",
+    "section": "131",
+    "title": "Procedure in respect of person present in Court.",
+    "text": "131. Procedure in respect of person present in Court."
+  },
+  {
+    "act": "BNSS",
+    "section": "132",
+    "title": "Summons or warrant in case of person not so present.",
+    "text": "132. Summons or warrant in case of person not so present."
+  },
+  {
+    "act": "BNSS",
+    "section": "133",
+    "title": "Copy of order to accompany summons or warrant.",
+    "text": "133. Copy of order to accompany summons or warrant."
+  },
+  {
+    "act": "BNSS",
+    "section": "134",
+    "title": "Power to dispense with personal attendance.",
+    "text": "134. Power to dispense with personal attendance."
+  },
+  {
+    "act": "BNSS",
+    "section": "135",
+    "title": "Inquiry as to truth of information.",
+    "text": "135. Inquiry as to truth of information."
+  },
+  {
+    "act": "BNSS",
+    "section": "136",
+    "title": "Order to give security.",
+    "text": "136. Order to give security."
+  },
+  {
+    "act": "BNSS",
+    "section": "137",
+    "title": "Discharge of person informed against.",
+    "text": "137. Discharge of person informed against."
+  },
+  {
+    "act": "BNSS",
+    "section": "138",
+    "title": "Commencement of period for which security is required.",
+    "text": "138. Commencement of period for which security is required."
+  },
+  {
+    "act": "BNSS",
+    "section": "139",
+    "title": "Contents of bond.",
+    "text": "139. Contents of bond."
+  },
+  {
+    "act": "BNSS",
+    "section": "140",
+    "title": "Power to reject sureties.",
+    "text": "140. Power to reject sureties."
+  },
+  {
+    "act": "BNSS",
+    "section": "141",
+    "title": "Imprisonment in default of security.",
+    "text": "141. Imprisonment in default of security."
+  },
+  {
+    "act": "BNSS",
+    "section": "142",
+    "title": "Power to release persons imprisoned for failing to give security.",
+    "text": "142. Power to release persons imprisoned for failing to give security."
+  },
+  {
+    "act": "BNSS",
+    "section": "143",
+    "title": "Security for unexpired period of bond.",
+    "text": "143. Security for unexpired period of bond.\nCHAPTER X\nORDER FOR MAINTENANCE OF WIVES, CHILDREN AND PARENTS"
+  },
+  {
+    "act": "BNSS",
+    "section": "144",
+    "title": "Order for maintenance of wives, children and parents.",
+    "text": "144. Order for maintenance of wives, children and parents."
+  },
+  {
+    "act": "BNSS",
+    "section": "145",
+    "title": "Procedure.",
+    "text": "145. Procedure."
+  },
+  {
+    "act": "BNSS",
+    "section": "146",
+    "title": "Alteration in allowance.",
+    "text": "146. Alteration in allowance."
+  },
+  {
+    "act": "BNSS",
+    "section": "147",
+    "title": "Enforcement of order of maintenance.",
+    "text": "147. Enforcement of order of maintenance.\nCHAPTER XI\nMAINTENANCE OF PUBLIC ORDER AND TRANQUILLITY\nA.—Unlawful assemblies"
+  },
+  {
+    "act": "BNSS",
+    "section": "148",
+    "title": "Dispersal of assembly by use of civil force.",
+    "text": "148. Dispersal of assembly by use of civil force."
+  },
+  {
+    "act": "BNSS",
+    "section": "149",
+    "title": "Use of armed forces to disperse assembly.",
+    "text": "149. Use of armed forces to disperse assembly.\n(vi)\nCLAUSES"
+  },
+  {
+    "act": "BNSS",
+    "section": "150",
+    "title": "Power of certain armed force officers to disperse assembly.",
+    "text": "150. Power of certain armed force officers to disperse assembly."
+  },
+  {
+    "act": "BNSS",
+    "section": "151",
+    "title": "Protection against prosecution for acts done under sections 148, 149 and 150.",
+    "text": "151. Protection against prosecution for acts done under sections 148, 149 and 150.\nB.—Public nuisances"
+  },
+  {
+    "act": "BNSS",
+    "section": "152",
+    "title": "Conditional order for removal of nuisance.",
+    "text": "152. Conditional order for removal of nuisance."
+  },
+  {
+    "act": "BNSS",
+    "section": "153",
+    "title": "Service or notification of order.",
+    "text": "153. Service or notification of order."
+  },
+  {
+    "act": "BNSS",
+    "section": "154",
+    "title": "Person to whom order is addressed to obey or show cause.",
+    "text": "154. Person to whom order is addressed to obey or show cause."
+  },
+  {
+    "act": "BNSS",
+    "section": "155",
+    "title": "Consequences of his failing to do so.",
+    "text": "155. Consequences of his failing to do so."
+  },
+  {
+    "act": "BNSS",
+    "section": "156",
+    "title": "Procedure where existence of public right is denied.",
+    "text": "156. Procedure where existence of public right is denied."
+  },
+  {
+    "act": "BNSS",
+    "section": "157",
+    "title": "Procedure where he appears to show cause.",
+    "text": "157. Procedure where he appears to show cause."
+  },
+  {
+    "act": "BNSS",
+    "section": "158",
+    "title": "Power of Magistrate to direct local investigation and examination of an expert.",
+    "text": "158. Power of Magistrate to direct local investigation and examination of an expert."
+  },
+  {
+    "act": "BNSS",
+    "section": "159",
+    "title": "Power of Magistrate to furnish written instructions, etc.",
+    "text": "159. Power of Magistrate to furnish written instructions, etc."
+  },
+  {
+    "act": "BNSS",
+    "section": "160",
+    "title": "Procedure on order being made absolute and consequences of disobedience.",
+    "text": "160. Procedure on order being made absolute and consequences of disobedience."
+  },
+  {
+    "act": "BNSS",
+    "section": "161",
+    "title": "Injunction pending inquiry.",
+    "text": "161. Injunction pending inquiry."
+  },
+  {
+    "act": "BNSS",
+    "section": "162",
+    "title": "Magistrate may prohibit repetition or continuance of public nuisance.",
+    "text": "162. Magistrate may prohibit repetition or continuance of public nuisance.\nC.—Urgent cases of nuisance or apprehended danger"
+  },
+  {
+    "act": "BNSS",
+    "section": "163",
+    "title": "Power to issue order in urgent cases of nuisance or apprehended danger.",
+    "text": "163. Power to issue order in urgent cases of nuisance or apprehended danger.\nD.—Disputes as to immovable property"
+  },
+  {
+    "act": "BNSS",
+    "section": "164",
+    "title": "Procedure where dispute concerning land or water is likely to cause breach of peace.",
+    "text": "164. Procedure where dispute concerning land or water is likely to cause breach of peace."
+  },
+  {
+    "act": "BNSS",
+    "section": "165",
+    "title": "Power to attach subject of dispute and to appoint receiver.",
+    "text": "165. Power to attach subject of dispute and to appoint receiver."
+  },
+  {
+    "act": "BNSS",
+    "section": "166",
+    "title": "Dispute concerning right of use of land or water.",
+    "text": "166. Dispute concerning right of use of land or water."
+  },
+  {
+    "act": "BNSS",
+    "section": "167",
+    "title": "Local inquiry.",
+    "text": "167. Local inquiry.\nCHAPTER XII\nPREVENTIVE ACTION OF THE POLICE"
+  },
+  {
+    "act": "BNSS",
+    "section": "168",
+    "title": "Police to prevent cognizable offences.",
+    "text": "168. Police to prevent cognizable offences."
+  },
+  {
+    "act": "BNSS",
+    "section": "169",
+    "title": "Information of design to commit cognizable offences.",
+    "text": "169. Information of design to commit cognizable offences."
+  },
+  {
+    "act": "BNSS",
+    "section": "170",
+    "title": "Arrest to prevent the commission of cognizable offences.",
+    "text": "170. Arrest to prevent the commission of cognizable offences."
+  },
+  {
+    "act": "BNSS",
+    "section": "171",
+    "title": "Prevention of injury to public property.",
+    "text": "171. Prevention of injury to public property."
+  },
+  {
+    "act": "BNSS",
+    "section": "172",
+    "title": "Persons bound to conform to lawful directions of police.",
+    "text": "172. Persons bound to conform to lawful directions of police.\nCHAPTER XIII\nINFORMATION TO THE POLICE AND THEIR POWERS TO INVESTIGATE"
+  },
+  {
+    "act": "BNSS",
+    "section": "173",
+    "title": "Information in cognizable cases.",
+    "text": "173. Information in cognizable cases."
+  },
+  {
+    "act": "BNSS",
+    "section": "174",
+    "title": "Information as to non-cognizable cases and investigation of such cases.",
+    "text": "174. Information as to non-cognizable cases and investigation of such cases."
+  },
+  {
+    "act": "BNSS",
+    "section": "175",
+    "title": "Police officer's power to investigate cognizable case.",
+    "text": "175. Police officer's power to investigate cognizable case."
+  },
+  {
+    "act": "BNSS",
+    "section": "176",
+    "title": "Procedure for investigation.",
+    "text": "176. Procedure for investigation."
+  },
+  {
+    "act": "BNSS",
+    "section": "177",
+    "title": "Report how submitted.",
+    "text": "177. Report how submitted."
+  },
+  {
+    "act": "BNSS",
+    "section": "178",
+    "title": "Power to hold investigation or preliminary inquiry.",
+    "text": "178. Power to hold investigation or preliminary inquiry."
+  },
+  {
+    "act": "BNSS",
+    "section": "179",
+    "title": "Police officer's power to require attendance of witnesses.",
+    "text": "179. Police officer's power to require attendance of witnesses."
+  },
+  {
+    "act": "BNSS",
+    "section": "180",
+    "title": "Examination of witnesses by police.",
+    "text": "180. Examination of witnesses by police."
+  },
+  {
+    "act": "BNSS",
+    "section": "181",
+    "title": "Statements to police not to be signed: Use of statements in evidence.",
+    "text": "181. Statements to police not to be signed: Use of statements in evidence."
+  },
+  {
+    "act": "BNSS",
+    "section": "182",
+    "title": "No inducement to be offered.",
+    "text": "182. No inducement to be offered.\n(vii)\nCLAUSES"
+  },
+  {
+    "act": "BNSS",
+    "section": "183",
+    "title": "Recording of confessions and statements.",
+    "text": "183. Recording of confessions and statements."
+  },
+  {
+    "act": "BNSS",
+    "section": "184",
+    "title": "Medical examination of the victim of rape.",
+    "text": "184. Medical examination of the victim of rape."
+  },
+  {
+    "act": "BNSS",
+    "section": "185",
+    "title": "Search by police officer.",
+    "text": "185. Search by police officer."
+  },
+  {
+    "act": "BNSS",
+    "section": "186",
+    "title": "When officer in charge of police station may require another to issue search-warrant.",
+    "text": "186. When officer in charge of police station may require another to issue search-warrant."
+  },
+  {
+    "act": "BNSS",
+    "section": "187",
+    "title": "Procedure when investigation cannot be completed in twenty-four hours.",
+    "text": "187. Procedure when investigation cannot be completed in twenty-four hours."
+  },
+  {
+    "act": "BNSS",
+    "section": "188",
+    "title": "Report of investigation by subordinate police officer.",
+    "text": "188. Report of investigation by subordinate police officer."
+  },
+  {
+    "act": "BNSS",
+    "section": "189",
+    "title": "Release of accused when evidence deficient.",
+    "text": "189. Release of accused when evidence deficient."
+  },
+  {
+    "act": "BNSS",
+    "section": "190",
+    "title": "Cases to be sent to Magistrate, when evidence is sufficient.",
+    "text": "190. Cases to be sent to Magistrate, when evidence is sufficient."
+  },
+  {
+    "act": "BNSS",
+    "section": "191",
+    "title": "Complainant and witnesses not to be required to accompany police officer and not",
+    "text": "191. Complainant and witnesses not to be required to accompany police officer and not\nto be subjected to restraint."
+  },
+  {
+    "act": "BNSS",
+    "section": "192",
+    "title": "Diary of proceedings in investigation.",
+    "text": "192. Diary of proceedings in investigation."
+  },
+  {
+    "act": "BNSS",
+    "section": "193",
+    "title": "Report of police officer on completion of investigation.",
+    "text": "193. Report of police officer on completion of investigation."
+  },
+  {
+    "act": "BNSS",
+    "section": "194",
+    "title": "Police to enquire and report on suicide, etc.",
+    "text": "194. Police to enquire and report on suicide, etc."
+  },
+  {
+    "act": "BNSS",
+    "section": "195",
+    "title": "Power to summon persons.",
+    "text": "195. Power to summon persons."
+  },
+  {
+    "act": "BNSS",
+    "section": "196",
+    "title": "Inquiry by Magistrate into cause of death.",
+    "text": "196. Inquiry by Magistrate into cause of death.\nCHAPTER XIV\nJURISDICTION OF THE CRIMINAL COURTS IN INQUIRIES AND TRIALS"
+  },
+  {
+    "act": "BNSS",
+    "section": "197",
+    "title": "Ordinary place of inquiry and trial.",
+    "text": "197. Ordinary place of inquiry and trial."
+  },
+  {
+    "act": "BNSS",
+    "section": "198",
+    "title": "Place of inquiry or trial.",
+    "text": "198. Place of inquiry or trial."
+  },
+  {
+    "act": "BNSS",
+    "section": "199",
+    "title": "Offence triable where act is done or consequence ensues.",
+    "text": "199. Offence triable where act is done or consequence ensues."
+  },
+  {
+    "act": "BNSS",
+    "section": "200",
+    "title": "Place of trial where act is an offence by reason of relation to other offence.",
+    "text": "200. Place of trial where act is an offence by reason of relation to other offence."
+  },
+  {
+    "act": "BNSS",
+    "section": "201",
+    "title": "Place of trial in case of certain offences.",
+    "text": "201. Place of trial in case of certain offences."
+  },
+  {
+    "act": "BNSS",
+    "section": "202",
+    "title": "Offences committed by means of electronic communications, letters, etc.",
+    "text": "202. Offences committed by means of electronic communications, letters, etc."
+  },
+  {
+    "act": "BNSS",
+    "section": "203",
+    "title": "Offence committed on journey or voyage.",
+    "text": "203. Offence committed on journey or voyage."
+  },
+  {
+    "act": "BNSS",
+    "section": "204",
+    "title": "Place of trial for offences triable together.",
+    "text": "204. Place of trial for offences triable together."
+  },
+  {
+    "act": "BNSS",
+    "section": "205",
+    "title": "Power to order cases to be tried in different sessions divisions.",
+    "text": "205. Power to order cases to be tried in different sessions divisions."
+  },
+  {
+    "act": "BNSS",
+    "section": "206",
+    "title": "High Court to decide, in case of doubt, district where inquiry or trial shall take place.",
+    "text": "206. High Court to decide, in case of doubt, district where inquiry or trial shall take place."
+  },
+  {
+    "act": "BNSS",
+    "section": "207",
+    "title": "Power to issue summons or warrant for offence committed beyond local jurisdiction.",
+    "text": "207. Power to issue summons or warrant for offence committed beyond local jurisdiction."
+  },
+  {
+    "act": "BNSS",
+    "section": "208",
+    "title": "Offence committed outside India.",
+    "text": "208. Offence committed outside India."
+  },
+  {
+    "act": "BNSS",
+    "section": "209",
+    "title": "Receipt of evidence relating to offences committed outside India.",
+    "text": "209. Receipt of evidence relating to offences committed outside India.\nCHAPTER XV\nCONDITIONS REQUISITE FOR INITIATION OF PROCEEDINGS"
+  },
+  {
+    "act": "BNSS",
+    "section": "210",
+    "title": "Cognizance of offences by Magistrates.",
+    "text": "210. Cognizance of offences by Magistrates."
+  },
+  {
+    "act": "BNSS",
+    "section": "211",
+    "title": "Transfer on application of the accused.",
+    "text": "211. Transfer on application of the accused."
+  },
+  {
+    "act": "BNSS",
+    "section": "212",
+    "title": "Making over of cases to Magistrates.",
+    "text": "212. Making over of cases to Magistrates."
+  },
+  {
+    "act": "BNSS",
+    "section": "213",
+    "title": "Cognizance of offences by Courts of Session.",
+    "text": "213. Cognizance of offences by Courts of Session."
+  },
+  {
+    "act": "BNSS",
+    "section": "214",
+    "title": "Additional Sessions Judges to try cases made over to them.",
+    "text": "214. Additional Sessions Judges to try cases made over to them."
+  },
+  {
+    "act": "BNSS",
+    "section": "215",
+    "title": "Prosecution for contempt of lawful authority of public servants, for offences against",
+    "text": "215. Prosecution for contempt of lawful authority of public servants, for offences against\npublic justice and for offences relating to documents given in evidence."
+  },
+  {
+    "act": "BNSS",
+    "section": "216",
+    "title": "Procedure for witnesses in case of threatening, etc.",
+    "text": "216. Procedure for witnesses in case of threatening, etc.\n(viii)\nCLAUSES"
+  },
+  {
+    "act": "BNSS",
+    "section": "217",
+    "title": "Prosecution for offences against the State and for criminal conspiracy to commit",
+    "text": "217. Prosecution for offences against the State and for criminal conspiracy to commit\nsuch offence."
+  },
+  {
+    "act": "BNSS",
+    "section": "218",
+    "title": "Prosecution of Judges and public servants.",
+    "text": "218. Prosecution of Judges and public servants."
+  },
+  {
+    "act": "BNSS",
+    "section": "219",
+    "title": "Prosecution for offences against marriage.",
+    "text": "219. Prosecution for offences against marriage."
+  },
+  {
+    "act": "BNSS",
+    "section": "220",
+    "title": "Prosecution of offences under section 498A of the Bhartiya Nyaya Sanhita, 2023.",
+    "text": "220. Prosecution of offences under section 498A of the Bhartiya Nyaya Sanhita, 2023."
+  },
+  {
+    "act": "BNSS",
+    "section": "221",
+    "title": "Cognizance of offence.",
+    "text": "221. Cognizance of offence."
+  },
+  {
+    "act": "BNSS",
+    "section": "222",
+    "title": "Prosecution for defamation.",
+    "text": "222. Prosecution for defamation.\nCHAPTER XVI\nCOMPLAINTS TO MAGISTRATES"
+  },
+  {
+    "act": "BNSS",
+    "section": "223",
+    "title": "Examination of complainant.",
+    "text": "223. Examination of complainant."
+  },
+  {
+    "act": "BNSS",
+    "section": "224",
+    "title": "Procedure by Magistrate not competent to take cognizance of the case.",
+    "text": "224. Procedure by Magistrate not competent to take cognizance of the case."
+  },
+  {
+    "act": "BNSS",
+    "section": "225",
+    "title": "Postponement of issue of process.",
+    "text": "225. Postponement of issue of process."
+  },
+  {
+    "act": "BNSS",
+    "section": "226",
+    "title": "Dismissal of complaint.",
+    "text": "226. Dismissal of complaint.\nCHAPTER XVII\nCOMMENCEMENT OF PROCEEDINGS BEFORE MAGISTRATES"
+  },
+  {
+    "act": "BNSS",
+    "section": "227",
+    "title": "Issue of process.",
+    "text": "227. Issue of process."
+  },
+  {
+    "act": "BNSS",
+    "section": "228",
+    "title": "Magistrate may dispense with personal attendance of accused.",
+    "text": "228. Magistrate may dispense with personal attendance of accused."
+  },
+  {
+    "act": "BNSS",
+    "section": "229",
+    "title": "Special summons in cases of petty offence.",
+    "text": "229. Special summons in cases of petty offence."
+  },
+  {
+    "act": "BNSS",
+    "section": "230",
+    "title": "Supply to the accused of copy of police report and other documents.",
+    "text": "230. Supply to the accused of copy of police report and other documents."
+  },
+  {
+    "act": "BNSS",
+    "section": "231",
+    "title": "Supply of copies of statements and documents to accused in other cases triable by",
+    "text": "231. Supply of copies of statements and documents to accused in other cases triable by\nCourt of Session."
+  },
+  {
+    "act": "BNSS",
+    "section": "232",
+    "title": "Commitment of case to Court of Session when offence is triable exclusively by it.",
+    "text": "232. Commitment of case to Court of Session when offence is triable exclusively by it."
+  },
+  {
+    "act": "BNSS",
+    "section": "233",
+    "title": "Procedure to be followed when there is a complaint case and police investigation in",
+    "text": "233. Procedure to be followed when there is a complaint case and police investigation in\nrespect of the same offence.\nCHAPTER XIVIII\nTHE CHARGE\nA.—Form of charges"
+  },
+  {
+    "act": "BNSS",
+    "section": "234",
+    "title": "Contents of charge.",
+    "text": "234. Contents of charge."
+  },
+  {
+    "act": "BNSS",
+    "section": "235",
+    "title": "Particulars as to time, place and person.",
+    "text": "235. Particulars as to time, place and person."
+  },
+  {
+    "act": "BNSS",
+    "section": "236",
+    "title": "When manner of committing offence must be stated.",
+    "text": "236. When manner of committing offence must be stated."
+  },
+  {
+    "act": "BNSS",
+    "section": "237",
+    "title": "Words in charge taken in sense of law under which offence is punishable.",
+    "text": "237. Words in charge taken in sense of law under which offence is punishable."
+  },
+  {
+    "act": "BNSS",
+    "section": "238",
+    "title": "Effect of errors.",
+    "text": "238. Effect of errors."
+  },
+  {
+    "act": "BNSS",
+    "section": "239",
+    "title": "Court may alter charge.",
+    "text": "239. Court may alter charge."
+  },
+  {
+    "act": "BNSS",
+    "section": "240",
+    "title": "Recall of witnesses when charge altered.",
+    "text": "240. Recall of witnesses when charge altered."
+  },
+  {
+    "act": "BNSS",
+    "section": "241",
+    "title": "Separate charges for distinct offences.",
+    "text": "241. Separate charges for distinct offences."
+  },
+  {
+    "act": "BNSS",
+    "section": "242",
+    "title": "Offences of same kind within year may be charged together.",
+    "text": "242. Offences of same kind within year may be charged together."
+  },
+  {
+    "act": "BNSS",
+    "section": "243",
+    "title": "Trial for more than one offence.",
+    "text": "243. Trial for more than one offence."
+  },
+  {
+    "act": "BNSS",
+    "section": "244",
+    "title": "Where it is doubtful what offence has been committed.",
+    "text": "244. Where it is doubtful what offence has been committed.\n(ix)\nCLAUSES"
+  },
+  {
+    "act": "BNSS",
+    "section": "245",
+    "title": "When offence proved included in offence charged.",
+    "text": "245. When offence proved included in offence charged."
+  },
+  {
+    "act": "BNSS",
+    "section": "246",
+    "title": "What persons may be charged jointly.",
+    "text": "246. What persons may be charged jointly."
+  },
+  {
+    "act": "BNSS",
+    "section": "247",
+    "title": "Withdrawal of remaining charges on conviction on one of several charges.",
+    "text": "247. Withdrawal of remaining charges on conviction on one of several charges.\nCHAPTER XIX\nTRIAL BEFORE A COURT OF SESSION"
+  },
+  {
+    "act": "BNSS",
+    "section": "248",
+    "title": "Trial to be conducted by Public Prosecutor.",
+    "text": "248. Trial to be conducted by Public Prosecutor."
+  },
+  {
+    "act": "BNSS",
+    "section": "249",
+    "title": "Opening case for prosecution.",
+    "text": "249. Opening case for prosecution."
+  },
+  {
+    "act": "BNSS",
+    "section": "250",
+    "title": "Discharge.",
+    "text": "250. Discharge."
+  },
+  {
+    "act": "BNSS",
+    "section": "251",
+    "title": "Framing of charge.",
+    "text": "251. Framing of charge."
+  },
+  {
+    "act": "BNSS",
+    "section": "252",
+    "title": "Conviction on plea of guilty.",
+    "text": "252. Conviction on plea of guilty."
+  },
+  {
+    "act": "BNSS",
+    "section": "253",
+    "title": "Date for prosecution evidence.",
+    "text": "253. Date for prosecution evidence."
+  },
+  {
+    "act": "BNSS",
+    "section": "254",
+    "title": "Evidence for prosecution.",
+    "text": "254. Evidence for prosecution."
+  },
+  {
+    "act": "BNSS",
+    "section": "255",
+    "title": "Acquittal.",
+    "text": "255. Acquittal."
+  },
+  {
+    "act": "BNSS",
+    "section": "256",
+    "title": "Entering upon defence.",
+    "text": "256. Entering upon defence."
+  },
+  {
+    "act": "BNSS",
+    "section": "257",
+    "title": "Arguments.",
+    "text": "257. Arguments."
+  },
+  {
+    "act": "BNSS",
+    "section": "258",
+    "title": "Judgment of acquittal or conviction.",
+    "text": "258. Judgment of acquittal or conviction."
+  },
+  {
+    "act": "BNSS",
+    "section": "259",
+    "title": "Previous conviction.",
+    "text": "259. Previous conviction."
+  },
+  {
+    "act": "BNSS",
+    "section": "260",
+    "title": "Procedure in cases instituted under section 223(1).",
+    "text": "260. Procedure in cases instituted under section 223(1).\nCHAPTER XX\nTRIAL OF WARRANT-CASES BY MAGISTRATES\nA.—Cases instituted on a police report"
+  },
+  {
+    "act": "BNSS",
+    "section": "261",
+    "title": "Compliance with section 231.",
+    "text": "261. Compliance with section 231."
+  },
+  {
+    "act": "BNSS",
+    "section": "262",
+    "title": "When accused shall be discharged.",
+    "text": "262. When accused shall be discharged."
+  },
+  {
+    "act": "BNSS",
+    "section": "263",
+    "title": "Framing of charge.",
+    "text": "263. Framing of charge."
+  },
+  {
+    "act": "BNSS",
+    "section": "264",
+    "title": "Conviction on plea of guilty.",
+    "text": "264. Conviction on plea of guilty."
+  },
+  {
+    "act": "BNSS",
+    "section": "265",
+    "title": "Evidence for prosecution.",
+    "text": "265. Evidence for prosecution."
+  },
+  {
+    "act": "BNSS",
+    "section": "266",
+    "title": "Evidence for defence.",
+    "text": "266. Evidence for defence.\nB.—Cases instituted otherwise than on police report"
+  },
+  {
+    "act": "BNSS",
+    "section": "267",
+    "title": "Evidence for prosecution.",
+    "text": "267. Evidence for prosecution."
+  },
+  {
+    "act": "BNSS",
+    "section": "268",
+    "title": "When accused shall be discharged.",
+    "text": "268. When accused shall be discharged."
+  },
+  {
+    "act": "BNSS",
+    "section": "269",
+    "title": "Procedure where accused is not discharged.",
+    "text": "269. Procedure where accused is not discharged."
+  },
+  {
+    "act": "BNSS",
+    "section": "270",
+    "title": "Evidence for defence.",
+    "text": "270. Evidence for defence.\nC.-Conclusion of trial"
+  },
+  {
+    "act": "BNSS",
+    "section": "271",
+    "title": "Acquittal or conviction.",
+    "text": "271. Acquittal or conviction."
+  },
+  {
+    "act": "BNSS",
+    "section": "272",
+    "title": "Absence of complainant.",
+    "text": "272. Absence of complainant."
+  },
+  {
+    "act": "BNSS",
+    "section": "273",
+    "title": "Compensation for accusation without reasonable cause.",
+    "text": "273. Compensation for accusation without reasonable cause.\n(x)\nCLAUSES\nCHAPTER XXI\nTRIAL OF SUMMONS-CASES BY MAGISTRATES"
+  },
+  {
+    "act": "BNSS",
+    "section": "274",
+    "title": "Substance of accusation to be stated.",
+    "text": "274. Substance of accusation to be stated."
+  },
+  {
+    "act": "BNSS",
+    "section": "275",
+    "title": "Conviction on plea of guilty.",
+    "text": "275. Conviction on plea of guilty."
+  },
+  {
+    "act": "BNSS",
+    "section": "276",
+    "title": "Conviction on plea of guilty in absence of accused in petty cases.",
+    "text": "276. Conviction on plea of guilty in absence of accused in petty cases."
+  },
+  {
+    "act": "BNSS",
+    "section": "277",
+    "title": "Procedure when not convicted.",
+    "text": "277. Procedure when not convicted."
+  },
+  {
+    "act": "BNSS",
+    "section": "278",
+    "title": "Acquittal or conviction.",
+    "text": "278. Acquittal or conviction."
+  },
+  {
+    "act": "BNSS",
+    "section": "279",
+    "title": "Non-appearance or death of complainant.",
+    "text": "279. Non-appearance or death of complainant."
+  },
+  {
+    "act": "BNSS",
+    "section": "280",
+    "title": "Withdrawal of complaint.",
+    "text": "280. Withdrawal of complaint."
+  },
+  {
+    "act": "BNSS",
+    "section": "281",
+    "title": "Power to stop proceedings in certain cases.",
+    "text": "281. Power to stop proceedings in certain cases."
+  },
+  {
+    "act": "BNSS",
+    "section": "282",
+    "title": "Power of Court to convert summons-cases into warrant-cases.",
+    "text": "282. Power of Court to convert summons-cases into warrant-cases.\nCHAPTER XXII\nSUMMARY TRIALS"
+  },
+  {
+    "act": "BNSS",
+    "section": "283",
+    "title": "Power to try summarily.",
+    "text": "283. Power to try summarily."
+  },
+  {
+    "act": "BNSS",
+    "section": "284",
+    "title": "Summary trial by Magistrate of the second class.",
+    "text": "284. Summary trial by Magistrate of the second class."
+  },
+  {
+    "act": "BNSS",
+    "section": "285",
+    "title": "Procedure for summary trials.",
+    "text": "285. Procedure for summary trials."
+  },
+  {
+    "act": "BNSS",
+    "section": "286",
+    "title": "Record in summary trials.",
+    "text": "286. Record in summary trials."
+  },
+  {
+    "act": "BNSS",
+    "section": "287",
+    "title": "Judgment in cases tried summarily.",
+    "text": "287. Judgment in cases tried summarily."
+  },
+  {
+    "act": "BNSS",
+    "section": "288",
+    "title": "Language of record and judgment.",
+    "text": "288. Language of record and judgment.\nCHAPTER XXIII\nPLEA BARGAINING"
+  },
+  {
+    "act": "BNSS",
+    "section": "289",
+    "title": "Application of the Chapter.",
+    "text": "289. Application of the Chapter."
+  },
+  {
+    "act": "BNSS",
+    "section": "290",
+    "title": "Application for plea bargaining.",
+    "text": "290. Application for plea bargaining."
+  },
+  {
+    "act": "BNSS",
+    "section": "291",
+    "title": "Guidelines for mutually satisfactory disposition.",
+    "text": "291. Guidelines for mutually satisfactory disposition."
+  },
+  {
+    "act": "BNSS",
+    "section": "292",
+    "title": "Report of the mutually satisfactory disposition to be submitted before the Court.",
+    "text": "292. Report of the mutually satisfactory disposition to be submitted before the Court."
+  },
+  {
+    "act": "BNSS",
+    "section": "293",
+    "title": "Disposal of the case.",
+    "text": "293. Disposal of the case."
+  },
+  {
+    "act": "BNSS",
+    "section": "294",
+    "title": "Judgment of the Court.",
+    "text": "294. Judgment of the Court."
+  },
+  {
+    "act": "BNSS",
+    "section": "295",
+    "title": "Finality of the judgment.",
+    "text": "295. Finality of the judgment."
+  },
+  {
+    "act": "BNSS",
+    "section": "296",
+    "title": "Power of the Court in plea bargaining.",
+    "text": "296. Power of the Court in plea bargaining."
+  },
+  {
+    "act": "BNSS",
+    "section": "297",
+    "title": "Period of detention undergone by the accused to be set off against the sentence of",
+    "text": "297. Period of detention undergone by the accused to be set off against the sentence of\nimprisonment."
+  },
+  {
+    "act": "BNSS",
+    "section": "298",
+    "title": "Savings.",
+    "text": "298. Savings."
+  },
+  {
+    "act": "BNSS",
+    "section": "299",
+    "title": "Statements of accused not to be used.",
+    "text": "299. Statements of accused not to be used."
+  },
+  {
+    "act": "BNSS",
+    "section": "300",
+    "title": "Non-application of the Chapter.",
+    "text": "300. Non-application of the Chapter.\nCHAPTER XXIV\nATTENDANCE OF PERSONS CONFINED OR DETAINED IN PRISONS"
+  },
+  {
+    "act": "BNSS",
+    "section": "301",
+    "title": "Definitions.",
+    "text": "301. Definitions."
+  },
+  {
+    "act": "BNSS",
+    "section": "302",
+    "title": "Power to require attendance of prisoners.",
+    "text": "302. Power to require attendance of prisoners."
+  },
+  {
+    "act": "BNSS",
+    "section": "303",
+    "title": "Power of State Government or Central Government to exclude certain persons from",
+    "text": "303. Power of State Government or Central Government to exclude certain persons from\noperation of section 302."
+  },
+  {
+    "act": "BNSS",
+    "section": "304",
+    "title": "Officer in charge of prison to abstain from carrying out order in certain contingencies.",
+    "text": "304. Officer in charge of prison to abstain from carrying out order in certain contingencies.\n(xi)\nCLAUSES"
+  },
+  {
+    "act": "BNSS",
+    "section": "305",
+    "title": "Prisoner to be brought to Court in custody.",
+    "text": "305. Prisoner to be brought to Court in custody."
+  },
+  {
+    "act": "BNSS",
+    "section": "306",
+    "title": "Power to issue commission for examination of witness in prison.",
+    "text": "306. Power to issue commission for examination of witness in prison.\nCHAPTER XXV\nEVIDENCE IN INQUIRIES AND TRIALS\nA.—Mode of taking and recording evidence"
+  },
+  {
+    "act": "BNSS",
+    "section": "307",
+    "title": "Language of Courts.",
+    "text": "307. Language of Courts."
+  },
+  {
+    "act": "BNSS",
+    "section": "308",
+    "title": "Evidence to be taken in presence of accused.",
+    "text": "308. Evidence to be taken in presence of accused."
+  },
+  {
+    "act": "BNSS",
+    "section": "309",
+    "title": "Record in summons-cases and inquiries.",
+    "text": "309. Record in summons-cases and inquiries."
+  },
+  {
+    "act": "BNSS",
+    "section": "310",
+    "title": "Record in warrant-cases.",
+    "text": "310. Record in warrant-cases."
+  },
+  {
+    "act": "BNSS",
+    "section": "311",
+    "title": "Record in trial before Court of Session.",
+    "text": "311. Record in trial before Court of Session."
+  },
+  {
+    "act": "BNSS",
+    "section": "312",
+    "title": "Language of record of evidence.",
+    "text": "312. Language of record of evidence."
+  },
+  {
+    "act": "BNSS",
+    "section": "313",
+    "title": "Procedure in regard to such evidence when completed.",
+    "text": "313. Procedure in regard to such evidence when completed."
+  },
+  {
+    "act": "BNSS",
+    "section": "314",
+    "title": "Interpretation of evidence to accused or his pleader.",
+    "text": "314. Interpretation of evidence to accused or his pleader."
+  },
+  {
+    "act": "BNSS",
+    "section": "315",
+    "title": "Remarks respecting demeanour of witness.",
+    "text": "315. Remarks respecting demeanour of witness."
+  },
+  {
+    "act": "BNSS",
+    "section": "316",
+    "title": "Record of examination of accused.",
+    "text": "316. Record of examination of accused."
+  },
+  {
+    "act": "BNSS",
+    "section": "317",
+    "title": "Interpreter to be bound to interpret truthfully.",
+    "text": "317. Interpreter to be bound to interpret truthfully."
+  },
+  {
+    "act": "BNSS",
+    "section": "318",
+    "title": "Record in High Court.",
+    "text": "318. Record in High Court.\nB.-Commissions for the examination of witnesses"
+  },
+  {
+    "act": "BNSS",
+    "section": "319",
+    "title": "When attendance of witness may be dispensed with and commission issued.",
+    "text": "319. When attendance of witness may be dispensed with and commission issued."
+  },
+  {
+    "act": "BNSS",
+    "section": "320",
+    "title": "Commission to whom to be issued.",
+    "text": "320. Commission to whom to be issued."
+  },
+  {
+    "act": "BNSS",
+    "section": "321",
+    "title": "Execution of commissions.",
+    "text": "321. Execution of commissions."
+  },
+  {
+    "act": "BNSS",
+    "section": "322",
+    "title": "Parties may examine witnesses.",
+    "text": "322. Parties may examine witnesses."
+  },
+  {
+    "act": "BNSS",
+    "section": "323",
+    "title": "Return of commission.",
+    "text": "323. Return of commission."
+  },
+  {
+    "act": "BNSS",
+    "section": "324",
+    "title": "Adjournment of proceeding.",
+    "text": "324. Adjournment of proceeding."
+  },
+  {
+    "act": "BNSS",
+    "section": "325",
+    "title": "Execution of foreign commissions.",
+    "text": "325. Execution of foreign commissions."
+  },
+  {
+    "act": "BNSS",
+    "section": "326",
+    "title": "Deposition of medical witness.",
+    "text": "326. Deposition of medical witness."
+  },
+  {
+    "act": "BNSS",
+    "section": "327",
+    "title": "Identification report of Magistrate.",
+    "text": "327. Identification report of Magistrate."
+  },
+  {
+    "act": "BNSS",
+    "section": "328",
+    "title": "Evidence of officers of the Mint.",
+    "text": "328. Evidence of officers of the Mint."
+  },
+  {
+    "act": "BNSS",
+    "section": "329",
+    "title": "Reports of certain Government scientific experts.",
+    "text": "329. Reports of certain Government scientific experts."
+  },
+  {
+    "act": "BNSS",
+    "section": "330",
+    "title": "No formal proof of certain documents.",
+    "text": "330. No formal proof of certain documents."
+  },
+  {
+    "act": "BNSS",
+    "section": "331",
+    "title": "Affidavit in proof of conduct of public servants.",
+    "text": "331. Affidavit in proof of conduct of public servants."
+  },
+  {
+    "act": "BNSS",
+    "section": "332",
+    "title": "Evidence of formal character on affidavit.",
+    "text": "332. Evidence of formal character on affidavit."
+  },
+  {
+    "act": "BNSS",
+    "section": "333",
+    "title": "Authorities before whom affidavits may be sworn.",
+    "text": "333. Authorities before whom affidavits may be sworn."
+  },
+  {
+    "act": "BNSS",
+    "section": "334",
+    "title": "Previous conviction or acquittal how proved.",
+    "text": "334. Previous conviction or acquittal how proved."
+  },
+  {
+    "act": "BNSS",
+    "section": "335",
+    "title": "Record of evidence in absence of accused.",
+    "text": "335. Record of evidence in absence of accused."
+  },
+  {
+    "act": "BNSS",
+    "section": "336",
+    "title": "Evidence of public servants, experts, police officers in certain cases.",
+    "text": "336. Evidence of public servants, experts, police officers in certain cases."
+  },
+  {
+    "act": "BNSS",
+    "section": "337",
+    "title": "Person once convicted or acquitted not to be tried for same offence.",
+    "text": "337. Person once convicted or acquitted not to be tried for same offence.\nCHAPTER XXVI\nGENERAL PROVISIONS AS TO INQUIRIES AND TRIALS"
+  },
+  {
+    "act": "BNSS",
+    "section": "338",
+    "title": "Appearance by Public Prosecutors.",
+    "text": "338. Appearance by Public Prosecutors.\n(xii)\nCLAUSES"
+  },
+  {
+    "act": "BNSS",
+    "section": "339",
+    "title": "Permission to conduct prosecution.",
+    "text": "339. Permission to conduct prosecution."
+  },
+  {
+    "act": "BNSS",
+    "section": "340",
+    "title": "Right of person against whom proceedings are instituted to be defended.",
+    "text": "340. Right of person against whom proceedings are instituted to be defended."
+  },
+  {
+    "act": "BNSS",
+    "section": "341",
+    "title": "Legal aid to accused at State expense in certain cases.",
+    "text": "341. Legal aid to accused at State expense in certain cases."
+  },
+  {
+    "act": "BNSS",
+    "section": "342",
+    "title": "Procedure when corporation or registered society is an accused.",
+    "text": "342. Procedure when corporation or registered society is an accused."
+  },
+  {
+    "act": "BNSS",
+    "section": "343",
+    "title": "Tender of pardon to accomplice.",
+    "text": "343. Tender of pardon to accomplice."
+  },
+  {
+    "act": "BNSS",
+    "section": "344",
+    "title": "Power to direct tender of pardon.",
+    "text": "344. Power to direct tender of pardon."
+  },
+  {
+    "act": "BNSS",
+    "section": "345",
+    "title": "Trial of person not complying with conditions of pardon.",
+    "text": "345. Trial of person not complying with conditions of pardon."
+  },
+  {
+    "act": "BNSS",
+    "section": "346",
+    "title": "Power to postpone or adjourn proceedings.",
+    "text": "346. Power to postpone or adjourn proceedings."
+  },
+  {
+    "act": "BNSS",
+    "section": "347",
+    "title": "Local inspection.",
+    "text": "347. Local inspection."
+  },
+  {
+    "act": "BNSS",
+    "section": "348",
+    "title": "Power to summon material witness, or examine person present.",
+    "text": "348. Power to summon material witness, or examine person present."
+  },
+  {
+    "act": "BNSS",
+    "section": "349",
+    "title": "Power of Magistrate to order person to give specimen signatures or handwriting.",
+    "text": "349. Power of Magistrate to order person to give specimen signatures or handwriting."
+  },
+  {
+    "act": "BNSS",
+    "section": "350",
+    "title": "Expenses of complainants and witnesses.",
+    "text": "350. Expenses of complainants and witnesses."
+  },
+  {
+    "act": "BNSS",
+    "section": "351",
+    "title": "Power to examine the accused.",
+    "text": "351. Power to examine the accused."
+  },
+  {
+    "act": "BNSS",
+    "section": "352",
+    "title": "Oral arguments and memorandum of arguments.",
+    "text": "352. Oral arguments and memorandum of arguments."
+  },
+  {
+    "act": "BNSS",
+    "section": "353",
+    "title": "Accused person to be competent witness.",
+    "text": "353. Accused person to be competent witness."
+  },
+  {
+    "act": "BNSS",
+    "section": "354",
+    "title": "No influence to be used to induce disclosure.",
+    "text": "354. No influence to be used to induce disclosure."
+  },
+  {
+    "act": "BNSS",
+    "section": "355",
+    "title": "Provision for inquiries and trial being held in the absence of accused in certain",
+    "text": "355. Provision for inquiries and trial being held in the absence of accused in certain\ncases."
+  },
+  {
+    "act": "BNSS",
+    "section": "356",
+    "title": "Inquiry, trial or judgment in absentia of proclaimed offender.",
+    "text": "356. Inquiry, trial or judgment in absentia of proclaimed offender."
+  },
+  {
+    "act": "BNSS",
+    "section": "357",
+    "title": "Procedure where accused does not understand proceedings.",
+    "text": "357. Procedure where accused does not understand proceedings."
+  },
+  {
+    "act": "BNSS",
+    "section": "358",
+    "title": "Power to proceed against other persons appearing to be guilty of offence.",
+    "text": "358. Power to proceed against other persons appearing to be guilty of offence."
+  },
+  {
+    "act": "BNSS",
+    "section": "359",
+    "title": "Compounding of offences.",
+    "text": "359. Compounding of offences."
+  },
+  {
+    "act": "BNSS",
+    "section": "360",
+    "title": "Withdrawal from prosecution.",
+    "text": "360. Withdrawal from prosecution."
+  },
+  {
+    "act": "BNSS",
+    "section": "361",
+    "title": "Procedure in cases which Magistrate cannot dispose of.",
+    "text": "361. Procedure in cases which Magistrate cannot dispose of."
+  },
+  {
+    "act": "BNSS",
+    "section": "362",
+    "title": "Procedure when, after commencement of inquiry or trial, Magistrate finds case should",
+    "text": "362. Procedure when, after commencement of inquiry or trial, Magistrate finds case should\nbe committed."
+  },
+  {
+    "act": "BNSS",
+    "section": "363",
+    "title": "Trial of persons previously convicted of offences against coinage, stamp-law or",
+    "text": "363. Trial of persons previously convicted of offences against coinage, stamp-law or\nproperty."
+  },
+  {
+    "act": "BNSS",
+    "section": "364",
+    "title": "Procedure when Magistrate cannot pass sentence sufficiently severe.",
+    "text": "364. Procedure when Magistrate cannot pass sentence sufficiently severe."
+  },
+  {
+    "act": "BNSS",
+    "section": "365",
+    "title": "Conviction or commitment on evidence partly recorded by one Magistrate and",
+    "text": "365. Conviction or commitment on evidence partly recorded by one Magistrate and\npartly by another."
+  },
+  {
+    "act": "BNSS",
+    "section": "366",
+    "title": "Court to be open.",
+    "text": "366. Court to be open.\nCHAPTER XXVII\nPROVISIONS AS TO ACCUSED PERSONS WITH MENTAL ILLNESS"
+  },
+  {
+    "act": "BNSS",
+    "section": "367",
+    "title": "Procedure in case of accused being person with mental illness.",
+    "text": "367. Procedure in case of accused being person with mental illness."
+  },
+  {
+    "act": "BNSS",
+    "section": "368",
+    "title": "Procedure in case of person with mental illness tried before Court.",
+    "text": "368. Procedure in case of person with mental illness tried before Court."
+  },
+  {
+    "act": "BNSS",
+    "section": "369",
+    "title": "Release of person with mental illness pending investigation or trial.",
+    "text": "369. Release of person with mental illness pending investigation or trial."
+  },
+  {
+    "act": "BNSS",
+    "section": "370",
+    "title": "Resumption of inquiry or trial.",
+    "text": "370. Resumption of inquiry or trial."
+  },
+  {
+    "act": "BNSS",
+    "section": "371",
+    "title": "Procedure on accused appearing before Magistrate or Court.",
+    "text": "371. Procedure on accused appearing before Magistrate or Court."
+  },
+  {
+    "act": "BNSS",
+    "section": "372",
+    "title": "When accused appears to have been of sound mind.",
+    "text": "372. When accused appears to have been of sound mind."
+  },
+  {
+    "act": "BNSS",
+    "section": "373",
+    "title": "Judgment of acquittal on ground of mental illness.",
+    "text": "373. Judgment of acquittal on ground of mental illness.\n(xiii)\nCLAUSES"
+  },
+  {
+    "act": "BNSS",
+    "section": "374",
+    "title": "Person acquitted on such ground to be detained in safe custody.",
+    "text": "374. Person acquitted on such ground to be detained in safe custody."
+  },
+  {
+    "act": "BNSS",
+    "section": "375",
+    "title": "Power of State Government to empower officer-in-charge to discharge.",
+    "text": "375. Power of State Government to empower officer-in-charge to discharge."
+  },
+  {
+    "act": "BNSS",
+    "section": "376",
+    "title": "Procedure where prisoner with mental illness is reported capable of making his",
+    "text": "376. Procedure where prisoner with mental illness is reported capable of making his\ndefence."
+  },
+  {
+    "act": "BNSS",
+    "section": "377",
+    "title": "Procedure where person with mental illness detained is declared fit to be released.",
+    "text": "377. Procedure where person with mental illness detained is declared fit to be released."
+  },
+  {
+    "act": "BNSS",
+    "section": "378",
+    "title": "Delivery of person with mental liabilities to care of relative or friend.",
+    "text": "378. Delivery of person with mental liabilities to care of relative or friend.\nCHAPTER XXVIII\nPROVISIONS AS TO OFFENCES AFFECTING THE ADMINISTRATION OF JUSTICE"
+  },
+  {
+    "act": "BNSS",
+    "section": "379",
+    "title": "Procedure in cases mentioned in section 215.",
+    "text": "379. Procedure in cases mentioned in section 215."
+  },
+  {
+    "act": "BNSS",
+    "section": "380",
+    "title": "Appeal.",
+    "text": "380. Appeal."
+  },
+  {
+    "act": "BNSS",
+    "section": "381",
+    "title": "Power to order costs.",
+    "text": "381. Power to order costs."
+  },
+  {
+    "act": "BNSS",
+    "section": "382",
+    "title": "Procedure of Magistrate taking cognizance.",
+    "text": "382. Procedure of Magistrate taking cognizance."
+  },
+  {
+    "act": "BNSS",
+    "section": "383",
+    "title": "Summary procedure for trial for giving false evidence.",
+    "text": "383. Summary procedure for trial for giving false evidence."
+  },
+  {
+    "act": "BNSS",
+    "section": "384",
+    "title": "Procedure in certain cases of contempt.",
+    "text": "384. Procedure in certain cases of contempt."
+  },
+  {
+    "act": "BNSS",
+    "section": "385",
+    "title": "Procedure where Court considers that case should not be dealt with under section",
+    "text": "385. Procedure where Court considers that case should not be dealt with under section"
+  },
+  {
+    "act": "BNSS",
+    "section": "387",
+    "title": "Discharge of offender on submission of apology.",
+    "text": "387. Discharge of offender on submission of apology."
+  },
+  {
+    "act": "BNSS",
+    "section": "388",
+    "title": "Imprisonment or committal of person refusing to answer or produce document.",
+    "text": "388. Imprisonment or committal of person refusing to answer or produce document."
+  },
+  {
+    "act": "BNSS",
+    "section": "389",
+    "title": "Summary procedure for punishment for non-attendance by a witness in obedience",
+    "text": "389. Summary procedure for punishment for non-attendance by a witness in obedience\nto summons."
+  },
+  {
+    "act": "BNSS",
+    "section": "390",
+    "title": "Appeals from convictions under sections 383, 384, 388 and 389.",
+    "text": "390. Appeals from convictions under sections 383, 384, 388 and 389."
+  },
+  {
+    "act": "BNSS",
+    "section": "391",
+    "title": "Certain Judges and Magistrates not to try certain offences when committed before",
+    "text": "391. Certain Judges and Magistrates not to try certain offences when committed before\nthemselves."
+  },
+  {
+    "act": "BNSS",
+    "section": "392",
+    "title": "Judgment.",
+    "text": "392. Judgment."
+  },
+  {
+    "act": "BNSS",
+    "section": "393",
+    "title": "Language and contents of judgment.",
+    "text": "393. Language and contents of judgment."
+  },
+  {
+    "act": "BNSS",
+    "section": "394",
+    "title": "Order for notifying address of previously convicted offender.",
+    "text": "394. Order for notifying address of previously convicted offender."
+  },
+  {
+    "act": "BNSS",
+    "section": "395",
+    "title": "Order to pay compensation.",
+    "text": "395. Order to pay compensation."
+  },
+  {
+    "act": "BNSS",
+    "section": "396",
+    "title": "Victim compensation scheme.",
+    "text": "396. Victim compensation scheme."
+  },
+  {
+    "act": "BNSS",
+    "section": "397",
+    "title": "Treatment of victims.",
+    "text": "397. Treatment of victims."
+  },
+  {
+    "act": "BNSS",
+    "section": "398",
+    "title": "Witness protection scheme.",
+    "text": "398. Witness protection scheme."
+  },
+  {
+    "act": "BNSS",
+    "section": "399",
+    "title": "Compensation to persons groundlessly arrested.",
+    "text": "399. Compensation to persons groundlessly arrested."
+  },
+  {
+    "act": "BNSS",
+    "section": "400",
+    "title": "Order to pay costs in non-cognizable cases.",
+    "text": "400. Order to pay costs in non-cognizable cases."
+  },
+  {
+    "act": "BNSS",
+    "section": "401",
+    "title": "Order to release on probation of good conduct or after admonition.",
+    "text": "401. Order to release on probation of good conduct or after admonition."
+  },
+  {
+    "act": "BNSS",
+    "section": "402",
+    "title": "Special reasons to be recorded in certain cases.",
+    "text": "402. Special reasons to be recorded in certain cases."
+  },
+  {
+    "act": "BNSS",
+    "section": "403",
+    "title": "Court not to alter judgment.",
+    "text": "403. Court not to alter judgment."
+  },
+  {
+    "act": "BNSS",
+    "section": "404",
+    "title": "Copy of judgment to be given to the accused and other persons.",
+    "text": "404. Copy of judgment to be given to the accused and other persons."
+  },
+  {
+    "act": "BNSS",
+    "section": "405",
+    "title": "Judgment when to be translated.",
+    "text": "405. Judgment when to be translated."
+  },
+  {
+    "act": "BNSS",
+    "section": "406",
+    "title": "Court of Session to send copy of finding and sentence to District Magistrate.",
+    "text": "406. Court of Session to send copy of finding and sentence to District Magistrate.\n(xiv)\nCLAUSES\nCHAPTER XXIX\nSUBMISSION OF DEATH SENTENCES FOR CONFIRMATION"
+  },
+  {
+    "act": "BNSS",
+    "section": "407",
+    "title": "Sentence of death to be submitted by Court of Session for confirmation.",
+    "text": "407. Sentence of death to be submitted by Court of Session for confirmation."
+  },
+  {
+    "act": "BNSS",
+    "section": "408",
+    "title": "Power to direct further inquiry to be made or additional evidence to be taken.",
+    "text": "408. Power to direct further inquiry to be made or additional evidence to be taken."
+  },
+  {
+    "act": "BNSS",
+    "section": "409",
+    "title": "Power of High Court to confirm sentence or annul conviction.",
+    "text": "409. Power of High Court to confirm sentence or annul conviction."
+  },
+  {
+    "act": "BNSS",
+    "section": "410",
+    "title": "Confirmation or new sentence to be signed by two Judges.",
+    "text": "410. Confirmation or new sentence to be signed by two Judges."
+  },
+  {
+    "act": "BNSS",
+    "section": "411",
+    "title": "Procedure in case of difference of opinion.",
+    "text": "411. Procedure in case of difference of opinion."
+  },
+  {
+    "act": "BNSS",
+    "section": "412",
+    "title": "Procedure in cases submitted to High Court for confirmation.",
+    "text": "412. Procedure in cases submitted to High Court for confirmation.\nCHAPTER XXX\nAPPEALS"
+  },
+  {
+    "act": "BNSS",
+    "section": "413",
+    "title": "No appeal to lie unless otherwise provided.",
+    "text": "413. No appeal to lie unless otherwise provided."
+  },
+  {
+    "act": "BNSS",
+    "section": "414",
+    "title": "Appeal from orders requiring security or refusal to accept or rejecting surety for",
+    "text": "414. Appeal from orders requiring security or refusal to accept or rejecting surety for\nkeeping peace or good behaviour."
+  },
+  {
+    "act": "BNSS",
+    "section": "415",
+    "title": "Appeals from convictions.",
+    "text": "415. Appeals from convictions."
+  },
+  {
+    "act": "BNSS",
+    "section": "416",
+    "title": "No appeal in certain cases when accused pleads guilty.",
+    "text": "416. No appeal in certain cases when accused pleads guilty."
+  },
+  {
+    "act": "BNSS",
+    "section": "417",
+    "title": "No appeal in petty cases.",
+    "text": "417. No appeal in petty cases."
+  },
+  {
+    "act": "BNSS",
+    "section": "418",
+    "title": "Appeal by the State Government against sentence.",
+    "text": "418. Appeal by the State Government against sentence."
+  },
+  {
+    "act": "BNSS",
+    "section": "419",
+    "title": "Appeal in case of acquittal.",
+    "text": "419. Appeal in case of acquittal."
+  },
+  {
+    "act": "BNSS",
+    "section": "420",
+    "title": "Appeal against conviction by High Court in certain cases.",
+    "text": "420. Appeal against conviction by High Court in certain cases."
+  },
+  {
+    "act": "BNSS",
+    "section": "421",
+    "title": "Special right of appeal in certain cases.",
+    "text": "421. Special right of appeal in certain cases."
+  },
+  {
+    "act": "BNSS",
+    "section": "422",
+    "title": "Appeal to Court of Session how heard.",
+    "text": "422. Appeal to Court of Session how heard."
+  },
+  {
+    "act": "BNSS",
+    "section": "423",
+    "title": "Petition of appeal.",
+    "text": "423. Petition of appeal."
+  },
+  {
+    "act": "BNSS",
+    "section": "424",
+    "title": "Procedure when appellant in jail.",
+    "text": "424. Procedure when appellant in jail."
+  },
+  {
+    "act": "BNSS",
+    "section": "425",
+    "title": "Summary dismissal of appeal.",
+    "text": "425. Summary dismissal of appeal."
+  },
+  {
+    "act": "BNSS",
+    "section": "426",
+    "title": "Procedure for hearing appeals not dismissed summarily.",
+    "text": "426. Procedure for hearing appeals not dismissed summarily."
+  },
+  {
+    "act": "BNSS",
+    "section": "427",
+    "title": "Powers of the Appellate Court.",
+    "text": "427. Powers of the Appellate Court."
+  },
+  {
+    "act": "BNSS",
+    "section": "428",
+    "title": "Judgments of Subordinate Appellate Court.",
+    "text": "428. Judgments of Subordinate Appellate Court."
+  },
+  {
+    "act": "BNSS",
+    "section": "429",
+    "title": "Order of High Court on appeal to be certified to lower Court.",
+    "text": "429. Order of High Court on appeal to be certified to lower Court."
+  },
+  {
+    "act": "BNSS",
+    "section": "430",
+    "title": "Suspension of sentence pending the appeal; release of appellant on bail.",
+    "text": "430. Suspension of sentence pending the appeal; release of appellant on bail."
+  },
+  {
+    "act": "BNSS",
+    "section": "431",
+    "title": "Arrest of accused in appeal from acquittal.",
+    "text": "431. Arrest of accused in appeal from acquittal."
+  },
+  {
+    "act": "BNSS",
+    "section": "432",
+    "title": "Appellate Court may take further evidence or direct it to be taken.",
+    "text": "432. Appellate Court may take further evidence or direct it to be taken."
+  },
+  {
+    "act": "BNSS",
+    "section": "433",
+    "title": "Procedure where Judges of Court of Appeal are equally divided.",
+    "text": "433. Procedure where Judges of Court of Appeal are equally divided."
+  },
+  {
+    "act": "BNSS",
+    "section": "434",
+    "title": "Finality of judgments and orders on appeal.",
+    "text": "434. Finality of judgments and orders on appeal."
+  },
+  {
+    "act": "BNSS",
+    "section": "435",
+    "title": "Abatement of appeals.",
+    "text": "435. Abatement of appeals.\nCHAPTER XXXI\nREFERENCE AND REVISION"
+  },
+  {
+    "act": "BNSS",
+    "section": "436",
+    "title": "Reference to High Court.",
+    "text": "436. Reference to High Court."
+  },
+  {
+    "act": "BNSS",
+    "section": "437",
+    "title": "Disposal of case according to decision of High Court.",
+    "text": "437. Disposal of case according to decision of High Court."
+  },
+  {
+    "act": "BNSS",
+    "section": "438",
+    "title": "Calling for records to exercise powers of revision.",
+    "text": "438. Calling for records to exercise powers of revision.\n(xv)\nCLAUSES"
+  },
+  {
+    "act": "BNSS",
+    "section": "439",
+    "title": "Power to order inquiry.",
+    "text": "439. Power to order inquiry."
+  },
+  {
+    "act": "BNSS",
+    "section": "440",
+    "title": "Sessions Judge's powers of revision.",
+    "text": "440. Sessions Judge's powers of revision."
+  },
+  {
+    "act": "BNSS",
+    "section": "441",
+    "title": "Power of Additional Sessions Judge.",
+    "text": "441. Power of Additional Sessions Judge."
+  },
+  {
+    "act": "BNSS",
+    "section": "442",
+    "title": "High Court's powers of revision.",
+    "text": "442. High Court's powers of revision."
+  },
+  {
+    "act": "BNSS",
+    "section": "443",
+    "title": "Power of High Court to withdraw or transfer revision cases.",
+    "text": "443. Power of High Court to withdraw or transfer revision cases."
+  },
+  {
+    "act": "BNSS",
+    "section": "444",
+    "title": "Option of Court to hear parties.",
+    "text": "444. Option of Court to hear parties."
+  },
+  {
+    "act": "BNSS",
+    "section": "445",
+    "title": "Statement by Magistrate of grounds of his decision to be considered by High Court.",
+    "text": "445. Statement by Magistrate of grounds of his decision to be considered by High Court."
+  },
+  {
+    "act": "BNSS",
+    "section": "446",
+    "title": "High Court's order to be certified to lower Court.",
+    "text": "446. High Court's order to be certified to lower Court.\nCHAPTER XXXII\nTRANSFER OF CRIMINAL CASES"
+  },
+  {
+    "act": "BNSS",
+    "section": "447",
+    "title": "Power of Supreme Court to transfer cases and appeals.",
+    "text": "447. Power of Supreme Court to transfer cases and appeals."
+  },
+  {
+    "act": "BNSS",
+    "section": "448",
+    "title": "Power of High Court to transfer cases and appeals.",
+    "text": "448. Power of High Court to transfer cases and appeals."
+  },
+  {
+    "act": "BNSS",
+    "section": "449",
+    "title": "Power of Sessions Judge to transfer cases and appeals.",
+    "text": "449. Power of Sessions Judge to transfer cases and appeals."
+  },
+  {
+    "act": "BNSS",
+    "section": "450",
+    "title": "Withdrawal of cases and appeals by Session Judge.",
+    "text": "450. Withdrawal of cases and appeals by Session Judge."
+  },
+  {
+    "act": "BNSS",
+    "section": "451",
+    "title": "Withdrawal of cases by Judicial Magistrate.",
+    "text": "451. Withdrawal of cases by Judicial Magistrate."
+  },
+  {
+    "act": "BNSS",
+    "section": "452",
+    "title": "Making over or withdrawal of cases by Executive Magistrates.",
+    "text": "452. Making over or withdrawal of cases by Executive Magistrates."
+  },
+  {
+    "act": "BNSS",
+    "section": "453",
+    "title": "Reasons to be recorded.",
+    "text": "453. Reasons to be recorded.\nCHAPTER XXXIII\nEXECUTION, SUSPENSION, REMISSION AND COMMUTATION OF SENTENCES\nA.—Death Sentences"
+  },
+  {
+    "act": "BNSS",
+    "section": "454",
+    "title": "Execution of order passed under section 410.",
+    "text": "454. Execution of order passed under section 410."
+  },
+  {
+    "act": "BNSS",
+    "section": "455",
+    "title": "Execution of sentence of death passed by High Court.",
+    "text": "455. Execution of sentence of death passed by High Court."
+  },
+  {
+    "act": "BNSS",
+    "section": "456",
+    "title": "Postponement of execution of sentence of death in case of appeal to Supreme Court.",
+    "text": "456. Postponement of execution of sentence of death in case of appeal to Supreme Court."
+  },
+  {
+    "act": "BNSS",
+    "section": "457",
+    "title": "Postponement of capital sentence on pregnant woman.",
+    "text": "457. Postponement of capital sentence on pregnant woman.\nB.—Imprisonment"
+  },
+  {
+    "act": "BNSS",
+    "section": "458",
+    "title": "Power to appoint place of imprisonment.",
+    "text": "458. Power to appoint place of imprisonment."
+  },
+  {
+    "act": "BNSS",
+    "section": "459",
+    "title": "Execution of sentence of imprisonment.",
+    "text": "459. Execution of sentence of imprisonment."
+  },
+  {
+    "act": "BNSS",
+    "section": "460",
+    "title": "Direction of warrant for execution.",
+    "text": "460. Direction of warrant for execution."
+  },
+  {
+    "act": "BNSS",
+    "section": "461",
+    "title": "Warrant with whom to be lodged.",
+    "text": "461. Warrant with whom to be lodged.\nC.—Levy of fine"
+  },
+  {
+    "act": "BNSS",
+    "section": "462",
+    "title": "Warrant for levy of fine.",
+    "text": "462. Warrant for levy of fine."
+  },
+  {
+    "act": "BNSS",
+    "section": "463",
+    "title": "Effect of such warrant.",
+    "text": "463. Effect of such warrant."
+  },
+  {
+    "act": "BNSS",
+    "section": "464",
+    "title": "Warrant for levy of fine issued by a Court in any territory to which this Sanhita does",
+    "text": "464. Warrant for levy of fine issued by a Court in any territory to which this Sanhita does\nnot extend."
+  },
+  {
+    "act": "BNSS",
+    "section": "465",
+    "title": "Suspension of execution of sentence of imprisonment.",
+    "text": "465. Suspension of execution of sentence of imprisonment.\nD.—General provisions regarding execution"
+  },
+  {
+    "act": "BNSS",
+    "section": "466",
+    "title": "Who may issue warrant.",
+    "text": "466. Who may issue warrant."
+  },
+  {
+    "act": "BNSS",
+    "section": "467",
+    "title": "Sentence on escaped convict when to take effect.",
+    "text": "467. Sentence on escaped convict when to take effect."
+  },
+  {
+    "act": "BNSS",
+    "section": "468",
+    "title": "Sentence on offender already sentenced for another offence.",
+    "text": "468. Sentence on offender already sentenced for another offence.\n(xvi)\nCLAUSES"
+  },
+  {
+    "act": "BNSS",
+    "section": "469",
+    "title": "Period of detention undergone by the accused to be set off against the sentence of",
+    "text": "469. Period of detention undergone by the accused to be set off against the sentence of\nimprisonment."
+  },
+  {
+    "act": "BNSS",
+    "section": "470",
+    "title": "Saving.",
+    "text": "470. Saving."
+  },
+  {
+    "act": "BNSS",
+    "section": "471",
+    "title": "Return of warrant on execution of sentence.",
+    "text": "471. Return of warrant on execution of sentence."
+  },
+  {
+    "act": "BNSS",
+    "section": "472",
+    "title": "Money ordered to be paid recoverable as a fine.",
+    "text": "472. Money ordered to be paid recoverable as a fine."
+  },
+  {
+    "act": "BNSS",
+    "section": "473",
+    "title": "Mercy Petition in death sentence cases.",
+    "text": "473. Mercy Petition in death sentence cases."
+  },
+  {
+    "act": "BNSS",
+    "section": "474",
+    "title": "Power to suspend or remit sentences.",
+    "text": "474. Power to suspend or remit sentences."
+  },
+  {
+    "act": "BNSS",
+    "section": "475",
+    "title": "Power to commute sentence.",
+    "text": "475. Power to commute sentence."
+  },
+  {
+    "act": "BNSS",
+    "section": "476",
+    "title": "Restriction on powers of remission or commutation in certain cases.",
+    "text": "476. Restriction on powers of remission or commutation in certain cases."
+  },
+  {
+    "act": "BNSS",
+    "section": "477",
+    "title": "Concurrent power of Central Government in case of death sentences.",
+    "text": "477. Concurrent power of Central Government in case of death sentences."
+  },
+  {
+    "act": "BNSS",
+    "section": "478",
+    "title": "State Government to act after concurrence with Central Government in certain cases.",
+    "text": "478. State Government to act after concurrence with Central Government in certain cases.\nCHAPTER XXXIV\nPROVISIONS AS TO BAIL AND BONDS"
+  },
+  {
+    "act": "BNSS",
+    "section": "479",
+    "title": "Bail and bond.",
+    "text": "479. Bail and bond."
+  },
+  {
+    "act": "BNSS",
+    "section": "480",
+    "title": "In what cases bail to be taken.",
+    "text": "480. In what cases bail to be taken."
+  },
+  {
+    "act": "BNSS",
+    "section": "481",
+    "title": "Maximum period for which an undertrial prisoner can be detained.",
+    "text": "481. Maximum period for which an undertrial prisoner can be detained."
+  },
+  {
+    "act": "BNSS",
+    "section": "482",
+    "title": "When bail may be taken in case of non-bailable offence.",
+    "text": "482. When bail may be taken in case of non-bailable offence."
+  },
+  {
+    "act": "BNSS",
+    "section": "483",
+    "title": "Bail to require accused to appear before next appellate Court.",
+    "text": "483. Bail to require accused to appear before next appellate Court."
+  },
+  {
+    "act": "BNSS",
+    "section": "484",
+    "title": "Direction for grant of bail to person apprehending arrest.",
+    "text": "484. Direction for grant of bail to person apprehending arrest."
+  },
+  {
+    "act": "BNSS",
+    "section": "485",
+    "title": "Special powers of High Court or Court of Session regarding bail.",
+    "text": "485. Special powers of High Court or Court of Session regarding bail."
+  },
+  {
+    "act": "BNSS",
+    "section": "486",
+    "title": "Amount of bond and reduction thereof.",
+    "text": "486. Amount of bond and reduction thereof."
+  },
+  {
+    "act": "BNSS",
+    "section": "487",
+    "title": "Bond of accused and sureties.",
+    "text": "487. Bond of accused and sureties."
+  },
+  {
+    "act": "BNSS",
+    "section": "488",
+    "title": "Declaration by sureties.",
+    "text": "488. Declaration by sureties."
+  },
+  {
+    "act": "BNSS",
+    "section": "489",
+    "title": "Discharge from custody.",
+    "text": "489. Discharge from custody."
+  },
+  {
+    "act": "BNSS",
+    "section": "490",
+    "title": "Power to order sufficient bail when that first taken is insufficient.",
+    "text": "490. Power to order sufficient bail when that first taken is insufficient."
+  },
+  {
+    "act": "BNSS",
+    "section": "491",
+    "title": "Discharge of sureties.",
+    "text": "491. Discharge of sureties."
+  },
+  {
+    "act": "BNSS",
+    "section": "492",
+    "title": "Deposit instead of recognizance.",
+    "text": "492. Deposit instead of recognizance."
+  },
+  {
+    "act": "BNSS",
+    "section": "493",
+    "title": "Procedure when bond has been forfeited.",
+    "text": "493. Procedure when bond has been forfeited."
+  },
+  {
+    "act": "BNSS",
+    "section": "494",
+    "title": "Cancellation of bond and bail bond.",
+    "text": "494. Cancellation of bond and bail bond."
+  },
+  {
+    "act": "BNSS",
+    "section": "495",
+    "title": "Procedure in case of insolvency of death of surety or when a bond is forfeited.",
+    "text": "495. Procedure in case of insolvency of death of surety or when a bond is forfeited."
+  },
+  {
+    "act": "BNSS",
+    "section": "496",
+    "title": "Bond required from minor.",
+    "text": "496. Bond required from minor."
+  },
+  {
+    "act": "BNSS",
+    "section": "497",
+    "title": "Appeal from orders under section 446.",
+    "text": "497. Appeal from orders under section 446."
+  },
+  {
+    "act": "BNSS",
+    "section": "498",
+    "title": "Power to direct levy of amount due on certain recognizances.",
+    "text": "498. Power to direct levy of amount due on certain recognizances.\nCHAPTER XXXV\nDISPOSAL OF PROPERTY"
+  },
+  {
+    "act": "BNSS",
+    "section": "499",
+    "title": "Order for custody and disposal of property pending trial in certain cases.",
+    "text": "499. Order for custody and disposal of property pending trial in certain cases."
+  },
+  {
+    "act": "BNSS",
+    "section": "500",
+    "title": "Order for disposal of property at conclusion of trial.",
+    "text": "500. Order for disposal of property at conclusion of trial."
+  },
+  {
+    "act": "BNSS",
+    "section": "501",
+    "title": "Payment to innocent purchaser of money found on accused.",
+    "text": "501. Payment to innocent purchaser of money found on accused."
+  },
+  {
+    "act": "BNSS",
+    "section": "502",
+    "title": "Appeal against orders under section 500 or section 501.",
+    "text": "502. Appeal against orders under section 500 or section 501."
+  },
+  {
+    "act": "BNSS",
+    "section": "503",
+    "title": "Destruction of libellous and other matter.",
+    "text": "503. Destruction of libellous and other matter.\n(xvii)\nCLAUSES"
+  },
+  {
+    "act": "BNSS",
+    "section": "504",
+    "title": "Power to restore possession of immovable property.",
+    "text": "504. Power to restore possession of immovable property."
+  },
+  {
+    "act": "BNSS",
+    "section": "505",
+    "title": "Procedure by police upon seizure of property.",
+    "text": "505. Procedure by police upon seizure of property."
+  },
+  {
+    "act": "BNSS",
+    "section": "506",
+    "title": "Procedure where no claimant appears within six months.",
+    "text": "506. Procedure where no claimant appears within six months."
+  },
+  {
+    "act": "BNSS",
+    "section": "507",
+    "title": "Power to sell perishable property.",
+    "text": "507. Power to sell perishable property.\nCHAPTER XXXVI\nIRREGULAR PROCEEDINGS"
+  },
+  {
+    "act": "BNSS",
+    "section": "508",
+    "title": "Irregularities which do not vitiate proceedings.",
+    "text": "508. Irregularities which do not vitiate proceedings."
+  },
+  {
+    "act": "BNSS",
+    "section": "509",
+    "title": "Irregularities which vitiate proceedings.",
+    "text": "509. Irregularities which vitiate proceedings."
+  },
+  {
+    "act": "BNSS",
+    "section": "510",
+    "title": "Proceedings in wrong place.",
+    "text": "510. Proceedings in wrong place."
+  },
+  {
+    "act": "BNSS",
+    "section": "511",
+    "title": "Non-compliance with provisions of section 183 or section 316.",
+    "text": "511. Non-compliance with provisions of section 183 or section 316."
+  },
+  {
+    "act": "BNSS",
+    "section": "512",
+    "title": "Effect of omission to frame, or absence of, or error in, charge.",
+    "text": "512. Effect of omission to frame, or absence of, or error in, charge."
+  },
+  {
+    "act": "BNSS",
+    "section": "513",
+    "title": "Finding or sentence when reversible by reason of error, omission or irregularity.",
+    "text": "513. Finding or sentence when reversible by reason of error, omission or irregularity."
+  },
+  {
+    "act": "BNSS",
+    "section": "514",
+    "title": "Defect or error not to make attachment unlawful.",
+    "text": "514. Defect or error not to make attachment unlawful.\nCHAPTER XXXVII\nLIMITATION FOR TAKING COGNIZANCE OF CERTAIN OFFENCES"
+  },
+  {
+    "act": "BNSS",
+    "section": "515",
+    "title": "Definitions.",
+    "text": "515. Definitions."
+  },
+  {
+    "act": "BNSS",
+    "section": "516",
+    "title": "Bar to taking cognizance after lapse of the period of limitation.",
+    "text": "516. Bar to taking cognizance after lapse of the period of limitation."
+  },
+  {
+    "act": "BNSS",
+    "section": "517",
+    "title": "Commencement of the period of limitation.",
+    "text": "517. Commencement of the period of limitation."
+  },
+  {
+    "act": "BNSS",
+    "section": "518",
+    "title": "Exclusion of time in certain cases.",
+    "text": "518. Exclusion of time in certain cases."
+  },
+  {
+    "act": "BNSS",
+    "section": "519",
+    "title": "Exclusion of date on which Court is closed.",
+    "text": "519. Exclusion of date on which Court is closed."
+  },
+  {
+    "act": "BNSS",
+    "section": "520",
+    "title": "Continuing offence.",
+    "text": "520. Continuing offence."
+  },
+  {
+    "act": "BNSS",
+    "section": "521",
+    "title": "Extension of period of limitation in certain cases.",
+    "text": "521. Extension of period of limitation in certain cases.\nCHAPTER XXXVIII\nMISCELLANEOUS"
+  },
+  {
+    "act": "BNSS",
+    "section": "522",
+    "title": "Trials before High Courts.",
+    "text": "522. Trials before High Courts."
+  },
+  {
+    "act": "BNSS",
+    "section": "523",
+    "title": "Delivery to commanding officers of persons liable to be tried by Court-martial.",
+    "text": "523. Delivery to commanding officers of persons liable to be tried by Court-martial."
+  },
+  {
+    "act": "BNSS",
+    "section": "524",
+    "title": "Forms.",
+    "text": "524. Forms."
+  },
+  {
+    "act": "BNSS",
+    "section": "525",
+    "title": "Power of High Court to make rules.",
+    "text": "525. Power of High Court to make rules."
+  },
+  {
+    "act": "BNSS",
+    "section": "526",
+    "title": "Power to alter functions allocated to Executive Magistrate in certain cases.",
+    "text": "526. Power to alter functions allocated to Executive Magistrate in certain cases."
+  },
+  {
+    "act": "BNSS",
+    "section": "527",
+    "title": "Case in which Judge or Magistrate is personally interested.",
+    "text": "527. Case in which Judge or Magistrate is personally interested."
+  },
+  {
+    "act": "BNSS",
+    "section": "528",
+    "title": "Practicing advocate not to sit as Magistrate in certain Courts.",
+    "text": "528. Practicing advocate not to sit as Magistrate in certain Courts."
+  },
+  {
+    "act": "BNSS",
+    "section": "529",
+    "title": "Public servant concerned in sale not to purchase or bid for property.",
+    "text": "529. Public servant concerned in sale not to purchase or bid for property."
+  },
+  {
+    "act": "BNSS",
+    "section": "530",
+    "title": "Saving of inherent powers of High Court.",
+    "text": "530. Saving of inherent powers of High Court."
+  },
+  {
+    "act": "BNSS",
+    "section": "531",
+    "title": "Duty of High Court to exercise continuous superintendence over Courts.",
+    "text": "531. Duty of High Court to exercise continuous superintendence over Courts."
+  },
+  {
+    "act": "BNSS",
+    "section": "532",
+    "title": "Trial and proceedings to be held in electronic mode.",
+    "text": "532. Trial and proceedings to be held in electronic mode."
+  },
+  {
+    "act": "BNSS",
+    "section": "533",
+    "title": "Repeal and savings.",
+    "text": "533. Repeal and savings.\nTHE FIRST SCHEDULE.\nTHE SECOND SCHEDULE.\nTHE BHARATIYA NAGARIK SURAKSHA SANHITA, 2023\nA\nBILL\nto consolidate and amend the law relating to Criminal Procedure.\nBE it enacted by Parliament in the Seventy-fourth Year of the Republic of India as\nfollows:—\nCHAPTER I\nPRELIMINARY"
+  },
+  {
+    "act": "BNSS",
+    "section": "2023",
+    "title": "A was never charged with any murder but one, and had heard the inquiry before the",
+    "text": "2023. A was never charged with any murder but one, and had heard the inquiry before the\nMagistrate, which referred exclusively to the case of Haidar Baksh. The Court may infer\nfrom these facts that A was not misled, and that the error in the charge was immaterial.\n(e) A was charged with murdering Haidar Baksh on the 20th January, 2023, and Khoda\nBaksh (who tried to arrest him for that murder) on the 21st January, 2023. When charged for\nthe murder of Haidar Baksh, he was tried for the murder of Khoda Baksh. The witnesses\npresent in his defence were witnesses in the case of Haidar Baksh. The Court may infer from\nthis that A was misled, and that the error was material."
+  },
+  {
+    "act": "BNSS",
+    "section": "386",
+    "title": "When the State Government so directs, any Registrar or any Sub-Registrar",
+    "text": "386. When the State Government so directs, any Registrar or any Sub-Registrar\nappointed under the Registration Act, 1908, shall be deemed to be a Civil Court within the\nmeaning of sections 384 and 385."
+  }
+]

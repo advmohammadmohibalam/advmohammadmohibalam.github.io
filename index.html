@@ -23,6 +23,20 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 
+  <!-- Remember Last Preference (Zero-Flash Boot Script) -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'dark') document.documentElement.classList.add('boot-dark');
+        if (localStorage.getItem('lite_mode') === '1') document.documentElement.classList.add('boot-lite');
+        if (localStorage.getItem('hc_mode') === '1') document.documentElement.classList.add('boot-hc');
+        var fs = localStorage.getItem('font_scale');
+        if (fs) document.documentElement.style.setProperty('--font-scale', fs);
+      } catch (e) {}
+    })();
+  </script>
+
   <style>
     :root {
       --bg: #f4f5f7;
@@ -37,7 +51,7 @@
       --shadow: 0 10px 30px rgba(11, 22, 44, 0.08);
       --font-scale: 1;
     }
-    body.dark {
+    html.boot-dark body, body.dark {
       --bg: #070d19;
       --card: #0f1a2e;
       --text: #f1f5f9;
@@ -47,7 +61,7 @@
       --surface: #15233d;
       --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
     }
-    body.lite {
+    html.boot-lite body, body.lite {
       --bg: #000000;
       --card: #000000;
       --text: #ffffff;
@@ -61,6 +75,26 @@
       animation: none !important;
       transition: none !important;
     }
+    html.boot-hc body, body.hc {
+      --bg: #ffffff;
+      --card: #ffffff;
+      --text: #000000;
+      --muted: #111827;
+      --border: #000000;
+      --navy: #000000;
+      --gold: #8a6400;
+      --gold-soft: #fff8dc;
+      --surface: #ffffff;
+      --shadow: none;
+    }
+    body.hc .header {
+      background: #000000 !important;
+      color: #ffffff !important;
+      border-bottom: 4px solid #f3d266 !important;
+    }
+    body.hc .ctrl-btn, body.hc .btn, body.hc details.sec-acc {
+      border-width: 2px !important;
+    }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html { scroll-behavior: smooth; overscroll-behavior-y: contain; }
@@ -70,7 +104,7 @@
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       font-size: calc(14px * var(--font-scale));
       line-height: 1.6;
-      padding: 16px 14px 88px;
+      padding: 16px 14px 92px;
       overscroll-behavior-y: none;
       touch-action: manipulation;
       transition: background-color 0.25s ease, color 0.25s ease;
@@ -82,17 +116,20 @@
       z-index: 9800;
     }
 
+    /* Fast Splash */
     #splash {
       position: fixed; inset: 0; background: #0b162c; z-index: 9999;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      color: #ffffff; transition: opacity 0.45s ease, visibility 0.45s ease;
+      color: #ffffff; transition: opacity 0.4s ease, visibility 0.4s ease;
+      cursor: pointer;
     }
     #splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
     #splash img {
-      width: 96px; height: 96px; border-radius: 50%; border: 2px solid var(--gold);
-      background: #000000; box-shadow: 0 0 28px rgba(201, 162, 39, 0.35); margin-bottom: 14px;
+      width: 92px; height: 92px; border-radius: 50%; border: 2px solid var(--gold);
+      background: #000000; box-shadow: 0 0 28px rgba(201, 162, 39, 0.35); margin-bottom: 12px;
     }
     #splash h2 { font-family: 'Playfair Display', serif; font-size: 20px; letter-spacing: 0.4px; }
+    #splash small { margin-top: 6px; font-size: 11.5px; color: #cbd5e1; opacity: 0.8; }
 
     #holiday-banner {
       display: none; max-width: 680px; margin: 0 auto 12px;
@@ -106,7 +143,7 @@
     }
 
     #busy-toast {
-      display: none; position: fixed; left: 16px; right: 16px; bottom: 82px; z-index: 920;
+      display: none; position: fixed; left: 16px; right: 16px; bottom: 84px; z-index: 920;
       max-width: 480px; margin: 0 auto; background: #0b162c; color: #fff; border: 1px solid var(--gold);
       padding: 12px 14px; border-radius: 12px; font-size: 13px; box-shadow: 0 10px 26px rgba(0,0,0,0.35);
       align-items: center; justify-content: space-between; gap: 10px;
@@ -118,51 +155,106 @@
       box-shadow: var(--shadow); overflow: hidden; border: 1px solid var(--border);
     }
 
+    /* Minimalist Navy & Gold Chamber Crest Header */
     .header {
       position: relative; background-color: var(--navy);
       background-image:
+        radial-gradient(circle at 50% 0%, rgba(201,162,39,0.18), transparent 62%),
         repeating-linear-gradient(45deg, rgba(201, 162, 39, 0.04) 0px, rgba(201, 162, 39, 0.04) 1px, transparent 1px, transparent 14px),
         linear-gradient(160deg, var(--navy) 0%, #152544 100%);
-      color: #ffffff; text-align: center; padding: 62px 18px 28px; border-bottom: 3px solid var(--gold);
+      color: #ffffff; text-align: center; padding: 62px 18px 24px; border-bottom: 3px solid var(--gold);
+    }
+    .crest-label {
+      display: inline-block; font-size: 10.5px; letter-spacing: 1.6px; text-transform: uppercase;
+      color: #f3d266; border: 1px solid rgba(201,162,39,0.45); padding: 2px 10px;
+      border-radius: 999px; margin-bottom: 10px; background: rgba(201,162,39,0.08);
     }
     .top-controls {
       position: fixed; top: 0; left: 0; right: 0; z-index: 850;
-      max-width: 680px; margin: 0 auto; padding: 10px 12px;
+      max-width: 680px; margin: 0 auto; padding: 9px 10px;
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 4px;
       transition: background-color 0.25s ease, box-shadow 0.25s ease;
     }
     .top-controls.scrolled {
-      background: rgba(11, 22, 44, 0.94);
+      background: rgba(11, 22, 44, 0.95);
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
       backdrop-filter: blur(6px);
     }
     .ctrl-group { display: flex; align-items: center; gap: 4px; }
     .ctrl-btn {
-      background: rgba(255, 255, 255, 0.12); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.22);
-      padding: 5px 8px; border-radius: 18px; font-size: 11px; font-weight: 600; cursor: pointer; backdrop-filter: blur(4px);
+      background: rgba(255, 255, 255, 0.13); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 5px 8px; border-radius: 18px; font-size: 11px; font-weight: 700; cursor: pointer; backdrop-filter: blur(4px);
     }
-    .greet-row { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin-bottom: 12px; }
-    #greeting-msg { font-size: 12.5px; color: #f3d266; font-weight: 600; }
-    .date-pill { font-size: 11px; color: #e2e8f0; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255,255,255,0.18); padding: 2px 9px; border-radius: 20px; }
-    .logo-wrap { width: 100px; height: 100px; margin: 0 auto 12px; border-radius: 50%; background: #000; border: 3px solid var(--gold); box-shadow: 0 0 22px rgba(201,162,39,0.35); overflow: hidden; }
-    .logo { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .header h1 { font-family: 'Playfair Display', serif; font-size: clamp(19px, 5.2vw, 27px); font-weight: 700; white-space: nowrap; margin-bottom: 6px; }
-    .header .subtitle {
-      font-size: calc(14px * var(--font-scale)); color: #cbd5e1; margin-bottom: 10px;
-      animation: fadeSlide 0.9s ease both;
+    .ctrl-btn.active {
+      background: var(--gold); color: #0b162c; border-color: #f3d266;
     }
-    @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(6px); }
+
+    /* Chamber Status First-Glance Slide */
+    .first-glance {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px;
+      margin-bottom: 12px; animation: slideInDown 0.65s ease both;
+    }
+    @keyframes slideInDown {
+      from { opacity: 0; transform: translateY(-10px); }
       to { opacity: 1; transform: translateY(0); }
     }
+    #greeting-msg { font-size: 12.5px; color: #f3d266; font-weight: 600; }
+    .date-pill { font-size: 11px; color: #e2e8f0; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255,255,255,0.18); padding: 2px 9px; border-radius: 20px; }
+
+    .logo-wrap { width: 96px; height: 96px; margin: 0 auto 12px; border-radius: 50%; background: #000; border: 3px solid var(--gold); box-shadow: 0 0 22px rgba(201,162,39,0.35); overflow: hidden; }
+    .logo { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .header h1 { font-family: 'Playfair Display', serif; font-size: clamp(19px, 5.2vw, 27px); font-weight: 700; white-space: nowrap; margin-bottom: 4px; }
+    .header .subtitle { font-size: calc(14px * var(--font-scale)); color: #cbd5e1; margin-bottom: 10px; }
     .badge { display: inline-block; background: var(--gold-soft); border: 1px solid rgba(201,162,39,0.45); color: #f8e5a0; font-size: 12px; font-weight: 600; padding: 5px 14px; border-radius: 20px; }
 
-    .content { padding: 22px 18px; }
-    .section { margin-bottom: 24px; opacity: 0; transform: translateY(14px); transition: opacity 0.45s ease, transform 0.45s ease; }
-    .section.visible { opacity: 1; transform: translateY(0); }
-    .section h2 { font-family: 'Playfair Display', serif; font-size: calc(18px * var(--font-scale)); color: var(--text); padding-bottom: 7px; margin-bottom: 14px; border-bottom: 2px solid var(--border); position: relative; }
-    .section h2::after { content: ""; position: absolute; left: 0; bottom: -2px; width: 46px; height: 2px; background: var(--gold); }
+    /* Daily Legal Thought Strip */
+    .thought-strip {
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 10px 16px; text-align: center; font-size: calc(12.5px * var(--font-scale));
+      color: var(--muted); font-style: italic;
+    }
+    .thought-strip strong { color: var(--gold); font-style: normal; font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase; margin-right: 6px; }
+
+    .content { padding: 18px 16px 22px; display: grid; gap: 12px; }
+
+    /* Collapsible Profile Sections + Smart Anchor Highlight */
+    details.sec-acc {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 0 14px; transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    details.sec-acc.anchor-flash {
+      border-color: var(--gold) !important;
+      box-shadow: 0 0 0 3px rgba(201,162,39,0.28);
+    }
+    details.sec-acc summary {
+      list-style: none; cursor: pointer; padding: 14px 2px;
+      display: flex; align-items: center; justify-content: space-between;
+      font-family: 'Playfair Display', serif; font-size: calc(17px * var(--font-scale));
+      font-weight: 700; color: var(--text);
+    }
+    details.sec-acc summary::-webkit-details-marker { display: none; }
+    details.sec-acc summary::after {
+      content: "+"; font-family: 'Inter', sans-serif; font-size: 18px; color: var(--gold); font-weight: 700;
+    }
+    details.sec-acc[open] summary {
+      border-bottom: 1px solid var(--border); margin-bottom: 12px;
+    }
+    details.sec-acc[open] summary::after { content: "−"; }
+    .sec-body { padding-bottom: 14px; }
+
     .about-text { font-size: calc(14px * var(--font-scale)); color: var(--muted); }
+
+    /* Practice Areas Grid */
+    .practice-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px;
+    }
+    .practice-item {
+      background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--gold);
+      border-radius: 10px; padding: 10px 12px; font-size: calc(13px * var(--font-scale)); font-weight: 600;
+    }
+    .practice-note {
+      margin-top: 10px; font-size: 11.5px; color: var(--muted); font-style: italic;
+    }
 
     .timeline { position: relative; padding-left: 22px; border-left: 2px solid var(--gold); }
     .timeline-item { position: relative; margin-bottom: 14px; }
@@ -184,7 +276,7 @@
     .buttons { display: flex; flex-wrap: wrap; gap: 10px; }
     .btn {
       position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center;
-      gap: 8px; flex: 1 1 180px; padding: 11px 14px; border-radius: 10px; text-decoration: none;
+      gap: 8px; flex: 1 1 160px; padding: 11px 14px; border-radius: 10px; text-decoration: none;
       font-size: calc(13.5px * var(--font-scale)); font-weight: 600; border: none; cursor: pointer;
     }
     .btn:active { transform: scale(0.97); }
@@ -196,7 +288,7 @@
     .btn-cal, .btn-share, .btn-pdf, .btn-clear { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
     .btn-vcard { background: var(--gold); color: #0b162c; }
 
-    .tool-box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+    .tool-box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
     .tool-box label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; color: var(--muted); }
     .tool-input, .tool-select, .tool-textarea {
       width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border);
@@ -210,9 +302,7 @@
       padding: 10px 12px; font-size: 12px; color: var(--muted); text-align: center; margin-top: 10px;
     }
 
-    .helpline-strip {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px;
-    }
+    .helpline-strip { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
     .hl-item {
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       padding: 10px 8px; background: var(--surface); border: 1px solid var(--border);
@@ -220,9 +310,11 @@
     }
     .hl-item strong { color: var(--gold); font-size: 15px; }
 
-    .apk-section { text-align: center; margin-top: 22px; padding: 18px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }
-    .apk-section h2, .qr-section h2 { border-bottom: none; margin-bottom: 4px; }
-    .apk-section h2::after, .qr-section h2::after { display: none; }
+    .apk-section, .qr-section {
+      text-align: center; padding: 16px 14px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 14px;
+    }
+    .apk-section h3, .qr-section h3 { font-family: 'Playfair Display', serif; font-size: 17px; margin-bottom: 6px; }
     .apk-section p { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
     .btn-apk {
       display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 12px 24px;
@@ -230,14 +322,14 @@
       border-radius: 10px; font-size: 14px; font-weight: 600; border: 1px solid rgba(201,162,39,0.45);
     }
 
-    .qr-section { display: none; text-align: center; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border); }
+    .qr-section { display: none; }
     .qr-tabs { display: flex; justify-content: center; gap: 6px; margin: 10px 0 8px; }
-    .qr-tab { padding: 6px 12px; border-radius: 20px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 12px; font-weight: 600; cursor: pointer; }
+    .qr-tab { padding: 6px 12px; border-radius: 20px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 12px; font-weight: 600; cursor: pointer; }
     .qr-tab.active { background: var(--navy); color: #f3d266; border-color: var(--gold); }
     .qr-link { display: inline-block; padding: 12px; background: #fff; border: 2px solid var(--gold); border-radius: 14px; margin-top: 6px; }
     .qr-link img { display: block; border-radius: 6px; }
     .qr-url { margin-top: 8px; font-size: 12px; color: var(--muted); font-weight: 600; }
-    .qr-expand-btn { margin-top: 10px; background: var(--surface); color: var(--text); border: 1px solid var(--border); padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .qr-expand-btn { margin-top: 10px; background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; cursor: pointer; }
 
     #qr-modal { display: none; position: fixed; inset: 0; background: #0b162c; z-index: 9700; flex-direction: column; align-items: center; justify-content: center; padding: 20px; color: #fff; text-align: center; }
     #qr-modal .qr-big-wrap { background: #fff; padding: 16px; border-radius: 18px; border: 3px solid var(--gold); margin-bottom: 14px; }
@@ -247,11 +339,22 @@
     .footer { background: var(--surface); border-top: 1px solid var(--border); padding: 16px 18px; font-size: 12px; color: var(--muted); text-align: center; }
     .updated-stamp { margin-top: 6px; font-size: 11px; opacity: 0.85; }
 
+    /* Floating Back-to-Chamber + Back-to-Top */
+    #chamber-jump-btn {
+      position: fixed; left: 14px; bottom: 76px; z-index: 820;
+      background: var(--navy); color: #f3d266; border: 1.5px solid var(--gold);
+      padding: 8px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+    }
+    #top-btn {
+      position: fixed; right: 14px; bottom: 76px; width: 40px; height: 40px; border-radius: 50%;
+      background: var(--navy); color: var(--gold); border: 1.5px solid var(--gold);
+      font-size: 18px; display: none; align-items: center; justify-content: center; cursor: pointer; z-index: 820;
+    }
+
     .sticky-bar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--card); border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 10px 12px; z-index: 800; box-shadow: 0 -4px 18px rgba(0,0,0,0.08); transition: transform 0.25s ease; }
     .sticky-bar.hidden { transform: translateY(105%); }
     .sticky-bar a { text-decoration: none; color: var(--text); font-size: 12px; font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 2px; }
-
-    #top-btn { position: fixed; right: 14px; bottom: 76px; width: 40px; height: 40px; border-radius: 50%; background: var(--navy); color: var(--gold); border: 1.5px solid var(--gold); font-size: 18px; display: none; align-items: center; justify-content: center; cursor: pointer; z-index: 820; }
 
     #bci-modal { position: fixed; inset: 0; background: rgba(7,13,25,0.78); backdrop-filter: blur(4px); z-index: 9500; display: none; align-items: center; justify-content: center; padding: 20px; }
     .modal-card { background: var(--card); color: var(--text); max-width: 480px; width: 100%; border-radius: 16px; padding: 22px 18px; border: 1px solid var(--gold); }
@@ -261,10 +364,10 @@
 
     @media print {
       body { background: #fff; padding: 0; color: #000; }
-      #splash, #bci-modal, #offline-banner, #holiday-banner, #busy-toast, #progress-bar, .top-controls, .sticky-bar, #top-btn, #apk-box, .qr-section, .buttons, .tools-hide-print { display: none !important; }
+      #splash, #bci-modal, #offline-banner, #holiday-banner, #busy-toast, #progress-bar, .top-controls, .sticky-bar, #top-btn, #chamber-jump-btn, #apk-box, .qr-section, .buttons, .tools-hide-print { display: none !important; }
       .container { box-shadow: none; border: 1px solid #cbd5e1; max-width: 100%; border-radius: 0; }
-      .section { opacity: 1 !important; transform: none !important; }
       .header { background: #0b162c !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 22px 16px; }
+      details.sec-acc { border: 1px solid #cbd5e1; }
     }
   </style>
 </head>
@@ -272,9 +375,10 @@
 
   <div id="progress-bar"></div>
 
-  <div id="splash">
+  <div id="splash" title="Tap to skip">
     <img src="logo.png" alt="Logo">
     <h2>Adv. Mohammad Mohib Alam</h2>
+    <small id="splash-status">Opening Chamber Profile...</small>
   </div>
 
   <div id="qr-modal">
@@ -294,9 +398,7 @@
     </div>
   </div>
 
-  <!-- Holiday Override Notice -->
   <div id="holiday-banner">Notice: Chamber is closed today. Please message on WhatsApp for urgent queries.</div>
-
   <div id="offline-banner">You are offline &mdash; Call, Address &amp; Profile details are still available.</div>
 
   <div id="busy-toast">
@@ -312,16 +414,19 @@
     <div class="ctrl-group">
       <button id="font-dec" class="ctrl-btn">A-</button>
       <button id="font-inc" class="ctrl-btn">A+</button>
-      <button id="theme-btn" class="ctrl-btn">&#127769;</button>
+      <button id="hc-btn" class="ctrl-btn" title="High-Contrast Mode">HC</button>
+      <button id="theme-btn" class="ctrl-btn" title="Dark Mode">&#127769;</button>
       <button id="lite-btn" class="ctrl-btn" title="Lite OLED Mode">&#9889;</button>
     </div>
   </div>
 
   <div class="container">
     <div class="header">
-      <div class="greet-row">
+      <div class="crest-label">Varanasi &bull; Official Profile</div>
+      <div class="first-glance">
         <span id="greeting-msg"></span>
         <span id="date-pill" class="date-pill"></span>
+        <span id="header-status" class="live-badge live-closed"><span class="dot"></span>Checking...</span>
       </div>
 
       <div class="logo-wrap">
@@ -332,140 +437,182 @@
       <span class="badge" data-en="Enrolment No: UP44367/26" data-hi="एनरोलमेंट नं: UP44367/26">Enrolment No: UP44367/26</span>
     </div>
 
+    <!-- Daily Legal Thought -->
+    <div class="thought-strip">
+      <strong>Legal Thought</strong>
+      <span id="daily-thought">Justice should not only be done, but should manifestly and undoubtedly be seen to be done.</span>
+    </div>
+
     <div class="content">
-      <div class="section visible">
-        <h2 data-en="About" data-hi="परिचय">About</h2>
-        <p class="about-text" data-en="Advocate enrolled with the Bar Council of Uttar Pradesh (Enrolment No: UP44367/26), practicing at the District &amp; Sessions Court, Varanasi. This profile is maintained purely for informational purposes in accordance with the rules of the Bar Council of India." data-hi="बार काउंसिल ऑफ उत्तर प्रदेश में पंजीकृत अधिवक्ता (एनरोलमेंट नं: UP44367/26), ज़िला एवं सत्र न्यायालय, वाराणसी में कार्यरत। यह प्रोफ़ाइल बार काउंसिल ऑफ इंडिया के नियमों के अनुसार केवल जानकारी के उद्देश्य से बनाई गई है।">
-          Advocate enrolled with the Bar Council of Uttar Pradesh (Enrolment No: UP44367/26), practicing at the District &amp; Sessions Court, Varanasi. This profile is maintained purely for informational purposes in accordance with the rules of the Bar Council of India.
-        </p>
-      </div>
+      <!-- About -->
+      <details id="sec-about" class="sec-acc" open>
+        <summary data-en="About" data-hi="परिचय">About</summary>
+        <div class="sec-body">
+          <p class="about-text" data-en="Advocate enrolled with the Bar Council of Uttar Pradesh (Enrolment No: UP44367/26), practicing at the District &amp; Sessions Court, Varanasi. This profile is maintained purely for informational purposes in accordance with the rules of the Bar Council of India." data-hi="बार काउंसिल ऑफ उत्तर प्रदेश में पंजीकृत अधिवक्ता (एनरोलमेंट नं: UP44367/26), ज़िला एवं सत्र न्यायालय, वाराणसी में कार्यरत। यह प्रोफ़ाइल बार काउंसिल ऑफ इंडिया के नियमों के अनुसार केवल जानकारी के उद्देश्य से बनाई गई है।">
+            Advocate enrolled with the Bar Council of Uttar Pradesh (Enrolment No: UP44367/26), practicing at the District &amp; Sessions Court, Varanasi. This profile is maintained purely for informational purposes in accordance with the rules of the Bar Council of India.
+          </p>
+        </div>
+      </details>
 
-      <div class="section">
-        <h2 data-en="Education" data-hi="शिक्षा">Education</h2>
-        <div class="timeline">
-          <div class="timeline-item">
-            <div class="timeline-title">LL.B.</div>
-            <div class="timeline-sub" data-en="Mahatma Gandhi Kashi Vidyapith (MGKVP), Varanasi" data-hi="महात्मा गांधी काशी विद्यापीठ (MGKVP), वाराणसी">Mahatma Gandhi Kashi Vidyapith (MGKVP), Varanasi</div>
+      <!-- Practice Areas (Informational) -->
+      <details id="sec-practice" class="sec-acc" open>
+        <summary data-en="Practice Areas (Informational)" data-hi="कार्य क्षेत्र (जानकारी हेतु)">Practice Areas (Informational)</summary>
+        <div class="sec-body">
+          <div class="practice-grid">
+            <div class="practice-item" data-en="Civil &amp; Property Suits" data-hi="दीवानी एवं संपत्ति मामले">Civil &amp; Property Suits</div>
+            <div class="practice-item" data-en="Injunction &amp; Stay Matters" data-hi="स्टे / निषेधाज्ञा मामले">Injunction &amp; Stay Matters</div>
+            <div class="practice-item" data-en="Family &amp; Matrimonial" data-hi="पारिवारिक एवं वैवाहिक">Family &amp; Matrimonial</div>
+            <div class="practice-item" data-en="Cheque Bounce (NI Act)" data-hi="चेक बाउंस (NI Act)">Cheque Bounce (NI Act)</div>
+            <div class="practice-item" data-en="Bail &amp; Criminal Matters" data-hi="ज़मानत एवं आपराधिक मामले">Bail &amp; Criminal Matters</div>
+            <div class="practice-item" data-en="Notices &amp; Documentation" data-hi="लीगल नोटिस एवं दस्तावेज़">Notices &amp; Documentation</div>
           </div>
-          <div class="timeline-item">
-            <div class="timeline-title">B.A.</div>
-            <div class="timeline-sub" data-en="Prof. Rajendra Singh (Rajju Bhaiya) University, Prayagraj" data-hi="प्रो. राजेंद्र सिंह (रज्जू भैया) विश्वविद्यालय, प्रयागराज">Prof. Rajendra Singh (Rajju Bhaiya) University, Prayagraj</div>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-title" data-en="10th &amp; 12th" data-hi="10वीं एवं 12वीं">10th &amp; 12th</div>
-            <div class="timeline-sub" data-en="Shree Harishchandra Intermediate College, Varanasi" data-hi="श्री हरिश्चंद्र इंटरमीडिएट कॉलेज, वाराणसी">Shree Harishchandra Intermediate College, Varanasi</div>
+          <div class="practice-note" data-en="Listed purely for informational clarity under BCI Rule 36; no solicitation or assurance of outcome." data-hi="यह सूची BCI नियम 36 के अंतर्गत केवल जानकारी के लिए है।">
+            Listed purely for informational clarity under BCI Rule 36; no solicitation or assurance of outcome.
           </div>
         </div>
-      </div>
+      </details>
 
-      <div class="section">
-        <h2 data-en="Chamber" data-hi="चैंबर">Chamber</h2>
-        <div class="address-box">
-          <span data-en="Nai Basti, Bahadurpur, Padav, Post Jalilpur,<br>Dist. Chandauli, Uttar Pradesh &ndash; 232101" data-hi="नई बस्ती, बहादुरपुर, पड़ाव, पोस्ट जलीलपुर,<br>ज़िला चंदौली, उत्तर प्रदेश &ndash; 232101">
-            Nai Basti, Bahadurpur, Padav, Post Jalilpur,<br>Dist. Chandauli, Uttar Pradesh &ndash; 232101
-          </span>
-          <div class="status-row">
-            <span data-en="<strong>Chamber Hours:</strong> Mon &ndash; Sat, 6:00 PM &ndash; 9:00 PM" data-hi="<strong>चैंबर समय:</strong> सोम &ndash; शनि, शाम 6:00 &ndash; रात 9:00 बजे"><strong>Chamber Hours:</strong> Mon &ndash; Sat, 6:00 PM &ndash; 9:00 PM</span>
-            <span id="chamber-status" class="live-badge live-closed"><span class="dot"></span>Checking...</span>
+      <!-- Chamber -->
+      <details id="sec-chamber" class="sec-acc" open>
+        <summary data-en="Chamber" data-hi="चैंबर">Chamber</summary>
+        <div class="sec-body">
+          <div class="address-box">
+            <span data-en="Nai Basti, Bahadurpur, Padav, Post Jalilpur,<br>Dist. Chandauli, Uttar Pradesh &ndash; 232101" data-hi="नई बस्ती, बहादुरपुर, पड़ाव, पोस्ट जलीलपुर,<br>ज़िला चंदौली, उत्तर प्रदेश &ndash; 232101">
+              Nai Basti, Bahadurpur, Padav, Post Jalilpur,<br>Dist. Chandauli, Uttar Pradesh &ndash; 232101
+            </span>
+            <div class="status-row">
+              <span data-en="<strong>Chamber Hours:</strong> Mon &ndash; Sat, 6:00 PM &ndash; 9:00 PM" data-hi="<strong>चैंबर समय:</strong> सोम &ndash; शनि, शाम 6:00 &ndash; रात 9:00 बजे"><strong>Chamber Hours:</strong> Mon &ndash; Sat, 6:00 PM &ndash; 9:00 PM</span>
+              <span id="chamber-status" class="live-badge live-closed"><span class="dot"></span>Checking...</span>
+            </div>
+            <div class="chamber-note" data-en="Court Hours: 10:00 AM &ndash; 4:00 PM &bull; Sunday Closed" data-hi="कोर्ट समय: सुबह 10:00 &ndash; शाम 4:00 बजे &bull; रविवार बंद">Court Hours: 10:00 AM &ndash; 4:00 PM &bull; Sunday Closed</div>
+            <div class="landmark-note" data-en="Landmark: Near Polao Shaheed Mazaar, Bahadurpur, Padav Road." data-hi="लैंडमार्क: पोलाव शहीद मज़ार के पास, बहादुरपुर, पड़ाव रोड।">Landmark: Near Polao Shaheed Mazaar, Bahadurpur, Padav Road.</div>
           </div>
-          <div class="chamber-note" data-en="Court Hours: 10:00 AM &ndash; 4:00 PM &bull; Sunday Closed" data-hi="कोर्ट समय: सुबह 10:00 &ndash; शाम 4:00 बजे &bull; रविवार बंद">Court Hours: 10:00 AM &ndash; 4:00 PM &bull; Sunday Closed</div>
-          <div class="landmark-note" data-en="Landmark: Near Polao Shaheed Mazaar, Bahadurpur, Padav Road." data-hi="लैंडमार्क: पोलाव शहीद मज़ार के पास, बहादुरपुर, पड़ाव रोड।">Landmark: Near Polao Shaheed Mazaar, Bahadurpur, Padav Road.</div>
-        </div>
-        <div class="buttons">
-          <a href="https://maps.app.goo.gl/HfDVKMHDSuFqcHky5" target="_blank" rel="noopener noreferrer" class="btn btn-map">
-            &#128205; <span data-en="Chamber Location" data-hi="चैंबर लोकेशन">Chamber Location</span>
-          </a>
-          <button id="ics-btn" class="btn btn-cal">
-            &#128197; <span data-en="Add Reminder" data-hi="रिमाइंडर जोड़ें">Add Reminder</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="section">
-        <h2 data-en="Connect" data-hi="संपर्क करें">Connect</h2>
-        <div class="buttons">
-          <a id="call-btn" href="tel:+919473622144" class="btn btn-call">&#128222; <span data-en="Call Now" data-hi="कॉल करें">Call Now</span></a>
-          <a id="wa-btn" href="https://wa.me/919473622144" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">&#128172; WhatsApp</a>
-          <a href="https://www.linkedin.com/in/advmohammadmohibalam" target="_blank" rel="noopener noreferrer" class="btn btn-linkedin">LinkedIn</a>
-          <a href="mailto:advmohibalam@gmail.com?subject=Inquiry%20via%20Official%20Profile" class="btn btn-email">&#9993; advmohibalam@gmail.com</a>
-          <button id="vcard-btn" class="btn btn-vcard">&#128100; <span data-en="Save Contact" data-hi="नंबर सेव करें">Save Contact</span></button>
-          <button id="pdf-btn" class="btn btn-pdf">&#128424; <span data-en="Visiting Card (PDF)" data-hi="विजिटिंग कार्ड (PDF)">Visiting Card (PDF)</span></button>
-          <button id="share-btn" class="btn btn-share">&#128228; <span data-en="Share Profile" data-hi="प्रोफ़ाइल शेयर करें">Share Profile</span></button>
-        </div>
-      </div>
-
-      <!-- Pre-Visit Matter Summary Slip (Auto-Save + Clear) -->
-      <div class="section tools-hide-print">
-        <h2 data-en="Pre-Visit Matter Summary" data-hi="मुलाकात से पहले संक्षिप्त जानकारी">Pre-Visit Matter Summary</h2>
-        <div class="tool-box">
-          <label for="m-name" data-en="Your Name" data-hi="आपका नाम">Your Name</label>
-          <input id="m-name" class="tool-input" type="text" placeholder="Enter your name">
-          <label for="m-type" data-en="Matter Type" data-hi="मामले का प्रकार">Matter Type</label>
-          <select id="m-type" class="tool-select">
-            <option>Civil / Property Matter</option>
-            <option>Bail / Criminal Matter</option>
-            <option>Cheque Bounce (NI Act)</option>
-            <option>Family / Matrimonial</option>
-            <option>Legal Notice / Documentation</option>
-            <option>Other</option>
-          </select>
-          <label for="m-desc" data-en="Short Summary" data-hi="संक्षिप्त विवरण">Short Summary</label>
-          <textarea id="m-desc" class="tool-textarea" rows="2" placeholder="Briefly describe the matter..."></textarea>
           <div class="buttons">
-            <button id="m-send" class="btn btn-whatsapp">&#128172; <span data-en="Send Summary" data-hi="WhatsApp पर भेजें">Send Summary</span></button>
-            <button id="m-clear" class="btn btn-clear" style="flex:0 0 auto;">&#128465; Clear</button>
+            <a href="https://maps.app.goo.gl/HfDVKMHDSuFqcHky5" target="_blank" rel="noopener noreferrer" class="btn btn-map">
+              &#128205; <span data-en="Chamber Location" data-hi="चैंबर लोकेशन">Chamber Location</span>
+            </a>
+            <button id="ics-btn" class="btn btn-cal">
+              &#128197; <span data-en="Add Reminder" data-hi="रिमाइंडर जोड़ें">Add Reminder</span>
+            </button>
           </div>
         </div>
-        <div class="privacy-note" data-en="Privacy: Drafts stay only on your phone. No data is stored on any server." data-hi="गोपनीयता: जानकारी केवल आपके फोन में रहती है, किसी सर्वर पर सेव नहीं होती।">
-          Privacy: Drafts stay only on your phone. No data is stored on any server.
-        </div>
-      </div>
+      </details>
 
-      <!-- Callback Request Form -->
-      <div class="section tools-hide-print">
-        <h2 data-en="Request a Callback" data-hi="कॉल-बैक अनुरोध">Request a Callback</h2>
-        <div class="tool-box">
-          <div class="row-2">
-            <div>
-              <label for="cb-name" data-en="Name" data-hi="नाम">Name</label>
-              <input id="cb-name" class="tool-input" type="text" placeholder="Your name">
+      <!-- Connect -->
+      <details id="sec-connect" class="sec-acc" open>
+        <summary data-en="Connect" data-hi="संपर्क करें">Connect</summary>
+        <div class="sec-body">
+          <div class="buttons">
+            <a id="call-btn" href="tel:+919473622144" class="btn btn-call">&#128222; <span data-en="Call Now" data-hi="कॉल करें">Call Now</span></a>
+            <a id="wa-btn" href="https://wa.me/919473622144" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">&#128172; WhatsApp</a>
+            <a href="https://www.linkedin.com/in/advmohammadmohibalam" target="_blank" rel="noopener noreferrer" class="btn btn-linkedin">LinkedIn</a>
+            <a href="mailto:advmohibalam@gmail.com?subject=Inquiry%20via%20Official%20Profile" class="btn btn-email">&#9993; advmohibalam@gmail.com</a>
+            <button id="vcard-btn" class="btn btn-vcard">&#128100; <span data-en="Save Contact" data-hi="नंबर सेव करें">Save Contact</span></button>
+            <button id="pdf-btn" class="btn btn-pdf">&#128424; <span data-en="Visiting Card (PDF)" data-hi="विजिटिंग कार्ड (PDF)">Visiting Card (PDF)</span></button>
+            <button id="share-btn" class="btn btn-share">&#128228; <span data-en="Share Profile" data-hi="प्रोफ़ाइल शेयर करें">Share Profile</span></button>
+          </div>
+        </div>
+      </details>
+
+      <!-- Education -->
+      <details id="sec-edu" class="sec-acc">
+        <summary data-en="Education" data-hi="शिक्षा">Education</summary>
+        <div class="sec-body">
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-title">LL.B.</div>
+              <div class="timeline-sub" data-en="Mahatma Gandhi Kashi Vidyapith (MGKVP), Varanasi" data-hi="महात्मा गांधी काशी विद्यापीठ (MGKVP), वाराणसी">Mahatma Gandhi Kashi Vidyapith (MGKVP), Varanasi</div>
             </div>
-            <div>
-              <label for="cb-phone" data-en="Phone" data-hi="फोन नंबर">Phone</label>
-              <input id="cb-phone" class="tool-input" type="tel" placeholder="10-digit number">
+            <div class="timeline-item">
+              <div class="timeline-title">B.A.</div>
+              <div class="timeline-sub" data-en="Prof. Rajendra Singh (Rajju Bhaiya) University, Prayagraj" data-hi="प्रो. राजेंद्र सिंह (रज्जू भैया) विश्वविद्यालय, प्रयागराज">Prof. Rajendra Singh (Rajju Bhaiya) University, Prayagraj</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-title" data-en="10th &amp; 12th" data-hi="10वीं एवं 12वीं">10th &amp; 12th</div>
+              <div class="timeline-sub" data-en="Shree Harishchandra Intermediate College, Varanasi" data-hi="श्री हरिश्चंद्र इंटरमीडिएट कॉलेज, वाराणसी">Shree Harishchandra Intermediate College, Varanasi</div>
             </div>
           </div>
-          <label for="cb-time" data-en="Preferred Time" data-hi="संपर्क का समय">Preferred Time</label>
-          <select id="cb-time" class="tool-select">
-            <option>Evening (6 PM – 9 PM)</option>
-            <option>Afternoon (1 PM – 3 PM)</option>
-            <option>Anytime Today</option>
-          </select>
-          <button id="cb-send" class="btn btn-call" style="width:100%;">&#128222; <span data-en="Send Callback Request" data-hi="कॉल-बैक अनुरोध भेजें">Send Callback Request</span></button>
         </div>
-      </div>
+      </details>
+
+      <!-- Pre-Visit Matter Summary -->
+      <details id="sec-summary" class="sec-acc tools-hide-print">
+        <summary data-en="Pre-Visit Matter Summary" data-hi="मुलाकात से पहले संक्षिप्त जानकारी">Pre-Visit Matter Summary</summary>
+        <div class="sec-body">
+          <div class="tool-box">
+            <label for="m-name" data-en="Your Name" data-hi="आपका नाम">Your Name</label>
+            <input id="m-name" class="tool-input" type="text" placeholder="Enter your name">
+            <label for="m-type" data-en="Matter Type" data-hi="मामले का प्रकार">Matter Type</label>
+            <select id="m-type" class="tool-select">
+              <option>Civil / Property Matter</option>
+              <option>Bail / Criminal Matter</option>
+              <option>Cheque Bounce (NI Act)</option>
+              <option>Family / Matrimonial</option>
+              <option>Legal Notice / Documentation</option>
+              <option>Other</option>
+            </select>
+            <label for="m-desc" data-en="Short Summary" data-hi="संक्षिप्त विवरण">Short Summary</label>
+            <textarea id="m-desc" class="tool-textarea" rows="2" placeholder="Briefly describe the matter..."></textarea>
+            <div class="buttons">
+              <button id="m-send" class="btn btn-whatsapp">&#128172; <span data-en="Send Summary" data-hi="WhatsApp पर भेजें">Send Summary</span></button>
+              <button id="m-clear" class="btn btn-clear" style="flex:0 0 auto;">&#128465; Clear</button>
+            </div>
+          </div>
+          <div class="privacy-note" data-en="Privacy: Drafts stay only on your phone. No data is stored on any server." data-hi="गोपनीयता: जानकारी केवल आपके फोन में रहती है, किसी सर्वर पर सेव नहीं होती।">
+            Privacy: Drafts stay only on your phone. No data is stored on any server.
+          </div>
+        </div>
+      </details>
+
+      <!-- Callback Request -->
+      <details id="sec-callback" class="sec-acc tools-hide-print">
+        <summary data-en="Request a Callback" data-hi="कॉल-बैक अनुरोध">Request a Callback</summary>
+        <div class="sec-body">
+          <div class="tool-box">
+            <div class="row-2">
+              <div>
+                <label for="cb-name" data-en="Name" data-hi="नाम">Name</label>
+                <input id="cb-name" class="tool-input" type="text" placeholder="Your name">
+              </div>
+              <div>
+                <label for="cb-phone" data-en="Phone" data-hi="फोन नंबर">Phone</label>
+                <input id="cb-phone" class="tool-input" type="tel" placeholder="10-digit number">
+              </div>
+            </div>
+            <label for="cb-time" data-en="Preferred Time" data-hi="संपर्क का समय">Preferred Time</label>
+            <select id="cb-time" class="tool-select">
+              <option>Evening (6 PM – 9 PM)</option>
+              <option>Afternoon (1 PM – 3 PM)</option>
+              <option>Anytime Today</option>
+            </select>
+            <button id="cb-send" class="btn btn-call" style="width:100%;">&#128222; <span data-en="Send Callback Request" data-hi="कॉल-बैक अनुरोध भेजें">Send Callback Request</span></button>
+          </div>
+        </div>
+      </details>
 
       <!-- Emergency Helplines -->
-      <div class="section tools-hide-print">
-        <h2 data-en="Emergency Helplines (India)" data-hi="आपातकालीन हेल्पलाइन (भारत)">Emergency Helplines (India)</h2>
-        <div class="helpline-strip">
-          <a href="tel:112" class="hl-item"><strong>112</strong><span>Police / Emergency</span></a>
-          <a href="tel:1090" class="hl-item"><strong>1090</strong><span>UP Women Power Line</span></a>
-          <a href="tel:1098" class="hl-item"><strong>1098</strong><span>Childline</span></a>
-          <a href="tel:1930" class="hl-item"><strong>1930</strong><span>Cyber Crime</span></a>
+      <details id="sec-helpline" class="sec-acc tools-hide-print">
+        <summary data-en="Emergency Helplines (India)" data-hi="आपातकालीन हेल्पलाइन (भारत)">Emergency Helplines (India)</summary>
+        <div class="sec-body">
+          <div class="helpline-strip">
+            <a href="tel:112" class="hl-item"><strong>112</strong><span>Police / Emergency</span></a>
+            <a href="tel:1090" class="hl-item"><strong>1090</strong><span>UP Women Power Line</span></a>
+            <a href="tel:1098" class="hl-item"><strong>1098</strong><span>Childline</span></a>
+            <a href="tel:1930" class="hl-item"><strong>1930</strong><span>Cyber Crime</span></a>
+          </div>
         </div>
-      </div>
+      </details>
 
-      <!-- Website Only: APK Download Box -->
-      <div id="apk-box" class="section apk-section">
-        <h2 data-en="Official Android App" data-hi="आधिकारिक एंड्रॉइड ऐप">Official Android App</h2>
+      <!-- Website Only: APK Download -->
+      <div id="apk-box" class="apk-section">
+        <h3 data-en="Official Android App" data-hi="आधिकारिक एंड्रॉइड ऐप">Official Android App</h3>
         <p data-en="Download the official Android app for quick access." data-hi="तुरंत एक्सेस के लिए आधिकारिक एंड्रॉइड ऐप डाउनलोड करें।">Download the official Android app for quick access.</p>
         <a href="app.apk" download class="btn-apk">&#11015; <span data-en="Download Android App (APK)" data-hi="एंड्रॉइड ऐप डाउनलोड करें (APK)">Download Android App (APK)</span></a>
       </div>
 
-      <!-- App Only: 3-in-1 QR Switcher with Wake Lock -->
-      <div id="qr-box" class="section qr-section">
-        <h2 data-en="Scan / Share QR" data-hi="QR स्कैन / शेयर करें">Scan / Share QR</h2>
+      <!-- App Only: 3-in-1 QR Switcher -->
+      <div id="qr-box" class="qr-section">
+        <h3 data-en="Scan / Share QR" data-hi="QR स्कैन / शेयर करें">Scan / Share QR</h3>
         <div class="qr-tabs">
           <button class="qr-tab active" data-qr="https://advmohammadmohibalam.github.io" data-label="advmohammadmohibalam.github.io" data-title="Website QR">Website</button>
           <button class="qr-tab" data-qr="https://wa.me/919473622144" data-label="WhatsApp: +91 9473622144" data-title="WhatsApp QR">WhatsApp</button>
@@ -487,7 +634,8 @@
     </div>
   </div>
 
-  <button id="top-btn" aria-label="Back to top">&uarr;</button>
+  <button id="chamber-jump-btn" type="button" aria-label="Jump to Chamber">&#128205; Chamber</button>
+  <button id="top-btn" type="button" aria-label="Back to top">&uarr;</button>
 
   <nav id="sticky-bar" class="sticky-bar" aria-label="Quick Actions">
     <a href="tel:+919473622144"><span>&#128222;</span><span data-en="Call" data-hi="कॉल">Call</span></a>
@@ -497,20 +645,25 @@
 
   <script>
     (function () {
-      // Holiday override switch: set to true when chamber is closed for a day
       var CHAMBER_CLOSED_TODAY = false;
       if (CHAMBER_CLOSED_TODAY) {
         var hb = document.getElementById('holiday-banner');
         if (hb) hb.style.display = 'block';
       }
 
-      window.addEventListener('load', function () {
-        setTimeout(function () {
-          var s = document.getElementById('splash');
-          if (s) s.classList.add('hide');
-        }, 700);
-      });
+      // Sync boot classes onto body cleanly
+      var root = document.documentElement;
+      if (root.classList.contains('boot-dark')) document.body.classList.add('dark');
+      if (root.classList.contains('boot-lite')) document.body.classList.add('lite');
+      if (root.classList.contains('boot-hc')) document.body.classList.add('hc');
 
+      // Fast Splash with Tap-to-Skip
+      var splash = document.getElementById('splash');
+      function hideSplash() { if (splash) splash.classList.add('hide'); }
+      if (splash) splash.addEventListener('click', hideSplash);
+      window.addEventListener('load', function () { setTimeout(hideSplash, 650); });
+
+      // Greeting, Date & Chamber Status First-Glance
       var now = new Date();
       var hour = now.getHours(), min = now.getMinutes(), day = now.getDay();
       var greetEn = hour < 12 ? "Good Morning" : (hour < 17 ? "Good Afternoon" : "Good Evening");
@@ -524,11 +677,64 @@
         if (greetEl) greetEl.textContent = lang === 'hi' ? greetHi + " • आधिकारिक परिचय" : greetEn + " • Official Profile";
       }
 
+      // Daily Legal Thought (changes automatically by day of year)
+      var thoughts = [
+        "Justice should not only be done, but should manifestly and undoubtedly be seen to be done.",
+        "Ignorance of law is no excuse, but clarity of procedure protects everyone.",
+        "Every fair hearing begins with careful preparation and complete documents.",
+        "The rule of law treats every citizen with equal dignity and due process.",
+        "Timely consultation often preserves rights that delay can put at risk.",
+        "Clarity of facts is the strongest foundation of any legal submission.",
+        "Equal justice under law is the cornerstone of a democratic society."
+      ];
+      var dayIndex = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000);
+      var thoughtEl = document.getElementById('daily-thought');
+      if (thoughtEl) thoughtEl.textContent = thoughts[dayIndex % thoughts.length];
+
       var waMsg = encodeURIComponent(greetEn + " Adv. Mohammad Mohib Alam, mujhe ek legal matter ke baare mein baat karni hai.");
       var waUrl = "https://wa.me/919473622144?text=" + waMsg;
       ['wa-btn', 'wa-sticky', 'busy-wa'].forEach(function (id) {
         var el = document.getElementById(id); if (el) el.href = waUrl;
       });
+
+      // Live Chamber Status (header + chamber section)
+      function applyChamberStatus(cls, html) {
+        ['chamber-status', 'header-status'].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) { el.className = "live-badge " + cls; el.innerHTML = '<span class="dot"></span>' + html; }
+        });
+      }
+      if (CHAMBER_CLOSED_TODAY) {
+        applyChamberStatus("live-closed", "Closed Today");
+      } else {
+        var minsNow = hour * 60 + min, openMins = 18 * 60, closeMins = 21 * 60;
+        var isWorkDay = (day >= 1 && day <= 6);
+        if (isWorkDay && minsNow >= openMins && minsNow < closeMins) {
+          if (minsNow >= closeMins - 30) applyChamberStatus("live-soon", "Closing Soon &bull; 9 PM");
+          else applyChamberStatus("live-open", "Open Now");
+        } else if (day === 0) {
+          applyChamberStatus("live-closed", "Closed &bull; Opens Mon 6 PM");
+        } else if (minsNow < openMins) {
+          var diff = openMins - minsNow;
+          applyChamberStatus("live-closed", "Opens in " + (Math.floor(diff / 60) > 0 ? Math.floor(diff / 60) + 'h ' : '') + (diff % 60) + 'm');
+        } else {
+          applyChamberStatus("live-closed", "Closed &bull; " + (day === 6 ? "Opens Mon 6 PM" : "Opens Tomorrow 6 PM"));
+        }
+      }
+
+      // Smart Anchor Highlight + Back-to-Chamber
+      function jumpToSection(id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        if (el.tagName.toLowerCase() === 'details') el.open = true;
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        el.classList.remove('anchor-flash');
+        void el.offsetWidth;
+        el.classList.add('anchor-flash');
+        setTimeout(function () { el.classList.remove('anchor-flash'); }, 1500);
+      }
+      var chamberJump = document.getElementById('chamber-jump-btn');
+      if (chamberJump) chamberJump.addEventListener('click', function () { jumpToSection('sec-chamber'); });
 
       // Call Busy Fallback Toast
       var callBtn = document.getElementById('call-btn'), busyToast = document.getElementById('busy-toast');
@@ -541,56 +747,46 @@
         });
       }
 
-      // Live Chamber Countdown
-      var statusEl = document.getElementById('chamber-status');
-      if (statusEl) {
-        if (CHAMBER_CLOSED_TODAY) {
-          statusEl.className = "live-badge live-closed";
-          statusEl.innerHTML = '<span class="dot"></span>Closed Today';
-        } else {
-          var minsNow = hour * 60 + min, openMins = 18 * 60, closeMins = 21 * 60;
-          var isWorkDay = (day >= 1 && day <= 6);
-          if (isWorkDay && minsNow >= openMins && minsNow < closeMins) {
-            if (minsNow >= closeMins - 30) { statusEl.className = "live-badge live-soon"; statusEl.innerHTML = '<span class="dot"></span>Closing Soon &bull; 9 PM'; }
-            else { statusEl.className = "live-badge live-open"; statusEl.innerHTML = '<span class="dot"></span>Open Now'; }
-          } else if (day === 0) {
-            statusEl.className = "live-badge live-closed"; statusEl.innerHTML = '<span class="dot"></span>Closed &bull; Opens Mon 6 PM';
-          } else if (minsNow < openMins) {
-            var diff = openMins - minsNow;
-            statusEl.className = "live-badge live-closed";
-            statusEl.innerHTML = '<span class="dot"></span>Opens in ' + (Math.floor(diff / 60) > 0 ? Math.floor(diff / 60) + 'h ' : '') + (diff % 60) + 'm';
-          } else {
-            statusEl.className = "live-badge live-closed";
-            statusEl.innerHTML = '<span class="dot"></span>Closed &bull; ' + (day === 6 ? "Opens Mon 6 PM" : "Opens Tomorrow 6 PM");
-          }
-        }
-      }
-
       // BCI Modal
       var modal = document.getElementById('bci-modal'), agreeBtn = document.getElementById('bci-agree');
       if (modal && !localStorage.getItem('bci_agreed_v1')) modal.style.display = 'flex';
       if (agreeBtn) agreeBtn.addEventListener('click', function () { localStorage.setItem('bci_agreed_v1', '1'); modal.style.display = 'none'; });
 
-      // Theme & Lite OLED Mode
-      var themeBtn = document.getElementById('theme-btn'), liteBtn = document.getElementById('lite-btn'), metaTheme = document.getElementById('meta-theme-color');
-      function applyTheme(isDark) {
-        document.body.classList.toggle('dark', isDark);
+      // Theme, Lite OLED & High-Contrast Mode (persisted)
+      var themeBtn = document.getElementById('theme-btn'), liteBtn = document.getElementById('lite-btn'), hcBtn = document.getElementById('hc-btn'), metaTheme = document.getElementById('meta-theme-color');
+      function syncModeUI() {
+        var isDark = document.body.classList.contains('dark');
+        var isLite = document.body.classList.contains('lite');
+        var isHC = document.body.classList.contains('hc');
         if (themeBtn) themeBtn.innerHTML = isDark ? '&#9728;&#65039;' : '&#127769;';
-        if (metaTheme) metaTheme.setAttribute('content', document.body.classList.contains('lite') ? '#000000' : (isDark ? '#060b14' : '#0b162c'));
+        if (liteBtn) liteBtn.classList.toggle('active', isLite);
+        if (hcBtn) hcBtn.classList.toggle('active', isHC);
+        if (metaTheme) metaTheme.setAttribute('content', isHC || isLite ? '#000000' : (isDark ? '#060b14' : '#0b162c'));
       }
-      applyTheme(localStorage.getItem('theme') === 'dark');
+      syncModeUI();
       if (themeBtn) themeBtn.addEventListener('click', function () {
-        document.body.classList.remove('lite');
+        document.body.classList.remove('lite', 'hc');
+        localStorage.setItem('lite_mode', '0'); localStorage.setItem('hc_mode', '0');
         var next = !document.body.classList.contains('dark');
+        document.body.classList.toggle('dark', next);
         localStorage.setItem('theme', next ? 'dark' : 'light');
-        applyTheme(next);
+        syncModeUI();
       });
       if (liteBtn) liteBtn.addEventListener('click', function () {
+        document.body.classList.remove('hc'); localStorage.setItem('hc_mode', '0');
         var on = document.body.classList.toggle('lite');
-        if (metaTheme) metaTheme.setAttribute('content', on ? '#000000' : '#0b162c');
+        localStorage.setItem('lite_mode', on ? '1' : '0');
+        syncModeUI();
+      });
+      if (hcBtn) hcBtn.addEventListener('click', function () {
+        document.body.classList.remove('dark', 'lite');
+        localStorage.setItem('theme', 'light'); localStorage.setItem('lite_mode', '0');
+        var on = document.body.classList.toggle('hc');
+        localStorage.setItem('hc_mode', on ? '1' : '0');
+        syncModeUI();
       });
 
-      // Language Toggle
+      // Language Toggle (persisted)
       var langBtn = document.getElementById('lang-btn'), currentLang = localStorage.getItem('site_lang') || 'en';
       function applyLang(lang) {
         currentLang = lang; localStorage.setItem('site_lang', lang);
@@ -616,12 +812,19 @@
         });
       }
 
-      // Font Size Controls
+      // Font Size Controls (persisted)
       var fontScale = parseFloat(localStorage.getItem('font_scale') || '1');
-      document.documentElement.style.setProperty('--font-scale', fontScale);
       var fDec = document.getElementById('font-dec'), fInc = document.getElementById('font-inc');
-      if (fDec) fDec.addEventListener('click', function () { fontScale = Math.max(0.88, +(fontScale - 0.06).toFixed(2)); document.documentElement.style.setProperty('--font-scale', fontScale); localStorage.setItem('font_scale', fontScale); });
-      if (fInc) fInc.addEventListener('click', function () { fontScale = Math.min(1.22, +(fontScale + 0.06).toFixed(2)); document.documentElement.style.setProperty('--font-scale', fontScale); localStorage.setItem('font_scale', fontScale); });
+      if (fDec) fDec.addEventListener('click', function () {
+        fontScale = Math.max(0.88, +(fontScale - 0.06).toFixed(2));
+        document.documentElement.style.setProperty('--font-scale', fontScale);
+        localStorage.setItem('font_scale', fontScale);
+      });
+      if (fInc) fInc.addEventListener('click', function () {
+        fontScale = Math.min(1.22, +(fontScale + 0.06).toFixed(2));
+        document.documentElement.style.setProperty('--font-scale', fontScale);
+        localStorage.setItem('font_scale', fontScale);
+      });
 
       // Pre-Visit Summary Auto-Save + Clear + Send
       var mName = document.getElementById('m-name'), mType = document.getElementById('m-type'), mDesc = document.getElementById('m-desc');
@@ -677,7 +880,7 @@
         else window.open("https://wa.me/?text=" + encodeURIComponent(sd.title + " - " + sd.url), "_blank");
       });
 
-      // Website vs App Toggle + 3-in-1 QR Switcher + Screen Wake Lock
+      // Website vs App Toggle + 3-in-1 QR Switcher
       var isApp = /; wv\)|\bWebView\b/i.test(navigator.userAgent || "") || window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
       var apkBox = document.getElementById('apk-box'), qrBox = document.getElementById('qr-box');
       if (isApp) { if (apkBox) apkBox.style.display = 'none'; if (qrBox) qrBox.style.display = 'block'; }
@@ -720,15 +923,6 @@
         lastScroll = st <= 0 ? 0 : st;
       }, { passive: true });
       if (topBtn) topBtn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
-
-      // Scroll Fade-In Animations
-      var sections = document.querySelectorAll('.section');
-      if ('IntersectionObserver' in window) {
-        var obs = new IntersectionObserver(function (entries) {
-          entries.forEach(function (e) { if (e.isIntersecting) e.target.classList.add('visible'); });
-        }, { threshold: 0.08 });
-        sections.forEach(function (sec) { obs.observe(sec); });
-      } else { sections.forEach(function (sec) { sec.classList.add('visible'); }); }
 
       // Offline Banner
       var offB = document.getElementById('offline-banner');

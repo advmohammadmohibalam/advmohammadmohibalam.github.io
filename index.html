@@ -204,13 +204,6 @@
     }
     .row-2 { display: flex; gap: 8px; }
     .row-2 > * { flex: 1; }
-    .tool-result { padding: 10px 12px; border-radius: 8px; background: var(--card); border-left: 3px solid var(--gold); font-size: 13px; color: var(--text); }
-    details.acc { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; margin-bottom: 8px; }
-    details.acc summary { font-weight: 600; font-size: 13.5px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
-    details.acc summary::after { content: "+"; font-size: 16px; color: var(--gold); font-weight: 700; }
-    details.acc[open] summary::after { content: "−"; }
-    details.acc ul { margin: 10px 0 2px 18px; font-size: 13px; color: var(--muted); }
-    details.acc p { margin-top: 8px; font-size: 13px; color: var(--muted); }
 
     .privacy-note {
       background: var(--surface); border: 1px dashed var(--gold); border-radius: 10px;
@@ -452,116 +445,10 @@
         </div>
       </div>
 
-      <!-- Legal Reference & Utilities -->
+      <!-- Bare Act Entry -->
       <div class="section tools-hide-print">
-        <h2 data-en="Legal Tools &amp; Utilities" data-hi="कानूनी टूल्स और गाइड">Legal Tools &amp; Utilities</h2>
-
-        <a href="laws.html" class="btn btn-vcard" style="width:100%;margin-bottom:12px;">&#128218; <span data-en="Open Bare Act" data-hi="बेयर एक्ट खोलें">Open Bare Act</span></a>
-
-        <div class="tool-box">
-          <label for="ipc-input" data-en="Quick IPC &harr; BNS Section Lookup" data-hi="पुरानी IPC &harr; नई BNS धारा खोजें">Quick IPC &harr; BNS Section Lookup</label>
-          <input id="ipc-input" class="tool-input" type="text" placeholder="Type IPC section e.g. 302, 420, 376, 498A...">
-          <div id="ipc-result" class="tool-result">Common sections available offline (e.g. 302, 307, 376, 379, 420, 498A, 504, 506).</div>
-        </div>
-
-        <div class="tool-box">
-          <label for="crpc-input" data-en="Quick CrPC &harr; BNSS Section Lookup" data-hi="पुरानी CrPC &harr; नई BNSS धारा खोजें">Quick CrPC &harr; BNSS Section Lookup</label>
-          <input id="crpc-input" class="tool-input" type="text" placeholder="Type CrPC section e.g. 125, 154, 438, 439, 482...">
-          <div id="crpc-result" class="tool-result">Common sections available offline (e.g. 125, 154, 156, 161, 437, 438, 439, 482).</div>
-        </div>
-
-        <!-- Area Converter (Bigha / Biswa / Sq. Ft. / Gaj) -->
-        <div class="tool-box">
-          <label data-en="Land Area Converter (UP Approx.)" data-hi="ज़मीन क्षेत्रफल कनवर्टर (यूपी अनुमानित)">Land Area Converter (UP Approx.)</label>
-          <div class="row-2">
-            <input id="area-val" class="tool-input" type="number" min="0" step="any" placeholder="Enter value">
-            <select id="area-unit" class="tool-select">
-              <option value="sqft">Sq. Ft.</option>
-              <option value="gaj">Gaj (Sq. Yd.)</option>
-              <option value="biswa">Biswa (~1,361 sq.ft.)</option>
-              <option value="bigha">Bigha (~27,225 sq.ft.)</option>
-            </select>
-          </div>
-          <div id="area-result" class="tool-result">Enter a number to convert between Sq. Ft., Gaj, Biswa, and Bigha. (Note: Bigha size varies by district/local measurement.)</div>
-        </div>
-
-        <!-- Date / Age Difference Calculator -->
-        <div class="tool-box">
-          <label data-en="Age / Date Difference Calculator" data-hi="उम्र / तारीख अंतर कैलकुलेटर">Age / Date Difference Calculator</label>
-          <div class="row-2">
-            <input id="date-from" class="tool-input" type="date">
-            <input id="date-to" class="tool-input" type="date">
-          </div>
-          <div id="date-result" class="tool-result">Select two dates to calculate exact years, months, and days.</div>
-        </div>
-
-        <!-- Limitation Period Estimator -->
-        <div class="tool-box">
-          <label for="lim-select" data-en="Limitation Period Estimator (Approx.)" data-hi="समय-सीमा अनुमान (अनुमानित)">Limitation Period Estimator (Approx.)</label>
-          <select id="lim-select" class="tool-select">
-            <option value="">-- Select Matter Type --</option>
-            <option value="cheque">Cheque Bounce Notice (Sec. 138 NI Act)</option>
-            <option value="money">Money Recovery Civil Suit</option>
-            <option value="appeal_civil">First Appeal (District Court)</option>
-            <option value="property">Possession / Property Suit</option>
-          </select>
-          <div id="lim-result" class="tool-result">Select a matter above to see typical statutory time limits.</div>
-        </div>
-
-        <details class="acc">
-          <summary data-en="Document Checklist (Case-wise)" data-hi="दस्तावेज़ चेकलिस्ट (केस अनुसार)">Document Checklist (Case-wise)</summary>
-          <ul>
-            <li><strong>Property / Civil:</strong> Sale deed / registry, khatauni, old notices, ID proof.</li>
-            <li><strong>Bail / Criminal:</strong> FIR copy, rejection order (if any), Aadhaar / surety papers.</li>
-            <li><strong>Cheque Bounce:</strong> Original cheque, bank return memo, legal notice copy &amp; postal receipt.</li>
-            <li><strong>Family / Matrimonial:</strong> Marriage proof, Aadhaar, address proof, relevant correspondence.</li>
-          </ul>
-        </details>
-
-        <details class="acc">
-          <summary data-en="Common Affidavits &amp; ID Needed" data-hi="सामान्य शपथ पत्र (Affidavit) सूची">Common Affidavits &amp; ID Needed</summary>
-          <ul>
-            <li><strong>Income / Domicile / Caste Affidavit:</strong> Aadhaar, Ration Card / Old Certificate, Passport Photo.</li>
-            <li><strong>Name Change / Spelling Correction:</strong> Marksheet, Aadhaar, PAN, Supporting Document.</li>
-            <li><strong>Lost Document Affidavit:</strong> Police NCR/Online Report Copy, Aadhaar, Available Copy of Document.</li>
-          </ul>
-        </details>
-
-        <details class="acc">
-          <summary data-en="Stamp Paper &amp; Court Fee (General Guide)" data-hi="स्टांप पेपर और कोर्ट फीस (सामान्य जानकारी)">Stamp Paper &amp; Court Fee (General Guide)</summary>
-          <p>Affidavits commonly use non-judicial stamp paper (typically ₹10 or ₹100 depending on purpose), while rent agreements, power of attorney, and civil suits vary based on value/rent and UP stamp rules. Always confirm the exact stamp value before purchase.</p>
-        </details>
-
-        <details class="acc">
-          <summary data-en="Hearing Day Checklist" data-hi="तारीख (पेशी) के दिन ध्यान रखें">Hearing Day Checklist</summary>
-          <ul>
-            <li>Carry original Aadhaar / valid Govt ID proof.</li>
-            <li>Keep photocopy of important documents and last order sheet.</li>
-            <li>Reach court premises 20–30 minutes before call time.</li>
-            <li>Keep mobile phone on silent inside the courtroom.</li>
-          </ul>
-        </details>
-
-        <details class="acc">
-          <summary data-en="Basic Legal Rights (Informational)" data-hi="बुनियादी कानूनी अधिकार (जानकारी हेतु)">Basic Legal Rights (Informational)</summary>
-          <ul>
-            <li>Right to know the grounds of arrest and reason for summons.</li>
-            <li>Right to inform a family member or friend in case of detention.</li>
-            <li>Right to consult an advocate of your choice.</li>
-            <li>Right to be produced before a Magistrate within 24 hours of arrest.</li>
-          </ul>
-        </details>
-
-        <details class="acc">
-          <summary data-en="Legal Words in Simple Hindi" data-hi="कानूनी शब्दों का सरल अर्थ">Legal Words in Simple Hindi</summary>
-          <ul>
-            <li><strong>Summon (समन):</strong> कोर्ट द्वारा भेजा गया हाज़िरी का लिखित आदेश।</li>
-            <li><strong>Warrant (वारंट):</strong> गिरफ्तारी या पेशी के लिए पुलिस को जारी आदेश।</li>
-            <li><strong>Stay (स्टे / स्थगन):</strong> किसी कार्रवाई पर अस्थायी रोक।</li>
-            <li><strong>Bail (ज़मानत):</strong> शर्तों पर अस्थायी रिहाई।</li>
-            <li><strong>Vakalatnama (वकालतनामा):</strong> अधिवक्ता को पैरवी के लिए दिया गया अधिकार पत्र।</li>
-          </ul>
-        </details>
+        <h2 data-en="Bare Act" data-hi="बेयर एक्ट">Bare Act</h2>
+        <a href="laws.html" class="btn btn-vcard" style="width:100%;">&#128218; <span data-en="Open Bare Act" data-hi="बेयर एक्ट खोलें">Open Bare Act</span></a>
       </div>
 
       <!-- Emergency Helplines -->
@@ -773,77 +660,6 @@
         var msg = greetEn + " Adv. Mohammad Mohib Alam,\nCallback Request:\nName: " + n + "\nPhone: " + p + "\nPreferred Time: " + t;
         window.open("https://wa.me/919473622144?text=" + encodeURIComponent(msg), "_blank");
       });
-
-      // IPC -> BNS Lookup
-      var ipcMap = {
-        "302": "IPC 302 (Murder) → BNS Section 103",
-        "307": "IPC 307 (Attempt to Murder) → BNS Section 109",
-        "376": "IPC 376 (Rape) → BNS Section 64",
-        "379": "IPC 379 (Theft) → BNS Section 303",
-        "420": "IPC 420 (Cheating) → BNS Section 318(4)",
-        "498A": "IPC 498A (Cruelty by Husband/Relatives) → BNS Section 85",
-        "504": "IPC 504 (Intentional Insult) → BNS Section 352",
-        "506": "IPC 506 (Criminal Intimidation) → BNS Section 351",
-        "323": "IPC 323 (Voluntarily Causing Hurt) → BNS Section 115",
-        "34": "IPC 34 (Common Intention) → BNS Section 3(5)"
-      };
-      var ipcIn = document.getElementById('ipc-input'), ipcOut = document.getElementById('ipc-result');
-      if (ipcIn && ipcOut) ipcIn.addEventListener('input', function () {
-        var key = ipcIn.value.trim().toUpperCase().replace(/[^0-9A-Z]/g, '');
-        ipcOut.textContent = !key ? "Common sections available offline (e.g. 302, 307, 376, 379, 420, 498A, 504, 506)." : (ipcMap[key] || "Section not in quick offline list. Please consult official BNS Bare Act.");
-      });
-
-      // CrPC -> BNSS Lookup
-      var crpcMap = {
-        "125": "CrPC 125 (Maintenance) → BNSS Section 144",
-        "154": "CrPC 154 (FIR) → BNSS Section 173",
-        "156": "CrPC 156(3) (Magistrate Order for Investigation) → BNSS Section 175(3)",
-        "161": "CrPC 161 (Examination of Witnesses by Police) → BNSS Section 180",
-        "437": "CrPC 437 (Bail in Non-Bailable Offence) → BNSS Section 480",
-        "438": "CrPC 438 (Anticipatory Bail) → BNSS Section 482",
-        "439": "CrPC 439 (Special Powers of HC/Sessions for Bail) → BNSS Section 483",
-        "482": "CrPC 482 (Inherent Powers of High Court) → BNSS Section 528"
-      };
-      var crpcIn = document.getElementById('crpc-input'), crpcOut = document.getElementById('crpc-result');
-      if (crpcIn && crpcOut) crpcIn.addEventListener('input', function () {
-        var key = crpcIn.value.trim().toUpperCase().replace(/[^0-9A-Z]/g, '');
-        crpcOut.textContent = !key ? "Common sections available offline (e.g. 125, 154, 156, 161, 437, 438, 439, 482)." : (crpcMap[key] || "Section not in quick offline list. Please consult official BNSS Bare Act.");
-      });
-
-      // Land Area Converter
-      var aVal = document.getElementById('area-val'), aUnit = document.getElementById('area-unit'), aOut = document.getElementById('area-result');
-      var factors = { sqft: 1, gaj: 9, biswa: 1361.25, bigha: 27225 };
-      function calcArea() {
-        var v = parseFloat(aVal.value);
-        if (!v || v < 0) { aOut.textContent = "Enter a number to convert between Sq. Ft., Gaj, Biswa, and Bigha. (Note: Bigha size varies by district.)"; return; }
-        var sq = v * factors[aUnit.value];
-        aOut.innerHTML = "<strong>Sq. Ft.:</strong> " + sq.toFixed(1) + " &bull; <strong>Gaj:</strong> " + (sq / 9).toFixed(2) + " &bull; <strong>Biswa:</strong> " + (sq / 1361.25).toFixed(3) + " &bull; <strong>Bigha:</strong> " + (sq / 27225).toFixed(4);
-      }
-      if (aVal && aUnit && aOut) { aVal.addEventListener('input', calcArea); aUnit.addEventListener('change', calcArea); }
-
-      // Age / Date Difference Calculator
-      var dFrom = document.getElementById('date-from'), dTo = document.getElementById('date-to'), dOut = document.getElementById('date-result');
-      if (dTo) dTo.value = now.toISOString().split('T')[0];
-      function calcDate() {
-        if (!dFrom.value || !dTo.value) return;
-        var a = new Date(dFrom.value), b = new Date(dTo.value);
-        if (b < a) { var tmp = a; a = b; b = tmp; }
-        var y = b.getFullYear() - a.getFullYear(), m = b.getMonth() - a.getMonth(), d = b.getDate() - a.getDate();
-        if (d < 0) { m--; d += new Date(b.getFullYear(), b.getMonth(), 0).getDate(); }
-        if (m < 0) { y--; m += 12; }
-        dOut.textContent = "Difference: " + y + " Years, " + m + " Months, " + d + " Days";
-      }
-      if (dFrom && dTo && dOut) { dFrom.addEventListener('change', calcDate); dTo.addEventListener('change', calcDate); }
-
-      // Limitation Estimator
-      var limMap = {
-        "cheque": "Notice within 30 days of bank memo; payment wait 15 days; complaint within 30 days thereafter (typical statutory timeline).",
-        "money": "Generally 3 years from the date the money became due or acknowledgment.",
-        "appeal_civil": "Generally 30 days from the date of decree/order (District Court; subject to certified copy time).",
-        "property": "Generally 12 years for suit of possession based on title/adverse possession (varies by facts)."
-      };
-      var limSel = document.getElementById('lim-select'), limOut = document.getElementById('lim-result');
-      if (limSel && limOut) limSel.addEventListener('change', function () { limOut.textContent = limMap[limSel.value] || "Select a matter above to see typical statutory time limits."; });
 
       // Save Contact, PDF, Calendar, Share
       var vcardBtn = document.getElementById('vcard-btn');

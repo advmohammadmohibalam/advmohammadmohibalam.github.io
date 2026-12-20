@@ -1,11 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="theme-color" content="#0b162c">
-  <title>Legal Section Lookup - Adv. Mohammad Mohib Alam</title>
+  <title>Bare Act Lookup - Adv. Mohammad Mohib Alam</title>
   <link rel="icon" type="image/png" href="logo.png">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <style>
@@ -24,11 +23,11 @@
       background: var(--bg);
       color: var(--text);
       font-family: 'Inter', system-ui, sans-serif;
-      padding: 16px 14px 40px;
-      line-height: 1.55;
+      padding: 14px;
+      line-height: 1.5;
     }
     .container {
-      max-width: 680px;
+      max-width: 720px;
       margin: 0 auto;
       background: var(--card);
       border-radius: 16px;
@@ -40,7 +39,7 @@
       background: linear-gradient(160deg, var(--navy) 0%, #152544 100%);
       color: #fff;
       text-align: center;
-      padding: 22px 18px;
+      padding: 20px 16px;
       border-bottom: 3px solid var(--gold);
     }
     .header h1 {
@@ -48,10 +47,10 @@
       font-size: 20px;
       margin-bottom: 4px;
     }
-    .header p { font-size: 12.5px; color: #cbd5e1; }
+    .header p { font-size: 12px; color: #cbd5e1; }
     .back-link {
       display: inline-block;
-      margin-top: 12px;
+      margin-top: 10px;
       padding: 6px 14px;
       border-radius: 20px;
       background: rgba(255,255,255,0.12);
@@ -61,49 +60,60 @@
       font-weight: 600;
       border: 1px solid rgba(201,162,39,0.45);
     }
-    .content { padding: 20px 18px; }
-    .tool-box {
+    .content { padding: 16px; }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .tab {
+      flex: 1 1 140px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 14px;
-    }
-    .tool-box label {
-      display: block;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--navy);
-      margin-bottom: 6px;
-    }
-    .tool-input {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #fff;
       color: var(--text);
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .tab.active {
+      background: var(--navy);
+      color: #f3d266;
+      border-color: var(--gold);
+    }
+    .search {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
       font-size: 14px;
       margin-bottom: 10px;
-      font-family: inherit;
     }
-    .tool-result {
-      padding: 10px 12px;
-      border-radius: 8px;
-      background: #fff;
-      border-left: 3px solid var(--gold);
-      font-size: 13px;
-      color: var(--text);
-    }
-    .disc {
-      margin-top: 8px;
-      font-size: 11.5px;
+    .meta {
+      font-size: 12px;
       color: var(--muted);
-      font-style: italic;
+      margin-bottom: 10px;
     }
+    .disclaimer {
+      background: #fffbeb;
+      border: 1px solid #f59e0b;
+      color: #78350f;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+    .list { display: grid; gap: 8px; max-height: 65vh; overflow-y: auto; }
+    .item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+    .item strong { color: var(--navy); display: block; margin-bottom: 4px; }
+    .item span { white-space: pre-line; }
     .footer {
       text-align: center;
-      padding: 14px 18px;
+      padding: 12px;
       font-size: 11.5px;
       color: var(--muted);
       background: var(--surface);
@@ -114,309 +124,132 @@
 <body>
   <div class="container">
     <div class="header">
-      <h1>Criminal Law Section Lookup</h1>
-      <p>IPC &harr; BNS | CrPC &harr; BNSS | IEA &harr; BSA</p>
-      <a href="index.html" class="back-link">&larr; Back to Official Profile</a>
+      <h1>Bare Act Section Lookup</h1>
+      <p>Adv. Mohammad Mohib Alam &bull; UP44367/26</p>
+      <a href="index.html" class="back-link">&larr; Back to Profile</a>
     </div>
-
     <div class="content">
-      <div class="tool-box">
-        <label for="ipc-input">IPC (1860) &harr; BNS (2023) Lookup</label>
-        <input id="ipc-input" class="tool-input" type="text" placeholder="Type IPC section e.g. 302, 307, 376, 420, 498A...">
-        <div id="ipc-result" class="tool-result">Common sections available offline (e.g. 34, 120B, 141, 147, 279, 299, 300, 302, 304, 304A, 304B, 306, 307, 323, 325, 326A, 354, 363, 375, 376, 379, 384, 392, 395, 406, 420, 463, 498A, 499, 500, 506, 509, 511).</div>
-        <div class="disc">Disclaimer: Please confirm the exact section, sub-section, and wording from the official Gazette / Bare Act before legal use or court filing.</div>
+      <div class="tabs">
+        <button class="tab active" data-act="criminal">IPC (1860) &harr; BNS (2023)</button>
+        <button class="tab" data-act="procedure">CrPC (1973) &harr; BNSS (2023)</button>
+        <button class="tab" data-act="evidence">IEA (1872) &harr; BSA (2023)</button>
       </div>
-
-      <div class="tool-box">
-        <label for="crpc-input">CrPC (1973) &harr; BNSS (2023) Lookup</label>
-        <input id="crpc-input" class="tool-input" type="text" placeholder="Type CrPC section e.g. 41, 125, 144, 154, 156, 161, 164, 438...">
-        <div id="crpc-result" class="tool-result">Common sections available offline (e.g. 41, 41A, 57, 82, 91, 107, 125, 133, 144, 145, 151, 154, 156, 161, 164, 167, 173, 190, 200, 311, 313, 320, 397, 436, 437, 438, 439, 482).</div>
-        <div class="disc">Disclaimer: Please confirm the exact section, sub-section, and wording from the official Gazette / Bare Act before legal use or court filing.</div>
+      <input id="q" class="search" type="text" placeholder="Search section number or keyword (e.g. 1, 34, 103, 302, 420)...">
+      <div class="disclaimer">
+        <strong>Disclaimer:</strong> Confirm exact section, sub-section, proviso, and wording from the official Gazette / Bare Act before court filing or legal advice.
       </div>
-
-      <div class="tool-box">
-        <label for="iea-input">IEA (1872) &harr; BSA (2023) Lookup</label>
-        <input id="iea-input" class="tool-input" type="text" placeholder="Type IEA section e.g. 3, 25, 27, 32, 45, 65B, 101, 113B, 114A...">
-        <div id="iea-result" class="tool-result">Common sections available offline (e.g. 3, 6, 8, 17, 24, 25, 26, 27, 32, 45, 45A, 60, 62, 63, 65B, 68, 74, 90, 91, 92, 101, 105, 113A, 113B, 114A, 115, 126, 137, 145, 154, 165).</div>
-        <div class="disc">Disclaimer: Please confirm the exact section, sub-section, and wording from the official Gazette / Bare Act before legal use or court filing.</div>
-      </div>
+      <div id="meta" class="meta">Loading...</div>
+      <div id="list" class="list"></div>
     </div>
-
-    <div class="footer">
-      Strictly informational reference tool &bull; Adv. Mohammad Mohib Alam (BCI Rule 36)
-    </div>
+    <div class="footer">Strictly informational &bull; BCI Rule 36</div>
   </div>
 
   <script>
-    var ipcMap = {
-      "34": "IPC 34 (Common intention) → BNS Sec. 3(5)",
-      "107": "IPC 107 (Abetment of a thing) → BNS Sec. 45",
-      "120A": "IPC 120A (Criminal conspiracy) → BNS Sec. 61(1)",
-      "120B": "IPC 120B (Punishment of criminal conspiracy) → BNS Sec. 61(2)",
-      "121": "IPC 121 (Waging war against Govt. of India) → BNS Sec. 147",
-      "124A": "IPC 124A (Sedition) → BNS Sec. 152 (Acts endangering sovereignty, unity & integrity of India)",
-      "141": "IPC 141 (Unlawful assembly) → BNS Sec. 189(1)",
-      "143": "IPC 143 (Punishment for unlawful assembly) → BNS Sec. 189(2)",
-      "146": "IPC 146 (Rioting) → BNS Sec. 191(1)",
-      "147": "IPC 147 (Punishment for rioting) → BNS Sec. 191(2)",
-      "148": "IPC 148 (Rioting, armed with deadly weapon) → BNS Sec. 191(3)",
-      "149": "IPC 149 (Member of unlawful assembly guilty of offence) → BNS Sec. 190",
-      "153A": "IPC 153A (Promoting enmity between groups) → BNS Sec. 196",
-      "159": "IPC 159 (Affray) → BNS Sec. 194(1)",
-      "160": "IPC 160 (Punishment for affray) → BNS Sec. 194(2)",
-      "166A": "IPC 166A (Public servant disobeying direction under law) → BNS Sec. 199",
-      "166B": "IPC 166B (Non-treatment of victim) → BNS Sec. 200",
-      "170": "IPC 170 (Personating a public servant) → BNS Sec. 204",
-      "186": "IPC 186 (Obstructing public servant) → BNS Sec. 221",
-      "188": "IPC 188 (Disobedience to order duly promulgated) → BNS Sec. 223",
-      "191": "IPC 191 (Giving false evidence) → BNS Sec. 227",
-      "192": "IPC 192 (Fabricating false evidence) → BNS Sec. 228",
-      "193": "IPC 193 (Punishment for false evidence) → BNS Sec. 229",
-      "201": "IPC 201 (Causing disappearance of evidence) → BNS Sec. 238",
-      "228A": "IPC 228A (Disclosure of identity of victim) → BNS Sec. 72",
-      "268": "IPC 268 (Public nuisance) → BNS Sec. 270",
-      "279": "IPC 279 (Rash driving on a public way) → BNS Sec. 281",
-      "292": "IPC 292 (Sale of obscene books, etc.) → BNS Sec. 294",
-      "294": "IPC 294 (Obscene acts and songs) → BNS Sec. 296",
-      "295A": "IPC 295A (Outraging religious feelings) → BNS Sec. 299",
-      "299": "IPC 299 (Culpable homicide) → BNS Sec. 100",
-      "300": "IPC 300 (Murder) → BNS Sec. 101",
-      "302": "IPC 302 (Punishment for murder) → BNS Sec. 103(1)",
-      "303": "IPC 303 (Murder by life-convict) → BNS Sec. 104",
-      "304": "IPC 304 (Culpable homicide not amounting to murder) → BNS Sec. 105",
-      "304A": "IPC 304A (Causing death by negligence) → BNS Sec. 106(1)",
-      "304B": "IPC 304B (Dowry death) → BNS Sec. 80",
-      "306": "IPC 306 (Abetment of suicide) → BNS Sec. 108",
-      "307": "IPC 307 (Attempt to murder) → BNS Sec. 109",
-      "308": "IPC 308 (Attempt to commit culpable homicide) → BNS Sec. 110",
-      "319": "IPC 319 (Hurt) → BNS Sec. 114",
-      "320": "IPC 320 (Grievous hurt) → BNS Sec. 116",
-      "323": "IPC 323 (Voluntarily causing hurt) → BNS Sec. 115(2)",
-      "324": "IPC 324 (Hurt by dangerous weapons) → BNS Sec. 118(1)",
-      "325": "IPC 325 (Voluntarily causing grievous hurt) → BNS Sec. 117(2)",
-      "326": "IPC 326 (Grievous hurt by dangerous weapons) → BNS Sec. 118(2)",
-      "326A": "IPC 326A (Acid attack) → BNS Sec. 124(1)",
-      "326B": "IPC 326B (Attempt to throw acid) → BNS Sec. 124(2)",
-      "332": "IPC 332 (Hurt to deter public servant) → BNS Sec. 121(1)",
-      "336": "IPC 336 (Act endangering life/safety) → BNS Sec. 125",
-      "341": "IPC 341 (Wrongful restraint) → BNS Sec. 126(2)",
-      "342": "IPC 342 (Wrongful confinement) → BNS Sec. 127(2)",
-      "351": "IPC 351 (Assault) → BNS Sec. 130",
-      "352": "IPC 352 (Assault/criminal force otherwise than on provocation) → BNS Sec. 131",
-      "353": "IPC 353 (Assault/force to deter public servant) → BNS Sec. 132",
-      "354": "IPC 354 (Outraging modesty of woman) → BNS Sec. 74",
-      "354A": "IPC 354A (Sexual harassment) → BNS Sec. 75",
-      "354B": "IPC 354B (Assault with intent to disrobe) → BNS Sec. 76",
-      "354C": "IPC 354C (Voyeurism) → BNS Sec. 77",
-      "354D": "IPC 354D (Stalking) → BNS Sec. 78",
-      "359": "IPC 359 (Kidnapping) → BNS Sec. 137(1)",
-      "362": "IPC 362 (Abduction) → BNS Sec. 138",
-      "363": "IPC 363 (Punishment for kidnapping) → BNS Sec. 137(2)",
-      "364": "IPC 364 (Kidnapping/abducting in order to murder) → BNS Sec. 140(1)",
-      "364A": "IPC 364A (Kidnapping for ransom) → BNS Sec. 140(2)",
-      "366": "IPC 366 (Kidnapping/abducting woman to compel marriage) → BNS Sec. 87",
-      "370": "IPC 370 (Trafficking of person) → BNS Sec. 143",
-      "375": "IPC 375 (Rape) → BNS Sec. 63",
-      "376": "IPC 376 (Punishment for rape) → BNS Sec. 64",
-      "376A": "IPC 376A (Causing death / persistent vegetative state) → BNS Sec. 66",
-      "376B": "IPC 376B (Intercourse by husband during separation) → BNS Sec. 67",
-      "376C": "IPC 376C (Intercourse by person in authority) → BNS Sec. 68",
-      "376D": "IPC 376D (Gang rape) → BNS Sec. 70(1)",
-      "376E": "IPC 376E (Repeat offenders) → BNS Sec. 71",
-      "378": "IPC 378 (Theft) → BNS Sec. 303(1)",
-      "379": "IPC 379 (Punishment for theft) → BNS Sec. 303(2)",
-      "380": "IPC 380 (Theft in dwelling house, etc.) → BNS Sec. 305",
-      "383": "IPC 383 (Extortion) → BNS Sec. 308(1)",
-      "384": "IPC 384 (Punishment for extortion) → BNS Sec. 308(2)",
-      "390": "IPC 390 (Robbery) → BNS Sec. 309(1)",
-      "391": "IPC 391 (Dacoity) → BNS Sec. 310(1)",
-      "392": "IPC 392 (Punishment for robbery) → BNS Sec. 309(4)",
-      "395": "IPC 395 (Punishment for dacoity) → BNS Sec. 310(2)",
-      "403": "IPC 403 (Dishonest misappropriation) → BNS Sec. 314",
-      "405": "IPC 405 (Criminal breach of trust) → BNS Sec. 316(1)",
-      "406": "IPC 406 (Punishment for criminal breach of trust) → BNS Sec. 316(2)",
-      "409": "IPC 409 (CBT by public servant/banker/agent) → BNS Sec. 316(5)",
-      "411": "IPC 411 (Dishonestly receiving stolen property) → BNS Sec. 317(2)",
-      "415": "IPC 415 (Cheating) → BNS Sec. 318(1)",
-      "416": "IPC 416 (Cheating by personation) → BNS Sec. 319(1)",
-      "417": "IPC 417 (Punishment for cheating) → BNS Sec. 318(2)",
-      "419": "IPC 419 (Punishment for cheating by personation) → BNS Sec. 319(2)",
-      "420": "IPC 420 (Cheating & dishonestly inducing delivery of property) → BNS Sec. 318(4)",
-      "425": "IPC 425 (Mischief) → BNS Sec. 324(1)",
-      "426": "IPC 426 (Punishment for mischief) → BNS Sec. 324(2)",
-      "441": "IPC 441 (Criminal trespass) → BNS Sec. 329(1)",
-      "442": "IPC 442 (House-trespass) → BNS Sec. 329(2)",
-      "447": "IPC 447 (Punishment for criminal trespass) → BNS Sec. 329(3)",
-      "448": "IPC 448 (Punishment for house-trespass) → BNS Sec. 329(4)",
-      "463": "IPC 463 (Forgery) → BNS Sec. 336(1)",
-      "464": "IPC 464 (Making a false document) → BNS Sec. 335",
-      "465": "IPC 465 (Punishment for forgery) → BNS Sec. 336(2)",
-      "467": "IPC 467 (Forgery of valuable security, will, etc.) → BNS Sec. 338",
-      "468": "IPC 468 (Forgery for purpose of cheating) → BNS Sec. 336(3)",
-      "471": "IPC 471 (Using forged document as genuine) → BNS Sec. 340(2)",
-      "494": "IPC 494 (Bigamy) → BNS Sec. 82(1)",
-      "498A": "IPC 498A (Cruelty by husband/relatives) → BNS Sec. 85 & Sec. 86",
-      "499": "IPC 499 (Defamation) → BNS Sec. 356(1)",
-      "500": "IPC 500 (Punishment for defamation) → BNS Sec. 356(2)",
-      "503": "IPC 503 (Criminal intimidation) → BNS Sec. 351(1)",
-      "504": "IPC 504 (Intentional insult to provoke breach of peace) → BNS Sec. 352",
-      "506": "IPC 506 (Punishment for criminal intimidation) → BNS Sec. 351(2)/(3)",
-      "509": "IPC 509 (Insulting modesty of woman) → BNS Sec. 79",
-      "511": "IPC 511 (Attempting to commit offences) → BNS Sec. 62"
+    const ACT_SOURCES = {
+      criminal: {
+        files: [
+          { code: "IPC", path: "./json_data/ipc.json" },
+          { code: "BNS", path: "./json_data/bns.json" }
+        ]
+      },
+      procedure: {
+        files: [
+          { code: "CrPC", path: "./json_data/crpc.json" },
+          { code: "BNSS", path: "./json_data/bnss.json" }
+        ]
+      },
+      evidence: {
+        files: [
+          { code: "IEA", path: "./json_data/iea.json" },
+          { code: "BSA", path: "./json_data/bsa.json" }
+        ]
+      }
     };
 
-    var crpcMap = {
-      "41": "CrPC 41 (When police may arrest without warrant) → BNSS Sec. 35",
-      "41A": "CrPC 41A (Notice of appearance before police officer) → BNSS Sec. 35(3)",
-      "46": "CrPC 46 (Arrest how made) → BNSS Sec. 43",
-      "50": "CrPC 50 (Grounds of arrest & right to bail) → BNSS Sec. 47",
-      "50A": "CrPC 50A (Inform nominated person of arrest) → BNSS Sec. 48",
-      "54": "CrPC 54 (Medical examination of arrested person) → BNSS Sec. 53",
-      "57": "CrPC 57 (Not detained > 24 hours) → BNSS Sec. 58",
-      "70": "CrPC 70 (Form of warrant of arrest) → BNSS Sec. 72",
-      "82": "CrPC 82 (Proclamation for person absconding) → BNSS Sec. 84",
-      "83": "CrPC 83 (Attachment of property of absconding person) → BNSS Sec. 85",
-      "91": "CrPC 91 (Summons to produce document/thing) → BNSS Sec. 94",
-      "102": "CrPC 102 (Police power to seize property) → BNSS Sec. 106",
-      "107": "CrPC 107 (Security for keeping the peace) → BNSS Sec. 126",
-      "125": "CrPC 125 (Maintenance of wives, children, parents) → BNSS Sec. 144",
-      "129": "CrPC 129 (Dispersal of assembly by civil force) → BNSS Sec. 148",
-      "133": "CrPC 133 (Conditional order for removal of nuisance) → BNSS Sec. 152",
-      "144": "CrPC 144 (Urgent cases of nuisance/danger) → BNSS Sec. 163",
-      "145": "CrPC 145 (Dispute concerning land or water) → BNSS Sec. 164",
-      "151": "CrPC 151 (Arrest to prevent cognizable offence) → BNSS Sec. 170",
-      "154": "CrPC 154 (FIR in cognizable cases) → BNSS Sec. 173",
-      "155": "CrPC 155 (Non-cognizable cases) → BNSS Sec. 174",
-      "156": "CrPC 156 (Power to investigate cognizable case) → BNSS Sec. 175",
-      "160": "CrPC 160 (Police power to require attendance of witnesses) → BNSS Sec. 179",
-      "161": "CrPC 161 (Examination of witnesses by police) → BNSS Sec. 180",
-      "164": "CrPC 164 (Recording of confessions and statements) → BNSS Sec. 183",
-      "164A": "CrPC 164A (Medical exam of rape victim) → BNSS Sec. 184",
-      "167": "CrPC 167 (Procedure when investigation not completed in 24 hrs) → BNSS Sec. 187",
-      "172": "CrPC 172 (Diary of proceedings in investigation) → BNSS Sec. 192",
-      "173": "CrPC 173 (Police report / Chargesheet) → BNSS Sec. 193",
-      "174": "CrPC 174 (Police enquire on suicide/unnatural death) → BNSS Sec. 194",
-      "190": "CrPC 190 (Cognizance by Magistrates) → BNSS Sec. 210",
-      "195": "CrPC 195 (Prosecution for contempt of public servants/public justice) → BNSS Sec. 215",
-      "197": "CrPC 197 (Prosecution of Judges and public servants) → BNSS Sec. 218",
-      "200": "CrPC 200 (Examination of complainant) → BNSS Sec. 223",
-      "202": "CrPC 202 (Postponement of issue of process) → BNSS Sec. 225",
-      "204": "CrPC 204 (Issue of process) → BNSS Sec. 227",
-      "207": "CrPC 207 (Supply of copy of police report) → BNSS Sec. 230",
-      "227": "CrPC 227 (Discharge - Sessions) → BNSS Sec. 250",
-      "228": "CrPC 228 (Framing of charge - Sessions) → BNSS Sec. 251",
-      "239": "CrPC 239 (Discharge - Magistrate warrant case) → BNSS Sec. 262",
-      "300": "CrPC 300 (Double jeopardy) → BNSS Sec. 337",
-      "311": "CrPC 311 (Power to summon material witness) → BNSS Sec. 348",
-      "313": "CrPC 313 (Power to examine the accused) → BNSS Sec. 351",
-      "319": "CrPC 319 (Power to proceed against other guilty persons) → BNSS Sec. 358",
-      "320": "CrPC 320 (Compounding of offences) → BNSS Sec. 359",
-      "321": "CrPC 321 (Withdrawal from prosecution) → BNSS Sec. 360",
-      "357": "CrPC 357 (Order to pay compensation) → BNSS Sec. 395",
-      "357A": "CrPC 357A (Victim compensation scheme) → BNSS Sec. 396",
-      "374": "CrPC 374 (Appeals from convictions) → BNSS Sec. 415",
-      "378": "CrPC 378 (Appeal in case of acquittal) → BNSS Sec. 419",
-      "389": "CrPC 389 (Suspension of sentence pending appeal) → BNSS Sec. 430",
-      "397": "CrPC 397 (Calling for records / Revision) → BNSS Sec. 438",
-      "401": "CrPC 401 (High Court revision powers) → BNSS Sec. 442",
-      "436": "CrPC 436 (Bail in bailable cases) → BNSS Sec. 480",
-      "436A": "CrPC 436A (Max period undertrial detained) → BNSS Sec. 481",
-      "437": "CrPC 437 (Bail in non-bailable offence) → BNSS Sec. 482",
-      "438": "CrPC 438 (Anticipatory bail) → BNSS Sec. 484",
-      "439": "CrPC 439 (Special powers of HC/Sessions for bail) → BNSS Sec. 485",
-      "451": "CrPC 451 (Custody/disposal of property pending trial) → BNSS Sec. 499",
-      "482": "CrPC 482 (Inherent powers of High Court) → BNSS Sec. 530"
-    };
+    let activeAct = "criminal";
+    const cache = {};
+    const listEl = document.getElementById("list");
+    const metaEl = document.getElementById("meta");
+    const qEl = document.getElementById("q");
 
-    var ieaMap = {
-      "3": "IEA 3 (Interpretation clause / Definitions) → BSA Sec. 2(1)",
-      "4": "IEA 4 (May presume, shall presume, conclusive proof) → BSA Sec. 2(1)(b),(h),(l)",
-      "5": "IEA 5 (Evidence of facts in issue & relevant facts) → BSA Sec. 3",
-      "6": "IEA 6 (Res gestae / same transaction) → BSA Sec. 4",
-      "7": "IEA 7 (Occasion, cause or effect) → BSA Sec. 5",
-      "8": "IEA 8 (Motive, preparation, conduct) → BSA Sec. 6",
-      "9": "IEA 9 (Explanatory / introductory facts, TIP) → BSA Sec. 7",
-      "10": "IEA 10 (Things said/done by conspirator) → BSA Sec. 8",
-      "11": "IEA 11 (Plea of alibi / inconsistent facts) → BSA Sec. 9",
-      "14": "IEA 14 (State of mind/body) → BSA Sec. 12",
-      "17": "IEA 17 (Admission defined) → BSA Sec. 15",
-      "24": "IEA 24 (Confession by inducement, threat, promise) → BSA Sec. 22",
-      "25": "IEA 25 (Confession to police officer) → BSA Sec. 23(1)",
-      "26": "IEA 26 (Confession in police custody) → BSA Sec. 23(2)",
-      "27": "IEA 27 (Discovery of fact from accused info) → BSA Sec. 23(2) Proviso",
-      "30": "IEA 30 (Confession of co-accused) → BSA Sec. 24",
-      "32": "IEA 32 (Dying declaration & statements of dead persons) → BSA Sec. 26",
-      "33": "IEA 33 (Evidence in subsequent proceeding) → BSA Sec. 27",
-      "34": "IEA 34 (Entries in books of account) → BSA Sec. 28",
-      "35": "IEA 35 (Entry in public record) → BSA Sec. 29",
-      "45": "IEA 45 (Opinions of experts) → BSA Sec. 39(1)",
-      "45A": "IEA 45A (Opinion of Examiner of Electronic Evidence) → BSA Sec. 39(2)",
-      "47": "IEA 47 (Opinion as to handwriting) → BSA Sec. 41(1)",
-      "53A": "IEA 53A (Character/previous sexual experience irrelevant) → BSA Sec. 48",
-      "59": "IEA 59 (Proof of facts by oral evidence) → BSA Sec. 54",
-      "60": "IEA 60 (Oral evidence must be direct) → BSA Sec. 55",
-      "61": "IEA 61 (Proof of contents of documents) → BSA Sec. 56",
-      "62": "IEA 62 (Primary evidence) → BSA Sec. 57",
-      "63": "IEA 63 (Secondary evidence) → BSA Sec. 58",
-      "64": "IEA 64 (Proof by primary evidence) → BSA Sec. 59",
-      "65": "IEA 65 (Cases for secondary evidence) → BSA Sec. 60",
-      "65A": "IEA 65A (Special provisions for electronic records) → BSA Sec. 62",
-      "65B": "IEA 65B (Admissibility of electronic records + Certificate) → BSA Sec. 63 (+ Schedule)",
-      "67": "IEA 67 (Proof of signature/handwriting) → BSA Sec. 65",
-      "68": "IEA 68 (Proof of attested document) → BSA Sec. 67",
-      "73": "IEA 73 (Comparison of signature/writing/seal) → BSA Sec. 72",
-      "74": "IEA 74 (Public documents) → BSA Sec. 74(1)",
-      "76": "IEA 76 (Certified copies of public documents) → BSA Sec. 75",
-      "90": "IEA 90 (Presumption as to 30-year-old documents) → BSA Sec. 92",
-      "90A": "IEA 90A (Presumption as to 5-year-old electronic records) → BSA Sec. 93",
-      "91": "IEA 91 (Evidence of terms of contract reduced to document) → BSA Sec. 94",
-      "92": "IEA 92 (Exclusion of oral agreement) → BSA Sec. 95",
-      "101": "IEA 101 (Burden of proof) → BSA Sec. 104",
-      "102": "IEA 102 (On whom burden of proof lies) → BSA Sec. 105",
-      "105": "IEA 105 (Burden of proving general exceptions) → BSA Sec. 108",
-      "106": "IEA 106 (Fact especially within knowledge) → BSA Sec. 109",
-      "108": "IEA 108 (Not heard of for 7 years) → BSA Sec. 111",
-      "112": "IEA 112 (Birth during marriage / legitimacy) → BSA Sec. 116",
-      "113A": "IEA 113A (Presumption of abetment of suicide by married woman) → BSA Sec. 117",
-      "113B": "IEA 113B (Presumption as to dowry death) → BSA Sec. 118",
-      "114": "IEA 114 (Court may presume certain facts) → BSA Sec. 119",
-      "114A": "IEA 114A (Absence of consent in rape prosecution) → BSA Sec. 120",
-      "115": "IEA 115 (Estoppel) → BSA Sec. 121",
-      "118": "IEA 118 (Who may testify) → BSA Sec. 124",
-      "122": "IEA 122 (Communications during marriage) → BSA Sec. 128",
-      "123": "IEA 123 (Affairs of State) → BSA Sec. 129",
-      "126": "IEA 126 (Professional communications / Advocate privilege) → BSA Sec. 132",
-      "133": "IEA 133 (Accomplice) → BSA Sec. 138",
-      "134": "IEA 134 (Number of witnesses) → BSA Sec. 139",
-      "137": "IEA 137 (Examination-in-chief, cross, re-examination) → BSA Sec. 142",
-      "141": "IEA 141 (Leading questions) → BSA Sec. 146",
-      "145": "IEA 145 (Cross-exam as to previous statements in writing) → BSA Sec. 148",
-      "154": "IEA 154 (Hostile witness / question to own witness) → BSA Sec. 157",
-      "159": "IEA 159 (Refreshing memory) → BSA Sec. 162",
-      "165": "IEA 165 (Judge's power to put questions) → BSA Sec. 168"
-    };
-
-    function bindLookup(inputId, outputId, map, emptyMsg, notFoundMsg) {
-      var inp = document.getElementById(inputId);
-      var out = document.getElementById(outputId);
-      if (!inp || !out) return;
-      inp.addEventListener('input', function () {
-        var key = inp.value.trim().toUpperCase().replace(/[^0-9A-Z]/g, '');
-        out.textContent = !key ? emptyMsg : (map[key] || notFoundMsg);
-      });
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
-    bindLookup('ipc-input', 'ipc-result', ipcMap,
-      "Common sections available offline (e.g. 34, 120B, 141, 147, 279, 299, 300, 302, 304, 304A, 304B, 306, 307, 323, 325, 326A, 354, 363, 375, 376, 379, 384, 392, 395, 406, 420, 463, 498A, 499, 500, 506, 509, 511).",
-      "Section not in quick list. Please confirm from the official BNS Bare Act.");
+    function normalizeRows(raw, code) {
+      const arr = Array.isArray(raw) ? raw : (Array.isArray(raw?.sections) ? raw.sections : []);
+      return arr.map((item) => ({
+        code,
+        sec: String(item.section ?? item.sec ?? item.number ?? "").trim(),
+        title: String(item.title ?? item.heading ?? item.name ?? "").trim(),
+        body: String(item.text ?? item.content ?? item.description ?? "").trim()
+      }));
+    }
 
-    bindLookup('crpc-input', 'crpc-result', crpcMap,
-      "Common sections available offline (e.g. 41, 41A, 57, 82, 91, 107, 125, 133, 144, 145, 151, 154, 156, 161, 164, 167, 173, 190, 200, 311, 313, 320, 397, 436, 437, 438, 439, 482).",
-      "Section not in quick list. Please confirm from the official BNSS Bare Act.");
+    async function loadAct(actKey) {
+      if (cache[actKey]) return cache[actKey];
+      metaEl.textContent = "Loading JSON data...";
+      listEl.innerHTML = `<div class="item">Fetching Bare Act JSON files...</div>`;
 
-    bindLookup('iea-input', 'iea-result', ieaMap,
-      "Common sections available offline (e.g. 3, 6, 8, 17, 24, 25, 26, 27, 32, 45, 45A, 60, 62, 63, 65B, 68, 74, 90, 91, 92, 101, 105, 113A, 113B, 114A, 115, 126, 137, 145, 154, 165).",
-      "Section not in quick list. Please confirm from the official BSA Bare Act.");
+      const results = await Promise.all(
+        ACT_SOURCES[actKey].files.map(async ({ code, path }) => {
+          const res = await fetch(path, { cache: "no-store" });
+          if (!res.ok) throw new Error(`${code} (${res.status})`);
+          const json = await res.json();
+          return normalizeRows(json, code);
+        })
+      );
+
+      const merged = results.flat();
+      cache[actKey] = merged;
+      return merged;
+    }
+
+    async function render() {
+      const term = qEl.value.trim().toLowerCase();
+      try {
+        const rows = await loadAct(activeAct);
+        const filtered = rows.filter(({ code, sec, title, body }) =>
+          !term || `${code} ${sec} ${title} ${body}`.toLowerCase().includes(term)
+        );
+
+        metaEl.textContent = `Showing ${Math.min(filtered.length, 150)} of ${filtered.length} matching entries`;
+        listEl.innerHTML = filtered.length
+          ? filtered.slice(0, 150).map(({ code, sec, title, body }) => {
+              const preview = body.length > 400 ? body.slice(0, 400) + "..." : body;
+              return `
+                <div class="item">
+                  <strong>${escapeHtml(code)} Sec. ${escapeHtml(sec)}${title ? " — " + escapeHtml(title) : ""}</strong>
+                  <span>${escapeHtml(preview)}</span>
+                </div>
+              `;
+            }).join("")
+          : `<div class="item">No matching section found. Confirm directly from official Bare Act.</div>`;
+      } catch (err) {
+        metaEl.textContent = "Error loading JSON";
+        listEl.innerHTML = `<div class="item">JSON load error (${escapeHtml(err.message)}). Verify files inside json_data/.</div>`;
+      }
+    }
+
+    document.querySelectorAll(".tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeAct = btn.dataset.act;
+        render();
+      });
+    });
+
+    qEl.addEventListener("input", () => {
+      clearTimeout(window.__lawSearchTimer);
+      window.__lawSearchTimer = setTimeout(render, 120);
+    });
+
+    render();
   </script>
 </body>
 </html>

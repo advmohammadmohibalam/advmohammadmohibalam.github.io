@@ -343,7 +343,7 @@
       margin-bottom: 12px;
     }
     .vc-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid rgba(201,162,39,0.4); padding-bottom: 10px; margin-bottom: 10px; }
-    .vc-name { font-family: 'Playfair Display', serif; font-size: 17.5px; font-weight: 700; color: #ffffff; }
+    .vc-name { font-family: 'Playfair Display', serif; font-size: 15.5px; font-weight: 700; color: #ffffff; white-space: nowrap; }
     .vc-deg { font-size: 12px; color: #f3d266; font-weight: 600; }
     .vc-matters { font-size: 12.5px; color: #e2e8f0; margin-bottom: 8px; }
     .vc-meta { font-size: 12px; color: #cbd5e1; line-height: 1.55; }
@@ -952,11 +952,9 @@
         canvas.width = W; canvas.height = H;
         var ctx = canvas.getContext('2d');
 
-        // Background
         ctx.fillStyle = '#070d19';
         ctx.fillRect(0, 0, W, H);
 
-        // Helper for card box
         function drawCardBox(y, h) {
           var grad = ctx.createLinearGradient(60, y, W - 60, y + h);
           grad.addColorStop(0, '#0b162c');
@@ -979,29 +977,27 @@
         drawCardBox(76, 520);
         ctx.textAlign = 'left';
         ctx.fillStyle = '#ffffff';
-        ctx.font = 'bold 46px serif';
-        ctx.fillText('Advocate Mohammad', 110, 165);
-        ctx.fillText('Mohib Alam', 110, 222);
+        ctx.font = 'bold 44px serif';
+        ctx.fillText('Advocate Mohammad Mohib Alam', 105, 182);
 
         ctx.fillStyle = '#f3d266';
         ctx.font = 'bold 26px sans-serif';
-        ctx.fillText('BA. LL.B.  •  UP44367/26', 110, 272);
+        ctx.fillText('BA. LL.B.  •  UP44367/26', 105, 238);
 
-        // Gold divider
         ctx.strokeStyle = 'rgba(201,162,39,0.55)';
         ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.moveTo(110, 300); ctx.lineTo(W - 110, 300); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(105, 282); ctx.lineTo(W - 105, 282); ctx.stroke();
 
         ctx.fillStyle = '#e2e8f0';
         ctx.font = '600 28px sans-serif';
-        ctx.fillText('Civil / Criminal / Revenue Matters', 110, 354);
+        ctx.fillText('Civil / Criminal / Revenue Matters', 105, 344);
 
         ctx.fillStyle = '#cbd5e1';
         ctx.font = '26px sans-serif';
-        ctx.fillText('Phone: +91 94736 22144', 110, 412);
-        ctx.fillText('Email: advmohib1207@gmail.com', 110, 456);
-        ctx.fillText('Chamber: Near Polao Shaheed Mazaar,', 110, 504);
-        ctx.fillText('Bahadurpur, Padav, Chandauli - 232101', 110, 542);
+        ctx.fillText('Phone: +91 94736 22144', 105, 406);
+        ctx.fillText('Email: advmohib1207@gmail.com', 105, 452);
+        ctx.fillText('Chamber: Near Polao Shaheed Mazaar,', 105, 502);
+        ctx.fillText('Bahadurpur, Padav, Chandauli - 232101', 105, 542);
 
         // Back Label
         ctx.fillStyle = '#f3d266';
@@ -1014,7 +1010,6 @@
 
         function finishExport(qrImg) {
           if (qrImg) {
-            // White QR frame
             roundRectPath(ctx, (W - 320) / 2, 725, 320, 320, 22);
             ctx.fillStyle = '#ffffff';
             ctx.fill();

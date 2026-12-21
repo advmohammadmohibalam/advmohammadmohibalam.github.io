@@ -276,6 +276,8 @@
     .btn-call { background: #16a34a; color: #fff; }
     .btn-whatsapp { background: #25D366; color: #fff; }
     .btn-linkedin { background: #0A66C2; color: #fff; }
+    .btn-fb { background: #1877F2; color: #fff; }
+    .btn-ig { background: #C13584; color: #fff; }
     .btn-email { background: #0b162c; color: #fff; border: 1px solid rgba(255,255,255,0.12); }
     .btn-map { background: #ea4335; color: #fff; }
     .btn-cal, .btn-share, .btn-pdf, .btn-clear { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
@@ -316,9 +318,6 @@
     }
 
     .qr-section { display: none; }
-    .qr-tabs { display: flex; justify-content: center; gap: 6px; margin: 10px 0 8px; }
-    .qr-tab { padding: 6px 12px; border-radius: 20px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 12px; font-weight: 600; cursor: pointer; }
-    .qr-tab.active { background: var(--navy); color: #f3d266; border-color: var(--gold); }
     .qr-static-wrap { display: inline-block; padding: 12px; background: #fff; border: 2px solid var(--gold); border-radius: 14px; margin-top: 6px; pointer-events: none; user-select: none; }
     .qr-static-wrap img { display: block; border-radius: 6px; }
     .qr-url { margin-top: 8px; font-size: 12px; color: var(--muted); font-weight: 600; }
@@ -343,8 +342,16 @@
       margin-bottom: 12px;
     }
     .vc-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid rgba(201,162,39,0.4); padding-bottom: 10px; margin-bottom: 10px; }
-    .vc-name { font-family: 'Playfair Display', serif; font-size: 15.5px; font-weight: 700; color: #ffffff; white-space: nowrap; }
+    .vc-name { font-family: 'Playfair Display', serif; font-size: 14.5px; font-weight: 700; color: #ffffff; white-space: nowrap; }
     .vc-deg { font-size: 12px; color: #f3d266; font-weight: 600; }
+    .vc-logo-badge {
+      width: 40px; height: 40px; border-radius: 50%;
+      border: 1.5px solid var(--gold); background: #000;
+      overflow: hidden; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; color: #f3d266;
+    }
+    .vc-logo-badge img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .vc-matters { font-size: 12.5px; color: #e2e8f0; margin-bottom: 8px; }
     .vc-meta { font-size: 12px; color: #cbd5e1; line-height: 1.55; }
     .vc-back {
@@ -404,25 +411,27 @@
   </div>
 
   <div id="qr-modal">
-    <h3 id="qr-modal-title" style="font-family:'Playfair Display',serif;margin-bottom:14px;">Website QR</h3>
+    <h3 style="font-family:'Playfair Display',serif;margin-bottom:14px;">Website QR</h3>
     <div class="qr-big-wrap">
       <img id="qr-big-img" src="https://api.qrserver.com/v1/create-qr-code/?size=280x280&data=https://advmohammadmohibalam.github.io" alt="QR">
     </div>
-    <div id="qr-modal-sub" style="font-size:13px;color:#cbd5e1;">advmohammadmohibalam.github.io</div>
+    <div style="font-size:13px;color:#cbd5e1;">advmohammadmohibalam.github.io</div>
     <button id="qr-close" type="button">Close</button>
   </div>
 
-  <!-- Front + Back Digital Visiting Card Modal (Copy Details Removed, Save as Image Added) -->
+  <!-- Front + Back Digital Visiting Card Modal -->
   <div id="vcard-modal" role="dialog" aria-modal="true" aria-label="Digital Visiting Card">
     <div class="vcard-sheet">
       <div class="vc-side-label">Front Side</div>
       <div class="visiting-card-preview">
         <div class="vc-top">
-          <div>
+          <div style="min-width:0;">
             <div class="vc-name">Advocate Mohammad Mohib Alam</div>
             <div class="vc-deg">BA. LL.B. &bull; UP44367/26</div>
           </div>
-          <span style="font-size:20px;color:#f3d266;">&#9878;</span>
+          <div class="vc-logo-badge">
+            <img src="logo.png" alt="Advocate Logo" onerror="this.style.display='none';this.parentNode.innerHTML='&#9878;';">
+          </div>
         </div>
         <div class="vc-matters">Civil / Criminal / Revenue Matters</div>
         <div class="vc-meta">
@@ -560,6 +569,8 @@
             <a id="call-btn" href="tel:+919473622144" class="btn btn-call">&#128222; <span data-en="Call Now" data-hi="कॉल करें">Call Now</span></a>
             <a id="wa-btn" href="https://wa.me/919473622144" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">&#128172; WhatsApp</a>
             <a href="https://www.linkedin.com/in/advmohammadmohibalam" target="_blank" rel="noopener noreferrer" class="btn btn-linkedin">LinkedIn</a>
+            <a href="https://www.facebook.com/share/154sGed44PA/" target="_blank" rel="noopener noreferrer" class="btn btn-fb">Facebook</a>
+            <a href="https://www.instagram.com/advmohammadmohibalam?gwpx=aDdwZmJqMzN6dDNv" target="_blank" rel="noopener noreferrer" class="btn btn-ig">Instagram</a>
             <a href="mailto:advmohib1207@gmail.com?subject=Inquiry%20via%20Official%20Profile" class="btn btn-email">&#9993; advmohib1207@gmail.com</a>
             <button id="vcard-btn" type="button" class="btn btn-vcard">&#128100; <span data-en="Save Contact" data-hi="नंबर सेव करें">Save Contact</span></button>
             <button id="pdf-btn" type="button" class="btn btn-pdf">&#128199; <span data-en="Visiting Card" data-hi="विजिटिंग कार्ड">Visiting Card</span></button>
@@ -659,17 +670,13 @@
         <a href="https://github.com/advmohammadmohibalam/advmohammadmohibalam.github.io/releases/download/v1.0/Adv-Md-Mohib-Alam.apk" download="Adv-Md-Mohib-Alam.apk" class="btn-apk">&#11015; <span data-en="Download Android App (APK)" data-hi="एंड्रॉइड ऐप डाउनलोड करें (APK)">Download Android App (APK)</span></a>
       </div>
 
+      <!-- App Mode QR: Website Only -->
       <div id="qr-box" class="qr-section">
-        <h3 data-en="Scan / Share QR" data-hi="QR स्कैन / शेयर करें">Scan / Share QR</h3>
-        <div class="qr-tabs">
-          <button class="qr-tab active" type="button" data-qr="https://advmohammadmohibalam.github.io" data-label="advmohammadmohibalam.github.io" data-title="Website QR">Website</button>
-          <button class="qr-tab" type="button" data-qr="https://wa.me/919473622144" data-label="WhatsApp: +91 94736 22144" data-title="WhatsApp QR">WhatsApp</button>
-          <button class="qr-tab" type="button" data-qr="https://maps.app.goo.gl/HfDVKMHDSuFqcHky5" data-label="Chamber Location Map" data-title="Location QR">Location</button>
+        <h3 data-en="Scan Website QR" data-hi="वेबसाइट QR स्कैन करें">Scan Website QR</h3>
+        <div class="qr-static-wrap" aria-label="Website QR Code (Scan only)">
+          <img id="qr-img" src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https://advmohammadmohibalam.github.io" alt="Website QR Code" width="160" height="160">
         </div>
-        <div class="qr-static-wrap" aria-label="QR Code (Scan only)">
-          <img id="qr-img" src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https://advmohammadmohibalam.github.io" alt="QR Code" width="160" height="160">
-        </div>
-        <div id="qr-url" class="qr-url">advmohammadmohibalam.github.io</div>
+        <div class="qr-url">advmohammadmohibalam.github.io</div>
         <div class="qr-actions">
           <button id="qr-expand" type="button" class="qr-expand-btn">&#128269; Full Screen QR</button>
         </div>
@@ -916,7 +923,7 @@
         document.body.removeChild(a);
       });
 
-      // Visiting Card Modal + Save Front & Back as Single PNG Image (Gallery)
+      // Visiting Card Modal + Save Front & Back as Single PNG Image (with Advocate Logo)
       var pdfBtn = document.getElementById('pdf-btn');
       var vcardModal = document.getElementById('vcard-modal');
       var vcClose = document.getElementById('vc-close');
@@ -967,48 +974,71 @@
           ctx.stroke();
         }
 
-        // Front Label
-        ctx.fillStyle = '#f3d266';
-        ctx.font = 'bold 24px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('FRONT SIDE', W / 2, 54);
+        function drawFrontAndBack(qrImg, logoImg) {
+          // Front Label
+          ctx.fillStyle = '#f3d266';
+          ctx.font = 'bold 24px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('FRONT SIDE', W / 2, 54);
 
-        // Front Card
-        drawCardBox(76, 520);
-        ctx.textAlign = 'left';
-        ctx.fillStyle = '#ffffff';
-        ctx.font = 'bold 44px serif';
-        ctx.fillText('Advocate Mohammad Mohib Alam', 105, 182);
+          // Front Card
+          drawCardBox(76, 520);
 
-        ctx.fillStyle = '#f3d266';
-        ctx.font = 'bold 26px sans-serif';
-        ctx.fillText('BA. LL.B.  •  UP44367/26', 105, 238);
+          // Advocate Logo (right side) or emblem fallback
+          var lx = W - 196, ly = 132, lr = 48;
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(lx + lr, ly + lr, lr, 0, Math.PI * 2);
+          ctx.fillStyle = '#000000';
+          ctx.fill();
+          ctx.lineWidth = 4;
+          ctx.strokeStyle = '#c9a227';
+          ctx.stroke();
+          ctx.clip();
+          if (logoImg) {
+            ctx.drawImage(logoImg, lx, ly, lr * 2, lr * 2);
+          } else {
+            ctx.fillStyle = '#f3d266';
+            ctx.font = 'bold 46px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('⚖', lx + lr, ly + lr + 16);
+          }
+          ctx.restore();
 
-        ctx.strokeStyle = 'rgba(201,162,39,0.55)';
-        ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.moveTo(105, 282); ctx.lineTo(W - 105, 282); ctx.stroke();
+          // Name in single line
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 40px serif';
+          ctx.fillText('Advocate Mohammad Mohib Alam', 105, 182);
 
-        ctx.fillStyle = '#e2e8f0';
-        ctx.font = '600 28px sans-serif';
-        ctx.fillText('Civil / Criminal / Revenue Matters', 105, 344);
+          ctx.fillStyle = '#f3d266';
+          ctx.font = 'bold 26px sans-serif';
+          ctx.fillText('BA. LL.B.  •  UP44367/26', 105, 238);
 
-        ctx.fillStyle = '#cbd5e1';
-        ctx.font = '26px sans-serif';
-        ctx.fillText('Phone: +91 94736 22144', 105, 406);
-        ctx.fillText('Email: advmohib1207@gmail.com', 105, 452);
-        ctx.fillText('Chamber: Near Polao Shaheed Mazaar,', 105, 502);
-        ctx.fillText('Bahadurpur, Padav, Chandauli - 232101', 105, 542);
+          ctx.strokeStyle = 'rgba(201,162,39,0.55)';
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(105, 282); ctx.lineTo(W - 105, 282); ctx.stroke();
 
-        // Back Label
-        ctx.fillStyle = '#f3d266';
-        ctx.font = 'bold 24px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('BACK SIDE  •  SCAN QR CODE', W / 2, 650);
+          ctx.fillStyle = '#e2e8f0';
+          ctx.font = '600 28px sans-serif';
+          ctx.fillText('Civil / Criminal / Revenue Matters', 105, 344);
 
-        // Back Card
-        drawCardBox(672, 540);
+          ctx.fillStyle = '#cbd5e1';
+          ctx.font = '26px sans-serif';
+          ctx.fillText('Phone: +91 94736 22144', 105, 406);
+          ctx.fillText('Email: advmohib1207@gmail.com', 105, 452);
+          ctx.fillText('Chamber: Near Polao Shaheed Mazaar,', 105, 502);
+          ctx.fillText('Bahadurpur, Padav, Chandauli - 232101', 105, 542);
 
-        function finishExport(qrImg) {
+          // Back Label
+          ctx.fillStyle = '#f3d266';
+          ctx.font = 'bold 24px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('BACK SIDE  •  SCAN QR CODE', W / 2, 650);
+
+          // Back Card
+          drawCardBox(672, 540);
+
           if (qrImg) {
             roundRectPath(ctx, (W - 320) / 2, 725, 320, 320, 22);
             ctx.fillStyle = '#ffffff';
@@ -1040,11 +1070,23 @@
           }
         }
 
+        var qrImg = null, logoImg = null, loaded = 0;
+        function checkDone() {
+          loaded++;
+          if (loaded === 2) drawFrontAndBack(qrImg, logoImg);
+        }
+
         var qr = new Image();
         qr.crossOrigin = 'anonymous';
-        qr.onload = function () { finishExport(qr); };
-        qr.onerror = function () { finishExport(null); };
+        qr.onload = function () { qrImg = qr; checkDone(); };
+        qr.onerror = function () { checkDone(); };
         qr.src = 'https://api.qrserver.com/v1/create-qr-code/?size=280x280&data=' + encodeURIComponent('https://advmohammadmohibalam.github.io');
+
+        var lg = new Image();
+        lg.crossOrigin = 'anonymous';
+        lg.onload = function () { logoImg = lg; checkDone(); };
+        lg.onerror = function () { checkDone(); };
+        lg.src = 'logo.png';
       }
 
       if (vcDownload) vcDownload.addEventListener('click', generateVisitingCardPNG);
@@ -1061,23 +1103,9 @@
       if (isApp) { if (apkBox) apkBox.style.display = 'none'; if (qrBox) qrBox.style.display = 'block'; }
       else { if (apkBox) apkBox.style.display = 'block'; if (qrBox) qrBox.style.display = 'none'; }
 
-      var currentQrData = "https://advmohammadmohibalam.github.io", currentQrTitle = "Website QR", currentQrLabel = "advmohammadmohibalam.github.io";
       var wakeLock = null;
-      document.querySelectorAll('.qr-tab').forEach(function (tab) {
-        tab.addEventListener('click', function () {
-          document.querySelectorAll('.qr-tab').forEach(function (t) { t.classList.remove('active'); });
-          tab.classList.add('active');
-          currentQrData = tab.getAttribute('data-qr'); currentQrLabel = tab.getAttribute('data-label'); currentQrTitle = tab.getAttribute('data-title');
-          document.getElementById('qr-img').src = "https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=" + encodeURIComponent(currentQrData);
-          document.getElementById('qr-url').textContent = currentQrLabel;
-        });
-      });
-
       var qrExpand = document.getElementById('qr-expand'), qrModal = document.getElementById('qr-modal'), qrClose = document.getElementById('qr-close');
       if (qrExpand && qrModal) qrExpand.addEventListener('click', async function () {
-        document.getElementById('qr-modal-title').textContent = currentQrTitle;
-        document.getElementById('qr-modal-sub').textContent = currentQrLabel;
-        document.getElementById('qr-big-img').src = "https://api.qrserver.com/v1/create-qr-code/?size=280x280&data=" + encodeURIComponent(currentQrData);
         qrModal.style.display = 'flex';
         try { if ('wakeLock' in navigator) wakeLock = await navigator.wakeLock.request('screen'); } catch (e) {}
       });

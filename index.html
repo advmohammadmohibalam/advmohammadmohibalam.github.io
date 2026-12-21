@@ -220,10 +220,6 @@
       background: var(--card); border: 1px solid var(--border); border-radius: 14px;
       padding: 0 14px; transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
-    details.sec-acc.anchor-flash {
-      border-color: var(--gold) !important;
-      box-shadow: 0 0 0 3px rgba(201,162,39,0.28);
-    }
     details.sec-acc summary {
       list-style: none; cursor: pointer; padding: 14px 2px;
       display: flex; align-items: center; justify-content: space-between;
@@ -319,7 +315,6 @@
       border-radius: 10px; font-size: 14px; font-weight: 600; border: 1px solid rgba(201,162,39,0.45);
     }
 
-    /* QR: Non-clickable so tapping never re-opens the app */
     .qr-section { display: none; }
     .qr-tabs { display: flex; justify-content: center; gap: 6px; margin: 10px 0 8px; }
     .qr-tab { padding: 6px 12px; border-radius: 20px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 12px; font-weight: 600; cursor: pointer; }
@@ -335,23 +330,40 @@
     #qr-modal img { display: block; width: min(76vw, 280px); height: min(76vw, 280px); }
     #qr-close { margin-top: 16px; padding: 10px 26px; border-radius: 24px; background: var(--gold); color: #0b162c; font-weight: 700; border: none; cursor: pointer; }
 
-    /* Visiting Card Modal */
-    #vcard-modal { display: none; position: fixed; inset: 0; background: rgba(7,13,25,0.82); backdrop-filter: blur(4px); z-index: 9600; align-items: center; justify-content: center; padding: 18px; }
-    .vcard-sheet { width: 100%; max-width: 440px; background: var(--card); border: 1px solid var(--gold); border-radius: 16px; padding: 18px; }
+    /* Front + Back Digital Visiting Card Modal */
+    #vcard-modal { display: none; position: fixed; inset: 0; background: rgba(7,13,25,0.88); backdrop-filter: blur(4px); z-index: 9600; align-items: center; justify-content: center; padding: 14px; overflow-y: auto; }
+    .vcard-sheet { width: 100%; max-width: 440px; background: var(--card); border: 1px solid var(--gold); border-radius: 16px; padding: 16px; margin: auto; }
+    .vc-side-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--gold); font-weight: 700; margin: 4px 0 6px; text-align: center; }
     .visiting-card-preview {
       background: linear-gradient(155deg, #0b162c, #152544);
       color: #f8fafc;
       border: 1.5px solid var(--gold);
       border-radius: 14px;
-      padding: 20px 18px;
-      margin-bottom: 14px;
+      padding: 18px 16px;
+      margin-bottom: 12px;
     }
-    .vc-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid rgba(201,162,39,0.4); padding-bottom: 10px; margin-bottom: 12px; }
-    .vc-name { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: #ffffff; }
+    .vc-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid rgba(201,162,39,0.4); padding-bottom: 10px; margin-bottom: 10px; }
+    .vc-name { font-family: 'Playfair Display', serif; font-size: 17.5px; font-weight: 700; color: #ffffff; }
     .vc-deg { font-size: 12px; color: #f3d266; font-weight: 600; }
-    .vc-matters { font-size: 12.5px; color: #e2e8f0; margin-bottom: 10px; }
+    .vc-matters { font-size: 12.5px; color: #e2e8f0; margin-bottom: 8px; }
     .vc-meta { font-size: 12px; color: #cbd5e1; line-height: 1.55; }
-    .vc-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .vc-back {
+      text-align: center;
+      padding: 16px 14px;
+    }
+    .vc-qr-box {
+      display: inline-block;
+      background: #fff;
+      padding: 8px;
+      border-radius: 10px;
+      border: 2px solid var(--gold);
+      margin-bottom: 8px;
+    }
+    .vc-qr-box img { display: block; width: 132px; height: 132px; }
+    .vc-back-title { font-size: 12.5px; color: #f3d266; font-weight: 700; margin-bottom: 2px; }
+    .vc-back-url { font-size: 11px; color: #cbd5e1; }
+    .vc-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    #vc-status { font-size: 11.5px; color: var(--muted); text-align: center; margin-top: 8px; }
 
     .footer { background: var(--surface); border-top: 1px solid var(--border); padding: 16px 18px; font-size: 12px; color: var(--muted); text-align: center; }
     .updated-stamp { margin-top: 6px; font-size: 11px; opacity: 0.85; }
@@ -374,7 +386,7 @@
 
     @media print {
       body { background: #fff; padding: 0; color: #000; }
-      #splash, #bci-modal, #qr-modal, #offline-banner, #holiday-banner, #busy-toast, #progress-bar, .top-controls, .sticky-bar, #top-btn, #apk-box, .qr-section, .buttons, .tools-hide-print, .vc-actions { display: none !important; }
+      #splash, #bci-modal, #qr-modal, #offline-banner, #holiday-banner, #busy-toast, #progress-bar, .top-controls, .sticky-bar, #top-btn, #apk-box, .qr-section, .buttons, .tools-hide-print, .vc-actions, #vc-status { display: none !important; }
       .container { box-shadow: none; border: 1px solid #cbd5e1; max-width: 100%; border-radius: 0; }
       .header { background: #0b162c !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 22px 16px; }
       details.sec-acc { border: 1px solid #cbd5e1; }
@@ -400,9 +412,10 @@
     <button id="qr-close" type="button">Close</button>
   </div>
 
-  <!-- Simple Digital Visiting Card Modal -->
+  <!-- Front + Back Digital Visiting Card Modal (Copy Details Removed, Save as Image Added) -->
   <div id="vcard-modal" role="dialog" aria-modal="true" aria-label="Digital Visiting Card">
     <div class="vcard-sheet">
+      <div class="vc-side-label">Front Side</div>
       <div class="visiting-card-preview">
         <div class="vc-top">
           <div>
@@ -418,11 +431,21 @@
           <div><strong>Chamber:</strong> Near Polao Shaheed Mazaar, Bahadurpur, Padav, Chandauli &ndash; 232101</div>
         </div>
       </div>
+
+      <div class="vc-side-label">Back Side &bull; Scan for Official Profile</div>
+      <div class="visiting-card-preview vc-back">
+        <div class="vc-qr-box">
+          <img id="vc-qr-img" crossorigin="anonymous" src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=https://advmohammadmohibalam.github.io" alt="Website QR">
+        </div>
+        <div class="vc-back-title">Scan to View Official Website</div>
+        <div class="vc-back-url">advmohammadmohibalam.github.io</div>
+      </div>
+
       <div class="vc-actions">
-        <button id="vc-copy" type="button" class="btn btn-cal">Copy Details</button>
-        <button id="vc-print" type="button" class="btn btn-vcard">Print / Save PDF</button>
+        <button id="vc-download" type="button" class="btn btn-vcard">&#11015; Save Image (Gallery)</button>
         <button id="vc-close" type="button" class="btn btn-email">Close</button>
       </div>
+      <div id="vc-status"></div>
     </div>
   </div>
 
@@ -648,7 +671,6 @@
         </div>
         <div id="qr-url" class="qr-url">advmohammadmohibalam.github.io</div>
         <div class="qr-actions">
-          <button id="qr-copy" type="button" class="qr-expand-btn">Copy Link</button>
           <button id="qr-expand" type="button" class="qr-expand-btn">&#128269; Full Screen QR</button>
         </div>
       </div>
@@ -744,7 +766,6 @@
         }
       }
 
-      // Google Calendar Reminder (works reliably in both Web and APK)
       var gcalBtn = document.getElementById('gcal-btn');
       if (gcalBtn) {
         var d = new Date(); if (d.getDay() === 0) d.setDate(d.getDate() + 1);
@@ -870,27 +891,168 @@
         window.open("https://wa.me/919473622144?text=" + encodeURIComponent(msg), "_blank");
       });
 
+      // Save Contact (.vcf) — Android WebView compatible data URI
       var vcardBtn = document.getElementById('vcard-btn');
       if (vcardBtn) vcardBtn.addEventListener('click', function () {
-        var v = ["BEGIN:VCARD","VERSION:3.0","FN:Advocate Mohammad Mohib Alam","ORG:District & Sessions Court, Varanasi","TITLE:BA. LL.B. Advocate (UP44367/26)","TEL;TYPE=CELL:+919473622144","EMAIL:advmohib1207@gmail.com","ADR;TYPE=WORK:;;Near Polao Shaheed Mazaar, Bahadurpur, Padav, Post Jalilpur;Chandauli;UP;232101;India","URL:https://advmohammadmohibalam.github.io","END:VCARD"].join("\n");
-        var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([v], { type: "text/vcard" })); a.download = "Adv_Mohammad_Mohib_Alam.vcf"; a.click();
+        var v = [
+          "BEGIN:VCARD",
+          "VERSION:3.0",
+          "N:Alam;Mohammad Mohib;;;Adv.",
+          "FN:Advocate Mohammad Mohib Alam",
+          "ORG:District & Sessions Court, Varanasi",
+          "TITLE:BA. LL.B. Advocate (UP44367/26)",
+          "TEL;TYPE=CELL:+919473622144",
+          "EMAIL:advmohib1207@gmail.com",
+          "ADR;TYPE=WORK:;;Near Polao Shaheed Mazaar, Bahadurpur, Padav, Post Jalilpur;Chandauli;UP;232101;India",
+          "URL:https://advmohammadmohibalam.github.io",
+          "END:VCARD"
+        ].join("\r\n");
+        var dataUri = "data:text/vcard;charset=utf-8," + encodeURIComponent(v);
+        var a = document.createElement('a');
+        a.href = dataUri;
+        a.download = "Adv_Mohammad_Mohib_Alam.vcf";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
       });
 
-      // Visiting Card Modal Controls
+      // Visiting Card Modal + Save Front & Back as Single PNG Image (Gallery)
       var pdfBtn = document.getElementById('pdf-btn');
       var vcardModal = document.getElementById('vcard-modal');
       var vcClose = document.getElementById('vc-close');
-      var vcPrint = document.getElementById('vc-print');
-      var vcCopy = document.getElementById('vc-copy');
-      if (pdfBtn && vcardModal) pdfBtn.addEventListener('click', function () { vcardModal.style.display = 'flex'; });
-      if (vcClose && vcardModal) vcClose.addEventListener('click', function () { vcardModal.style.display = 'none'; });
-      if (vcPrint) vcPrint.addEventListener('click', function () { window.print(); });
-      if (vcCopy) vcCopy.addEventListener('click', function () {
-        var txt = "Advocate Mohammad Mohib Alam (BA. LL.B., UP44367/26)\nCivil / Criminal / Revenue Matters\nPhone: +91 94736 22144\nEmail: advmohib1207@gmail.com\nChamber: Near Polao Shaheed Mazaar, Bahadurpur, Padav, Chandauli - 232101";
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(txt).then(function () { vcCopy.textContent = "Copied!"; setTimeout(function () { vcCopy.textContent = "Copy Details"; }, 1800); });
-        }
+      var vcDownload = document.getElementById('vc-download');
+      var vcStatus = document.getElementById('vc-status');
+
+      if (pdfBtn && vcardModal) pdfBtn.addEventListener('click', function () {
+        if (vcStatus) vcStatus.textContent = '';
+        vcardModal.style.display = 'flex';
       });
+      if (vcClose && vcardModal) vcClose.addEventListener('click', function () {
+        vcardModal.style.display = 'none';
+      });
+
+      function roundRectPath(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+      }
+
+      function generateVisitingCardPNG() {
+        if (vcStatus) vcStatus.textContent = 'Preparing image...';
+        var W = 1080, H = 1280;
+        var canvas = document.createElement('canvas');
+        canvas.width = W; canvas.height = H;
+        var ctx = canvas.getContext('2d');
+
+        // Background
+        ctx.fillStyle = '#070d19';
+        ctx.fillRect(0, 0, W, H);
+
+        // Helper for card box
+        function drawCardBox(y, h) {
+          var grad = ctx.createLinearGradient(60, y, W - 60, y + h);
+          grad.addColorStop(0, '#0b162c');
+          grad.addColorStop(1, '#152544');
+          roundRectPath(ctx, 60, y, W - 120, h, 34);
+          ctx.fillStyle = grad;
+          ctx.fill();
+          ctx.lineWidth = 4;
+          ctx.strokeStyle = '#c9a227';
+          ctx.stroke();
+        }
+
+        // Front Label
+        ctx.fillStyle = '#f3d266';
+        ctx.font = 'bold 24px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('FRONT SIDE', W / 2, 54);
+
+        // Front Card
+        drawCardBox(76, 520);
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 46px serif';
+        ctx.fillText('Advocate Mohammad', 110, 165);
+        ctx.fillText('Mohib Alam', 110, 222);
+
+        ctx.fillStyle = '#f3d266';
+        ctx.font = 'bold 26px sans-serif';
+        ctx.fillText('BA. LL.B.  •  UP44367/26', 110, 272);
+
+        // Gold divider
+        ctx.strokeStyle = 'rgba(201,162,39,0.55)';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(110, 300); ctx.lineTo(W - 110, 300); ctx.stroke();
+
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = '600 28px sans-serif';
+        ctx.fillText('Civil / Criminal / Revenue Matters', 110, 354);
+
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '26px sans-serif';
+        ctx.fillText('Phone: +91 94736 22144', 110, 412);
+        ctx.fillText('Email: advmohib1207@gmail.com', 110, 456);
+        ctx.fillText('Chamber: Near Polao Shaheed Mazaar,', 110, 504);
+        ctx.fillText('Bahadurpur, Padav, Chandauli - 232101', 110, 542);
+
+        // Back Label
+        ctx.fillStyle = '#f3d266';
+        ctx.font = 'bold 24px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('BACK SIDE  •  SCAN QR CODE', W / 2, 650);
+
+        // Back Card
+        drawCardBox(672, 540);
+
+        function finishExport(qrImg) {
+          if (qrImg) {
+            // White QR frame
+            roundRectPath(ctx, (W - 320) / 2, 725, 320, 320, 22);
+            ctx.fillStyle = '#ffffff';
+            ctx.fill();
+            ctx.lineWidth = 5;
+            ctx.strokeStyle = '#c9a227';
+            ctx.stroke();
+            ctx.drawImage(qrImg, (W - 280) / 2, 745, 280, 280);
+          }
+          ctx.fillStyle = '#f3d266';
+          ctx.font = 'bold 30px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('Scan to Visit Official Website', W / 2, 1110);
+          ctx.fillStyle = '#cbd5e1';
+          ctx.font = '24px sans-serif';
+          ctx.fillText('advmohammadmohibalam.github.io', W / 2, 1152);
+
+          try {
+            var pngUrl = canvas.toDataURL('image/png');
+            var a = document.createElement('a');
+            a.href = pngUrl;
+            a.download = 'Adv_Mohammad_Mohib_Alam_Visiting_Card.png';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            if (vcStatus) vcStatus.textContent = 'Visiting Card image saved!';
+          } catch (err) {
+            if (vcStatus) vcStatus.textContent = 'Could not save automatically. Please take a screenshot.';
+          }
+        }
+
+        var qr = new Image();
+        qr.crossOrigin = 'anonymous';
+        qr.onload = function () { finishExport(qr); };
+        qr.onerror = function () { finishExport(null); };
+        qr.src = 'https://api.qrserver.com/v1/create-qr-code/?size=280x280&data=' + encodeURIComponent('https://advmohammadmohibalam.github.io');
+      }
+
+      if (vcDownload) vcDownload.addEventListener('click', generateVisitingCardPNG);
 
       var shareBtn = document.getElementById('share-btn');
       if (shareBtn) shareBtn.addEventListener('click', function () {
@@ -914,16 +1076,6 @@
           document.getElementById('qr-img').src = "https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=" + encodeURIComponent(currentQrData);
           document.getElementById('qr-url').textContent = currentQrLabel;
         });
-      });
-
-      var qrCopy = document.getElementById('qr-copy');
-      if (qrCopy) qrCopy.addEventListener('click', function () {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(currentQrData).then(function () {
-            qrCopy.textContent = "Copied!";
-            setTimeout(function () { qrCopy.textContent = "Copy Link"; }, 1600);
-          });
-        }
       });
 
       var qrExpand = document.getElementById('qr-expand'), qrModal = document.getElementById('qr-modal'), qrClose = document.getElementById('qr-close');

@@ -341,19 +341,20 @@
       padding: 18px 16px;
       margin-bottom: 12px;
     }
-    .vc-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid rgba(201,162,39,0.4); padding-bottom: 10px; margin-bottom: 10px; }
-    .vc-name { font-family: 'Playfair Display', serif; font-size: 14.5px; font-weight: 700; color: #ffffff; white-space: nowrap; }
+    .vc-top { border-bottom: 1px solid rgba(201,162,39,0.4); padding-bottom: 10px; margin-bottom: 10px; }
+    .vc-name { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 700; color: #ffffff; white-space: nowrap; }
     .vc-deg { font-size: 12px; color: #f3d266; font-weight: 600; }
-    .vc-logo-badge {
-      width: 40px; height: 40px; border-radius: 50%;
+    .vc-bottom-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+    .vc-photo-box {
+      width: 78px; height: 78px; border-radius: 14px;
       border: 1.5px solid var(--gold); background: #000;
       overflow: hidden; flex-shrink: 0;
       display: flex; align-items: center; justify-content: center;
-      font-size: 18px; color: #f3d266;
+      font-size: 22px; color: #f3d266;
     }
-    .vc-logo-badge img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .vc-photo-box img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
     .vc-matters { font-size: 12.5px; color: #e2e8f0; margin-bottom: 8px; }
-    .vc-meta { font-size: 12px; color: #cbd5e1; line-height: 1.55; }
+    .vc-meta { font-size: 12px; color: #cbd5e1; line-height: 1.55; flex: 1; min-width: 0; }
     .vc-back {
       text-align: center;
       padding: 16px 14px;
@@ -371,6 +372,8 @@
     .vc-back-url { font-size: 11px; color: #cbd5e1; }
     .vc-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
     #vc-status { font-size: 11.5px; color: var(--muted); text-align: center; margin-top: 8px; }
+    #vc-preview-wrap { display: none; margin-top: 10px; text-align: center; }
+    #vc-preview-wrap img { width: 100%; border-radius: 12px; border: 1.5px solid var(--gold); display: block; }
 
     .footer { background: var(--surface); border-top: 1px solid var(--border); padding: 16px 18px; font-size: 12px; color: var(--muted); text-align: center; }
     .updated-stamp { margin-top: 6px; font-size: 11px; opacity: 0.85; }
@@ -393,7 +396,7 @@
 
     @media print {
       body { background: #fff; padding: 0; color: #000; }
-      #splash, #bci-modal, #qr-modal, #offline-banner, #holiday-banner, #busy-toast, #progress-bar, .top-controls, .sticky-bar, #top-btn, #apk-box, .qr-section, .buttons, .tools-hide-print, .vc-actions, #vc-status { display: none !important; }
+      #splash, #bci-modal, #qr-modal, #offline-banner, #holiday-banner, #busy-toast, #progress-bar, .top-controls, .sticky-bar, #top-btn, #apk-box, .qr-section, .buttons, .tools-hide-print, .vc-actions, #vc-status, #vc-preview-wrap { display: none !important; }
       .container { box-shadow: none; border: 1px solid #cbd5e1; max-width: 100%; border-radius: 0; }
       .header { background: #0b162c !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 22px 16px; }
       details.sec-acc { border: 1px solid #cbd5e1; }
@@ -425,19 +428,19 @@
       <div class="vc-side-label">Front Side</div>
       <div class="visiting-card-preview">
         <div class="vc-top">
-          <div style="min-width:0;">
-            <div class="vc-name">Advocate Mohammad Mohib Alam</div>
-            <div class="vc-deg">BA. LL.B. &bull; UP44367/26</div>
-          </div>
-          <div class="vc-logo-badge">
-            <img src="profile.jpg" alt="Advocate Logo" onerror="this.style.display='none';this.parentNode.innerHTML='&#9878;';">
-          </div>
+          <div class="vc-name">Advocate Mohammad Mohib Alam</div>
+          <div class="vc-deg">BA. LL.B. &bull; UP44367/26</div>
         </div>
         <div class="vc-matters">Civil / Criminal / Revenue Matters</div>
-        <div class="vc-meta">
-          <div><strong>Phone:</strong> +91 94736 22144</div>
-          <div><strong>Email:</strong> advmohib1207@gmail.com</div>
-          <div><strong>Chamber:</strong> Near Polao Shaheed Mazaar, Bahadurpur, Padav, Chandauli &ndash; 232101</div>
+        <div class="vc-bottom-row">
+          <div class="vc-meta">
+            <div><strong>Phone:</strong> +91 94736 22144</div>
+            <div><strong>Email:</strong> advmohib1207@gmail.com</div>
+            <div><strong>Chamber:</strong> Near Polao Shaheed Mazaar, Bahadurpur, Padav, Chandauli &ndash; 232101</div>
+          </div>
+          <div class="vc-photo-box">
+            <img src="profile.jpg" alt="Adv. Mohammad Mohib Alam" onerror="this.style.display='none';this.parentNode.innerHTML='&#9878;';">
+          </div>
         </div>
       </div>
 
@@ -455,6 +458,9 @@
         <button id="vc-close" type="button" class="btn btn-email">Close</button>
       </div>
       <div id="vc-status"></div>
+      <div id="vc-preview-wrap">
+        <img id="vc-generated-img" alt="Visiting Card Preview">
+      </div>
     </div>
   </div>
 
@@ -923,15 +929,18 @@
         document.body.removeChild(a);
       });
 
-      // Visiting Card Modal + Save Front & Back as Single PNG Image (with Advocate Logo)
+      // Visiting Card Modal + WebView-Safe PNG Save (with profile.jpg in lower-right)
       var pdfBtn = document.getElementById('pdf-btn');
       var vcardModal = document.getElementById('vcard-modal');
       var vcClose = document.getElementById('vc-close');
       var vcDownload = document.getElementById('vc-download');
       var vcStatus = document.getElementById('vc-status');
+      var vcPreviewWrap = document.getElementById('vc-preview-wrap');
+      var vcGeneratedImg = document.getElementById('vc-generated-img');
 
       if (pdfBtn && vcardModal) pdfBtn.addEventListener('click', function () {
         if (vcStatus) vcStatus.textContent = '';
+        if (vcPreviewWrap) vcPreviewWrap.style.display = 'none';
         vcardModal.style.display = 'flex';
       });
       if (vcClose && vcardModal) vcClose.addEventListener('click', function () {
@@ -974,7 +983,7 @@
           ctx.stroke();
         }
 
-        function drawFrontAndBack(qrImg, logoImg) {
+        function drawFrontAndBack(qrImg, photoImg) {
           // Front Label
           ctx.fillStyle = '#f3d266';
           ctx.font = 'bold 24px sans-serif';
@@ -984,51 +993,50 @@
           // Front Card
           drawCardBox(76, 520);
 
-          // Advocate Logo (right side) or emblem fallback
-          var lx = W - 196, ly = 132, lr = 48;
+          // Name in single line (top)
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 46px serif';
+          ctx.fillText('Advocate Mohammad Mohib Alam', 105, 178);
+
+          ctx.fillStyle = '#f3d266';
+          ctx.font = 'bold 26px sans-serif';
+          ctx.fillText('BA. LL.B.  •  UP44367/26', 105, 232);
+
+          ctx.strokeStyle = 'rgba(201,162,39,0.55)';
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(105, 274); ctx.lineTo(W - 105, 274); ctx.stroke();
+
+          ctx.fillStyle = '#e2e8f0';
+          ctx.font = '600 28px sans-serif';
+          ctx.fillText('Civil / Criminal / Revenue Matters', 105, 334);
+
+          ctx.fillStyle = '#cbd5e1';
+          ctx.font = '25px sans-serif';
+          ctx.fillText('Phone: +91 94736 22144', 105, 398);
+          ctx.fillText('Email: advmohib1207@gmail.com', 105, 444);
+          ctx.fillText('Chamber: Near Polao Shaheed Mazaar,', 105, 496);
+          ctx.fillText('Bahadurpur, Padav, Chandauli - 232101', 105, 536);
+
+          // Lower-right profile.jpg box (matching red box)
+          var bx = W - 295, by = 374, bw = 190, bh = 190;
           ctx.save();
-          ctx.beginPath();
-          ctx.arc(lx + lr, ly + lr, lr, 0, Math.PI * 2);
+          roundRectPath(ctx, bx, by, bw, bh, 26);
           ctx.fillStyle = '#000000';
           ctx.fill();
           ctx.lineWidth = 4;
           ctx.strokeStyle = '#c9a227';
           ctx.stroke();
           ctx.clip();
-          if (logoImg) {
-            ctx.drawImage(logoImg, lx, ly, lr * 2, lr * 2);
+          if (photoImg) {
+            ctx.drawImage(photoImg, bx, by, bw, bh);
           } else {
             ctx.fillStyle = '#f3d266';
-            ctx.font = 'bold 46px sans-serif';
+            ctx.font = 'bold 54px sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText('⚖', lx + lr, ly + lr + 16);
+            ctx.fillText('⚖', bx + bw / 2, by + bh / 2 + 18);
           }
           ctx.restore();
-
-          // Name in single line
-          ctx.textAlign = 'left';
-          ctx.fillStyle = '#ffffff';
-          ctx.font = 'bold 40px serif';
-          ctx.fillText('Advocate Mohammad Mohib Alam', 105, 182);
-
-          ctx.fillStyle = '#f3d266';
-          ctx.font = 'bold 26px sans-serif';
-          ctx.fillText('BA. LL.B.  •  UP44367/26', 105, 238);
-
-          ctx.strokeStyle = 'rgba(201,162,39,0.55)';
-          ctx.lineWidth = 2;
-          ctx.beginPath(); ctx.moveTo(105, 282); ctx.lineTo(W - 105, 282); ctx.stroke();
-
-          ctx.fillStyle = '#e2e8f0';
-          ctx.font = '600 28px sans-serif';
-          ctx.fillText('Civil / Criminal / Revenue Matters', 105, 344);
-
-          ctx.fillStyle = '#cbd5e1';
-          ctx.font = '26px sans-serif';
-          ctx.fillText('Phone: +91 94736 22144', 105, 406);
-          ctx.fillText('Email: advmohib1207@gmail.com', 105, 452);
-          ctx.fillText('Chamber: Near Polao Shaheed Mazaar,', 105, 502);
-          ctx.fillText('Bahadurpur, Padav, Chandauli - 232101', 105, 542);
 
           // Back Label
           ctx.fillStyle = '#f3d266';
@@ -1056,24 +1064,47 @@
           ctx.font = '24px sans-serif';
           ctx.fillText('advmohammadmohibalam.github.io', W / 2, 1152);
 
+          var pngUrl = '';
           try {
-            var pngUrl = canvas.toDataURL('image/png');
-            var a = document.createElement('a');
-            a.href = pngUrl;
-            a.download = 'Adv_Mohammad_Mohib_Alam_Visiting_Card.png';
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            if (vcStatus) vcStatus.textContent = 'Visiting Card image saved!';
-          } catch (err) {
-            if (vcStatus) vcStatus.textContent = 'Could not save automatically. Please take a screenshot.';
-          }
+            pngUrl = canvas.toDataURL('image/png');
+            if (vcGeneratedImg) vcGeneratedImg.src = pngUrl;
+            if (vcPreviewWrap) vcPreviewWrap.style.display = 'block';
+          } catch (e) {}
+
+          canvas.toBlob(function (blob) {
+            if (!blob) {
+              if (vcStatus) vcStatus.textContent = 'Long-press the card image below to save to Gallery.';
+              return;
+            }
+            var file = new File([blob], 'Adv_Mohammad_Mohib_Alam_Visiting_Card.png', { type: 'image/png' });
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+              navigator.share({ files: [file], title: 'Advocate Visiting Card' })
+                .then(function () {
+                  if (vcStatus) vcStatus.textContent = 'Shared / Save option opened.';
+                })
+                .catch(function () {
+                  if (vcStatus) vcStatus.textContent = 'Long-press the image below to save to Gallery.';
+                });
+              return;
+            }
+            try {
+              var objUrl = URL.createObjectURL(blob);
+              var a = document.createElement('a');
+              a.href = objUrl;
+              a.download = 'Adv_Mohammad_Mohib_Alam_Visiting_Card.png';
+              document.body.appendChild(a);
+              a.click();
+              document.body.removeChild(a);
+              setTimeout(function () { URL.revokeObjectURL(objUrl); }, 4000);
+            } catch (e) {}
+            if (vcStatus) vcStatus.textContent = 'If not in Gallery, long-press the card image below to Save.';
+          }, 'image/png');
         }
 
-        var qrImg = null, logoImg = null, loaded = 0;
+        var qrImg = null, photoImg = null, loaded = 0;
         function checkDone() {
           loaded++;
-          if (loaded === 2) drawFrontAndBack(qrImg, logoImg);
+          if (loaded === 2) drawFrontAndBack(qrImg, photoImg);
         }
 
         var qr = new Image();
@@ -1082,11 +1113,11 @@
         qr.onerror = function () { checkDone(); };
         qr.src = 'https://api.qrserver.com/v1/create-qr-code/?size=280x280&data=' + encodeURIComponent('https://advmohammadmohibalam.github.io');
 
-        var lg = new Image();
-        lg.crossOrigin = 'anonymous';
-        lg.onload = function () { logoImg = lg; checkDone(); };
-        lg.onerror = function () { checkDone(); };
-        lg.src = 'logo.png';
+        var ph = new Image();
+        ph.crossOrigin = 'anonymous';
+        ph.onload = function () { photoImg = ph; checkDone(); };
+        ph.onerror = function () { checkDone(); };
+        ph.src = 'profile.jpg';
       }
 
       if (vcDownload) vcDownload.addEventListener('click', generateVisitingCardPNG);

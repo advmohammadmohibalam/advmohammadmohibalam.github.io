@@ -132,12 +132,6 @@
     #splash h2 { font-family: 'Playfair Display', serif; font-size: 20px; letter-spacing: 0.4px; }
     #splash small { margin-top: 6px; font-size: 11.5px; color: #cbd5e1; opacity: 0.8; }
 
-    #holiday-banner {
-      display: none; max-width: 680px; margin: 0 auto 12px;
-      background: #ea580c; color: #ffffff; text-align: center;
-      padding: 10px 14px; border-radius: 10px; font-size: 13px; font-weight: 600;
-    }
-
     #offline-banner {
       display: none; position: sticky; top: 8px; z-index: 900; max-width: 680px; margin: 0 auto 12px;
       background: #b91c1c; color: #ffffff; text-align: center; padding: 9px 14px; border-radius: 10px; font-size: 13px;
@@ -256,16 +250,6 @@
     .timeline-title { font-weight: 700; font-size: calc(14.5px * var(--font-scale)); }
     .timeline-sub { font-size: calc(13.5px * var(--font-scale)); color: var(--muted); }
 
-    .address-box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; font-size: calc(14px * var(--font-scale)); margin-bottom: 12px; }
-    .status-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); font-size: calc(12.5px * var(--font-scale)); }
-    .live-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 20px; }
-    .live-open { background: rgba(22, 163, 74, 0.14); color: #16a34a; }
-    .live-soon { background: rgba(234, 88, 12, 0.15); color: #ea580c; }
-    .live-closed { background: rgba(220, 38, 38, 0.12); color: #dc2626; }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
-    .chamber-note { margin-top: 8px; font-size: 12px; color: var(--muted); }
-    .landmark-note { margin-top: 6px; font-size: 12px; color: var(--muted); font-style: italic; }
-
     .buttons { display: flex; flex-wrap: wrap; gap: 10px; }
     .btn {
       position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center;
@@ -279,8 +263,7 @@
     .btn-fb { background: #1877F2; color: #fff; }
     .btn-ig { background: #C13584; color: #fff; }
     .btn-email { background: #0b162c; color: #fff; border: 1px solid rgba(255,255,255,0.12); }
-    .btn-map { background: #ea4335; color: #fff; }
-    .btn-cal, .btn-share, .btn-pdf, .btn-clear { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .btn-share, .btn-pdf, .btn-clear { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
     .btn-vcard { background: var(--gold); color: #0b162c; }
 
     .tool-box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
@@ -396,7 +379,7 @@
 
     @media print {
       body { background: #fff; padding: 0; color: #000; }
-      #splash, #bci-modal, #qr-modal, #offline-banner, #holiday-banner, #busy-toast, #progress-bar, .top-controls, .sticky-bar, #top-btn, #apk-box, .qr-section, .buttons, .tools-hide-print, .vc-actions, #vc-status, #vc-preview-wrap { display: none !important; }
+      #splash, #bci-modal, #qr-modal, #offline-banner, #busy-toast, #progress-bar, .top-controls, .sticky-bar, #top-btn, #apk-box, .qr-section, .buttons, .tools-hide-print, .vc-actions, #vc-status, #vc-preview-wrap { display: none !important; }
       .container { box-shadow: none; border: 1px solid #cbd5e1; max-width: 100%; border-radius: 0; }
       .header { background: #0b162c !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 22px 16px; }
       details.sec-acc { border: 1px solid #cbd5e1; }
@@ -410,7 +393,7 @@
   <div id="splash" title="Tap to skip">
     <img src="profile.jpg" alt="Adv. Mohammad Mohib Alam">
     <h2>Adv. Mohammad Mohib Alam</h2>
-    <small id="splash-status">Opening Chamber Profile...</small>
+    <small id="splash-status">Opening Profile...</small>
   </div>
 
   <div id="qr-modal">
@@ -436,7 +419,7 @@
           <div class="vc-meta">
             <div><strong>Phone:</strong> +91 94736 22144</div>
             <div><strong>Email:</strong> advmohib1207@gmail.com</div>
-            <div><strong>Chamber:</strong> Near Polao Shaheed Mazaar, Bahadurpur, Padav, Chandauli &ndash; 232101</div>
+            <div><strong>Court:</strong> District &amp; Sessions Court, Varanasi</div>
           </div>
           <div class="vc-photo-box">
             <img src="profile.jpg" alt="Adv. Mohammad Mohib Alam" onerror="this.style.display='none';this.parentNode.innerHTML='&#9878;';">
@@ -472,8 +455,7 @@
     </div>
   </div>
 
-  <div id="holiday-banner">Notice: Chamber is closed today. Please message on WhatsApp for urgent queries.</div>
-  <div id="offline-banner">You are offline &mdash; Call, Address &amp; Profile details are still available.</div>
+  <div id="offline-banner">You are offline &mdash; Call &amp; Profile details are still available.</div>
 
   <div id="busy-toast">
     <span>Busy in Court? Send a WhatsApp message instead.</span>
@@ -500,7 +482,6 @@
       <div class="first-glance">
         <span id="greeting-msg"></span>
         <span id="date-pill" class="date-pill"></span>
-        <span id="header-status" class="live-badge live-closed"><span class="dot"></span>Checking...</span>
       </div>
 
       <div class="logo-wrap">
@@ -539,31 +520,6 @@
           </div>
           <div class="practice-note" data-en="Listed purely for informational clarity under BCI Rule 36; no solicitation or assurance of outcome." data-hi="यह सूची BCI नियम 36 के अंतर्गत केवल जानकारी के लिए है।">
             Listed purely for informational clarity under BCI Rule 36; no solicitation or assurance of outcome.
-          </div>
-        </div>
-      </details>
-
-      <details id="sec-chamber" class="sec-acc" open>
-        <summary data-en="Chamber" data-hi="चैंबर">Chamber</summary>
-        <div class="sec-body">
-          <div class="address-box">
-            <span data-en="Near Polao Shaheed Mazaar, Bahadurpur, Padav, Post Jalilpur,<br>Dist. Chandauli, Uttar Pradesh &ndash; 232101" data-hi="पोलाव शहीद मज़ार के पास, बहादुरपुर, पड़ाव, पोस्ट जलीलपुर,<br>ज़िला चंदौली, उत्तर प्रदेश &ndash; 232101">
-              Near Polao Shaheed Mazaar, Bahadurpur, Padav, Post Jalilpur,<br>Dist. Chandauli, Uttar Pradesh &ndash; 232101
-            </span>
-            <div class="status-row">
-              <span data-en="<strong>Chamber Hours:</strong> Mon &ndash; Sat, 6:00 PM &ndash; 9:00 PM" data-hi="<strong>चैंबर समय:</strong> सोम &ndash; शनि, शाम 6:00 &ndash; रात 9:00 बजे"><strong>Chamber Hours:</strong> Mon &ndash; Sat, 6:00 PM &ndash; 9:00 PM</span>
-              <span id="chamber-status" class="live-badge live-closed"><span class="dot"></span>Checking...</span>
-            </div>
-            <div class="chamber-note" data-en="Court Hours: 10:00 AM &ndash; 4:00 PM &bull; Sunday Closed" data-hi="कोर्ट समय: सुबह 10:00 &ndash; शाम 4:00 बजे &bull; रविवार बंद">Court Hours: 10:00 AM &ndash; 4:00 PM &bull; Sunday Closed</div>
-            <div class="landmark-note" data-en="Civil / Criminal / Revenue Matters &bull; Landmark: Near Polao Shaheed Mazaar, Bahadurpur, Padav Road." data-hi="दीवानी / फौजदारी / राजस्व मामले &bull; लैंडमार्क: पोलाव शहीद मज़ार के पास, बहादुरपुर, पड़ाव रोड।">Civil / Criminal / Revenue Matters &bull; Landmark: Near Polao Shaheed Mazaar, Bahadurpur, Padav Road.</div>
-          </div>
-          <div class="buttons">
-            <a href="https://maps.app.goo.gl/HfDVKMHDSuFqcHky5" target="_blank" rel="noopener noreferrer" class="btn btn-map">
-              &#128205; <span data-en="Chamber Location" data-hi="चैंबर लोकेशन">Chamber Location</span>
-            </a>
-            <a id="gcal-btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Chamber+Visit+-+Adv.+Mohammad+Mohib+Alam&details=Civil+%2F+Criminal+%2F+Revenue+Matters+(UP44367%2F26)&location=Near+Polao+Shaheed+Mazaar,+Bahadurpur,+Padav,+Chandauli+232101" target="_blank" rel="noopener noreferrer" class="btn btn-cal">
-              &#128197; <span data-en="Add Reminder" data-hi="रिमाइंडर जोड़ें">Add Reminder</span>
-            </a>
           </div>
         </div>
       </details>
@@ -649,8 +605,8 @@
             </div>
             <label for="cb-time" data-en="Preferred Time" data-hi="संपर्क का समय">Preferred Time</label>
             <select id="cb-time" class="tool-select">
-              <option>Evening (6 PM – 9 PM)</option>
-              <option>Afternoon (1 PM – 3 PM)</option>
+              <option>Evening</option>
+              <option>Afternoon</option>
               <option>Anytime Today</option>
             </select>
             <button id="cb-send" type="button" class="btn btn-call" style="width:100%;">&#128222; <span data-en="Send Callback Request" data-hi="कॉल-बैक अनुरोध भेजें">Send Callback Request</span></button>
@@ -702,17 +658,10 @@
   <nav id="sticky-bar" class="sticky-bar" aria-label="Quick Actions">
     <a href="tel:+919473622144"><span>&#128222;</span><span data-en="Call" data-hi="कॉल">Call</span></a>
     <a id="wa-sticky" href="https://wa.me/919473622144" target="_blank" rel="noopener noreferrer"><span>&#128172;</span><span>WhatsApp</span></a>
-    <a href="https://maps.app.goo.gl/HfDVKMHDSuFqcHky5" target="_blank" rel="noopener noreferrer"><span>&#128205;</span><span data-en="Location" data-hi="लोकेशन">Location</span></a>
   </nav>
 
   <script>
     (function () {
-      var CHAMBER_CLOSED_TODAY = false;
-      if (CHAMBER_CLOSED_TODAY) {
-        var hb = document.getElementById('holiday-banner');
-        if (hb) hb.style.display = 'block';
-      }
-
       var root = document.documentElement;
       if (root.classList.contains('boot-dark')) document.body.classList.add('dark');
       if (root.classList.contains('boot-lite')) document.body.classList.add('lite');
@@ -724,7 +673,7 @@
       window.addEventListener('load', function () { setTimeout(hideSplash, 650); });
 
       var now = new Date();
-      var hour = now.getHours(), min = now.getMinutes(), day = now.getDay();
+      var hour = now.getHours();
       var greetEn = hour < 12 ? "Good Morning" : (hour < 17 ? "Good Afternoon" : "Good Evening");
       var greetHi = hour < 12 ? "सुप्रभात" : (hour < 17 ? "शुभ दोपहर" : "शुभ संध्या");
       var greetEl = document.getElementById('greeting-msg');
@@ -754,41 +703,6 @@
       ['wa-btn', 'wa-sticky', 'busy-wa'].forEach(function (id) {
         var el = document.getElementById(id); if (el) el.href = waUrl;
       });
-
-      function applyChamberStatus(cls, html) {
-        ['chamber-status', 'header-status'].forEach(function (id) {
-          var el = document.getElementById(id);
-          if (el) { el.className = "live-badge " + cls; el.innerHTML = '<span class="dot"></span>' + html; }
-        });
-      }
-      if (CHAMBER_CLOSED_TODAY) {
-        applyChamberStatus("live-closed", "Closed Today");
-      } else {
-        var minsNow = hour * 60 + min, openMins = 18 * 60, closeMins = 21 * 60;
-        var isWorkDay = (day >= 1 && day <= 6);
-        if (isWorkDay && minsNow >= openMins && minsNow < closeMins) {
-          if (minsNow >= closeMins - 30) applyChamberStatus("live-soon", "Closing Soon &bull; 9 PM");
-          else applyChamberStatus("live-open", "Open Now");
-        } else if (day === 0) {
-          applyChamberStatus("live-closed", "Closed &bull; Opens Mon 6 PM");
-        } else if (minsNow < openMins) {
-          var diff = openMins - minsNow;
-          applyChamberStatus("live-closed", "Opens in " + (Math.floor(diff / 60) > 0 ? Math.floor(diff / 60) + 'h ' : '') + (diff % 60) + 'm');
-        } else {
-          applyChamberStatus("live-closed", "Closed &bull; " + (day === 6 ? "Opens Mon 6 PM" : "Opens Tomorrow 6 PM"));
-        }
-      }
-
-      var gcalBtn = document.getElementById('gcal-btn');
-      if (gcalBtn) {
-        var d = new Date(); if (d.getDay() === 0) d.setDate(d.getDate() + 1);
-        var dt = d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
-        gcalBtn.href = "https://calendar.google.com/calendar/render?action=TEMPLATE"
-          + "&text=" + encodeURIComponent("Chamber Visit - Adv. Mohammad Mohib Alam")
-          + "&dates=" + dt + "T180000/" + dt + "T210000"
-          + "&details=" + encodeURIComponent("Civil / Criminal / Revenue Matters (UP44367/26)")
-          + "&location=" + encodeURIComponent("Near Polao Shaheed Mazaar, Bahadurpur, Padav, Chandauli 232101");
-      }
 
       var callBtn = document.getElementById('call-btn'), busyToast = document.getElementById('busy-toast');
       if (callBtn && busyToast) {
@@ -853,8 +767,8 @@
           if (!('speechSynthesis' in window)) return;
           window.speechSynthesis.cancel();
           var text = currentLang === 'hi'
-            ? "एडवोकेट मोहम्मद मोहिब आलम, ज़िला एवं सत्र न्यायालय, वाराणसी। एनरोलमेंट नंबर UP 44367/26। चैंबर समय सोमवार से शनिवार शाम 6 से रात 9 बजे।"
-            : "Advocate Mohammad Mohib Alam, District and Sessions Court, Varanasi. Enrolment Number UP 44367/26. Chamber hours Monday to Saturday, 6 PM to 9 PM.";
+            ? "एडवोकेट मोहम्मद मोहिब आलम, ज़िला एवं सत्र न्यायालय, वाराणसी। एनरोलमेंट नंबर UP 44367/26।"
+            : "Advocate Mohammad Mohib Alam, District and Sessions Court, Varanasi. Enrolment Number UP 44367/26.";
           var utter = new SpeechSynthesisUtterance(text);
           utter.lang = currentLang === 'hi' ? 'hi-IN' : 'en-IN';
           window.speechSynthesis.speak(utter);
@@ -916,7 +830,6 @@
           "TITLE:BA. LL.B. Advocate (UP44367/26)",
           "TEL;TYPE=CELL:+919473622144",
           "EMAIL:advmohib1207@gmail.com",
-          "ADR;TYPE=WORK:;;Near Polao Shaheed Mazaar, Bahadurpur, Padav, Post Jalilpur;Chandauli;UP;232101;India",
           "URL:https://advmohammadmohibalam.github.io",
           "END:VCARD"
         ].join("\r\n");
@@ -1015,10 +928,9 @@
           ctx.font = '25px sans-serif';
           ctx.fillText('Phone: +91 94736 22144', 105, 398);
           ctx.fillText('Email: advmohib1207@gmail.com', 105, 444);
-          ctx.fillText('Chamber: Near Polao Shaheed Mazaar,', 105, 496);
-          ctx.fillText('Bahadurpur, Padav, Chandauli - 232101', 105, 536);
+          ctx.fillText('Court: District & Sessions Court, Varanasi', 105, 496);
 
-          // Lower-right profile.jpg box (matching red box)
+          // Lower-right profile.jpg box
           var bx = W - 295, by = 374, bw = 190, bh = 190;
           ctx.save();
           roundRectPath(ctx, bx, by, bw, bh, 26);

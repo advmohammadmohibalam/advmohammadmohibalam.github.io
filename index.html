@@ -46,11 +46,11 @@
   <style>
     :root {
       /* Dim / Soft White ("White Roshni" -> Dimmed) */
-      --bg: #eef1f5;
-      --card: #f8f9fb;
-      --text: #1e293b;
-      --muted: #526073;
-      --border: #d8dee8;
+      --bg: #e7ecf2;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
       --navy: #14233d;
       --gold: #c9a227;
       --gold-soft: rgba(201, 162, 39, 0.14);
@@ -60,11 +60,11 @@
     }
     html.boot-dark body, body.dark {
       /* Light Black / Soft Slate Dark */
-      --bg: #121a27;
-      --card: #1a2538;
-      --text: #e6edf7;
-      --muted: #a9b9cf;
-      --border: #2b3b55;
+      --bg: #101722;
+      --card: #182232;
+      --text: #f1f5f9;
+      --muted: #cbd5e1;
+      --border: #334155;
       --navy: #14233d;
       --surface: #223047;
       --shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
@@ -76,9 +76,11 @@
       background-color: var(--bg);
       color: var(--text);
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
       font-size: calc(14px * var(--font-scale));
       line-height: 1.6;
-      padding: 16px 14px 92px;
+      padding: calc(44px + env(safe-area-inset-top, 0px)) 12px calc(86px + env(safe-area-inset-bottom, 0px));
       overscroll-behavior-y: none;
       touch-action: manipulation;
       transition: background-color 0.25s ease, color 0.25s ease;
@@ -141,28 +143,28 @@
         radial-gradient(circle at 50% 0%, rgba(201,162,39,0.18), transparent 62%),
         repeating-linear-gradient(45deg, rgba(201, 162, 39, 0.04) 0px, rgba(201, 162, 39, 0.04) 1px, transparent 1px, transparent 14px),
         linear-gradient(160deg, var(--navy) 0%, #1d3154 100%);
-      color: #ffffff; text-align: center; padding: 62px 18px 24px; border-bottom: 3px solid var(--gold);
+      color: #ffffff; text-align: center; padding: 20px 16px 18px; border-bottom: 3px solid var(--gold);
     }
     .top-controls {
       position: fixed; top: 0; left: 0; right: 0; z-index: 850;
-      max-width: 680px; margin: 0 auto; padding: 9px 10px;
+      max-width: 680px; margin: 0 auto; padding: calc(6px + env(safe-area-inset-top, 0px)) 10px 6px;
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 4px;
       transition: background-color 0.25s ease, box-shadow 0.25s ease;
     }
     .top-controls.scrolled {
       background: rgba(20, 35, 61, 0.94);
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
-      backdrop-filter: blur(6px);
+      backdrop-filter: none;
     }
     .ctrl-group { display: flex; align-items: center; gap: 4px; }
     .ctrl-btn {
       background: rgba(255, 255, 255, 0.14); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.24);
-      padding: 5px 10px; border-radius: 18px; font-size: 11px; font-weight: 700; cursor: pointer; backdrop-filter: blur(4px);
+      padding: 5px 10px; border-radius: 18px; font-size: 11px; font-weight: 700; cursor: pointer; backdrop-filter: none;
     }
 
     .first-glance {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px;
-      margin-bottom: 12px; animation: slideInDown 0.65s ease both;
+      margin-bottom: 8px; animation: slideInDown 0.65s ease both;
     }
     @keyframes slideInDown {
       from { opacity: 0; transform: translateY(-10px); }
@@ -172,9 +174,9 @@
     .date-pill { font-size: 11px; color: #e2e8f0; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255,255,255,0.18); padding: 2px 9px; border-radius: 20px; }
 
     .logo-wrap {
-      width: 108px; height: 108px; margin: 0 auto 12px; border-radius: 50%;
+      width: 96px; height: 96px; margin: 0 auto 10px; border-radius: 50%;
       background: #000; border: 3px solid var(--gold); box-shadow: 0 0 22px rgba(201,162,39,0.35);
-      overflow: hidden; cursor: zoom-in; display: flex; align-items: center; justify-content: center;
+      overflow: hidden; cursor: zoom-in; aspect-ratio: 1 / 1; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
       color: #f3d266; font-size: 40px; font-family: 'Playfair Display', serif;
     }
     .logo { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
@@ -185,7 +187,7 @@
     /* WhatsApp DP Style Full-Screen Photo Zoom Modal */
     #photo-zoom-modal {
       display: none; position: fixed; inset: 0; z-index: 9950;
-      background: rgba(8, 12, 20, 0.96); backdrop-filter: blur(6px);
+      background: rgba(8, 12, 20, 0.96); backdrop-filter: none;
       flex-direction: column; align-items: center; justify-content: center;
       padding: 20px; cursor: zoom-out;
     }
@@ -215,7 +217,7 @@
     .thought-strip {
       background: var(--surface); border-bottom: 1px solid var(--border);
       padding: 10px 16px; text-align: center; font-size: calc(12.5px * var(--font-scale));
-      color: var(--muted); font-style: italic;
+      color: var(--text); font-style: normal;
     }
     .thought-strip strong { color: var(--gold); font-style: normal; font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase; margin-right: 6px; }
 
@@ -223,7 +225,8 @@
 
     details.sec-acc {
       background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 0 14px; transition: border-color 0.25s ease, box-shadow 0.25s ease;
+      padding: 0 14px;
+      margin-bottom: 2px; transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
     details.sec-acc summary {
       list-style: none; cursor: pointer; padding: 14px 2px;
@@ -251,7 +254,7 @@
       border-radius: 10px; padding: 10px 12px; font-size: calc(13px * var(--font-scale)); font-weight: 600;
     }
     .practice-note {
-      margin-top: 10px; font-size: 11.5px; color: var(--muted); font-style: italic;
+      margin-top: 10px; font-size: 11.5px; color: var(--text); font-style: normal;
     }
 
     .timeline { position: relative; padding-left: 22px; border-left: 2px solid var(--gold); }
@@ -322,7 +325,7 @@
     #qr-close { margin-top: 16px; padding: 10px 26px; border-radius: 24px; background: var(--gold); color: #14233d; font-weight: 700; border: none; cursor: pointer; }
 
     /* Front + Back Digital Visiting Card Modal */
-    #vcard-modal { display: none; position: fixed; inset: 0; background: rgba(18,26,39,0.88); backdrop-filter: blur(4px); z-index: 9600; align-items: center; justify-content: center; padding: 14px; overflow-y: auto; }
+    #vcard-modal { display: none; position: fixed; inset: 0; background: rgba(18,26,39,0.88); backdrop-filter: none; z-index: 9600; align-items: center; justify-content: center; padding: 14px; overflow-y: auto; }
     .vcard-sheet { width: 100%; max-width: 440px; background: var(--card); border: 1px solid var(--gold); border-radius: 16px; padding: 16px; margin: auto; }
     .vc-side-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--gold); font-weight: 700; margin: 4px 0 6px; text-align: center; }
     .visiting-card-preview {
@@ -369,22 +372,23 @@
       font-size: 18px; display: none; align-items: center; justify-content: center; cursor: pointer; z-index: 820;
     }
 
-    .sticky-bar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--card); border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 10px 12px; z-index: 800; box-shadow: 0 -4px 18px rgba(0,0,0,0.08); transition: transform 0.25s ease; }
+    .sticky-bar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--card); border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px)); z-index: 800; box-shadow: 0 -4px 18px rgba(0,0,0,0.08); transition: transform 0.25s ease; }
     .sticky-bar.hidden { transform: translateY(105%); }
     .sticky-bar a { text-decoration: none; color: var(--text); font-size: 12px; font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 2px; }
 
-    #bci-modal { position: fixed; inset: 0; background: rgba(18,26,39,0.82); backdrop-filter: blur(4px); z-index: 9500; display: none; align-items: center; justify-content: center; padding: 20px; }
+    #bci-modal { position: fixed; inset: 0; background: rgba(18,26,39,0.82); backdrop-filter: none; z-index: 9500; display: none; align-items: center; justify-content: center; padding: 20px; }
     .modal-card { background: var(--card); color: var(--text); max-width: 480px; width: 100%; border-radius: 16px; padding: 22px 18px; border: 1px solid var(--gold); }
     .modal-card h3 { font-family: 'Playfair Display', serif; font-size: 19px; margin-bottom: 10px; }
     .modal-card p { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
     .modal-btn { width: 100%; padding: 12px; background: #14233d; color: #fff; border: 1px solid var(--gold); border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; }
 
+    .modal-lock { overflow: hidden !important; }
     @media print {
       body { background: #fff; padding: 0; color: #000; }
       #splash, #bci-modal, #qr-modal, #photo-zoom-modal, #offline-banner, #court-notice-banner, #busy-toast, #progress-bar, .top-controls, .sticky-bar, #top-btn, #apk-box, .qr-section, .buttons, .tools-hide-print, .vc-actions, #vc-status, #vc-preview-wrap { display: none !important; }
       .container { box-shadow: none; border: 1px solid #cbd5e1; max-width: 100%; border-radius: 0; }
       .header { background: #14233d !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 22px 16px; }
-      details.sec-acc { border: 1px solid #cbd5e1; }
+      details.sec-acc { border: 1px solid #cbd5e1; break-inside: avoid; page-break-inside: avoid; }
     }
   </style>
 </head>
@@ -856,12 +860,14 @@
       function openZoom() {
         if (!zoomModal || zoomOpenState) return;
         zoomModal.classList.add('open');
+        document.body.classList.add('modal-lock');
         zoomOpenState = true;
         try { history.pushState({ photoZoom: true }, ''); } catch (e) {}
       }
       function closeZoom(fromPop) {
         if (!zoomModal || !zoomOpenState) return;
         zoomModal.classList.remove('open');
+        document.body.classList.remove('modal-lock');
         zoomOpenState = false;
         if (!fromPop && history.state && history.state.photoZoom) {
           try { history.back(); } catch (e) {}
@@ -1003,9 +1009,11 @@
         if (vcStatus) vcStatus.textContent = '';
         if (vcPreviewWrap) vcPreviewWrap.style.display = 'none';
         vcardModal.style.display = 'flex';
+        document.body.classList.add('modal-lock');
       });
       if (vcClose && vcardModal) vcClose.addEventListener('click', function () {
         vcardModal.style.display = 'none';
+        document.body.classList.remove('modal-lock');
       });
 
       function roundRectPath(ctx, x, y, w, h, r) {
@@ -1195,10 +1203,12 @@
       var qrExpand = document.getElementById('qr-expand'), qrModal = document.getElementById('qr-modal'), qrClose = document.getElementById('qr-close');
       if (qrExpand && qrModal) qrExpand.addEventListener('click', async function () {
         qrModal.style.display = 'flex';
+        document.body.classList.add('modal-lock');
         try { if ('wakeLock' in navigator) wakeLock = await navigator.wakeLock.request('screen'); } catch (e) {}
       });
       if (qrClose && qrModal) qrClose.addEventListener('click', function () {
         qrModal.style.display = 'none';
+        document.body.classList.remove('modal-lock');
         try { if (wakeLock) { wakeLock.release(); wakeLock = null; } } catch (e) {}
       });
 
@@ -1215,14 +1225,21 @@
       if (topBtn) topBtn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
 
       var offB = document.getElementById('offline-banner');
-      function updOn() { if (offB) offB.style.display = navigator.onLine ? 'none' : 'block'; }
+      function updOn() {
+        if (!offB) return;
+        offB.style.display = navigator.onLine ? 'none' : 'block';
+        if (!navigator.onLine && qrImgEl && !qrImgEl.complete) {
+          qrImgEl.style.display = 'none';
+          if (qrFallback) qrFallback.style.display = 'flex';
+        }
+      }
       window.addEventListener('online', updOn); window.addEventListener('offline', updOn); updOn();
 
       /* === 7. OFFLINE CACHE (LIGHTWEIGHT SERVICE WORKER IF SUPPORTED) === */
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
         try {
           var swCode = [
-            "var C='mohib-profile-v1';",
+            "var C='mohib-profile-v2';",
             "self.addEventListener('install',function(e){e.waitUntil(caches.open(C).then(function(c){return c.addAll(['./','profile.jpg']).catch(function(){});}));self.skipWaiting();});",
             "self.addEventListener('fetch',function(e){if(e.request.method!=='GET')return;e.respondWith(caches.match(e.request).then(function(r){return r||fetch(e.request).then(function(res){if(res&&res.status===200&&res.type==='basic'){var cp=res.clone();caches.open(C).then(function(c){c.put(e.request,cp);});}return res;}).catch(function(){return caches.match('./');});}));});"
           ].join('');

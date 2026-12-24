@@ -626,7 +626,6 @@
             <a id="ig-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-ig">Instagram</a>
             <a id="email-link" href="#" class="btn btn-email">&#9993; <span id="email-text"></span></a>
             <button id="pdf-btn" type="button" class="btn btn-pdf">&#128199; <span data-en="Visiting Card" data-hi="विजिटिंग कार्ड">Visiting Card</span></button>
-            <button id="print-btn" type="button" class="btn btn-print">&#128424; <span data-en="Print / PDF" data-hi="प्रिंट / PDF">Print / PDF</span></button>
             <button id="share-btn" type="button" class="btn btn-share">&#128228; <span data-en="Share Profile" data-hi="प्रोफ़ाइल शेयर करें">Share Profile</span></button>
           </div>
         </div>
@@ -1004,12 +1003,6 @@
         var msg = (currentLang === 'hi' ? greetHi : greetEn) + " " + APP_CONFIG.name + ",\nCallback Request:\nName: " + n + "\nPhone: " + p + "\nPreferred Time: " + t;
         window.open("https://wa.me/" + APP_CONFIG.phoneDigits + "?text=" + encodeURIComponent(msg), "_blank", "noopener,noreferrer");
         clearCallbackForm();
-      });
-
-      /* === 6. PRINT / SAVE AS PDF MODE === */
-      var printBtn = document.getElementById('print-btn');
-      if (printBtn) printBtn.addEventListener('click', function () {
-        window.print();
       });
 
       /* === 4. QR CODE DOWNLOAD / SHARE === */
@@ -1414,7 +1407,7 @@
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
         try {
           var swCode = [
-            "var C='mohib-profile-v14';",
+            "var C='mohib-profile-v15';",
             "self.addEventListener('install',function(e){e.waitUntil(caches.open(C).then(function(c){return c.addAll(['./','profile.jpg']).catch(function(){});}));self.skipWaiting();});",
             "self.addEventListener('fetch',function(e){if(e.request.method!=='GET')return;e.respondWith(caches.match(e.request).then(function(r){return r||fetch(e.request).then(function(res){if(res&&res.status===200&&res.type==='basic'){var cp=res.clone();caches.open(C).then(function(c){c.put(e.request,cp);});}return res;}).catch(function(){return caches.match('./');});}));});"
           ].join('');

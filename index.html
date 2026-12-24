@@ -612,9 +612,6 @@
             <div class="practice-item" data-en="Bail &amp; Criminal Matters" data-hi="ज़मानत एवं आपराधिक मामले">Bail &amp; Criminal Matters</div>
             <div class="practice-item" data-en="Notices &amp; Documentation" data-hi="लीगल नोटिस एवं दस्तावेज़">Notices &amp; Documentation</div>
           </div>
-          <div class="practice-note" data-en="Listed purely for informational clarity under BCI Rule 36; no solicitation or assurance of outcome." data-hi="यह सूची BCI नियम 36 के अंतर्गत केवल जानकारी के लिए है।">
-            Listed purely for informational clarity under BCI Rule 36; no solicitation or assurance of outcome.
-          </div>
         </div>
       </details>
 
@@ -1442,7 +1439,7 @@
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
         try {
           var swCode = [
-            "var C='mohib-profile-v10';",
+            "var C='mohib-profile-v11';",
             "self.addEventListener('install',function(e){e.waitUntil(caches.open(C).then(function(c){return c.addAll(['./','profile.jpg']).catch(function(){});}));self.skipWaiting();});",
             "self.addEventListener('fetch',function(e){if(e.request.method!=='GET')return;e.respondWith(caches.match(e.request).then(function(r){return r||fetch(e.request).then(function(res){if(res&&res.status===200&&res.type==='basic'){var cp=res.clone();caches.open(C).then(function(c){c.put(e.request,cp);});}return res;}).catch(function(){return caches.match('./');});}));});"
           ].join('');

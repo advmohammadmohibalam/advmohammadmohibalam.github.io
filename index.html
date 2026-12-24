@@ -1013,28 +1013,47 @@
         window.print();
       });
 
-      /* === 5. CLEAN vCARD (.vcf) === */
+      /* === 5. DIRECT CONTACT SAVE ON WEB (NO DOWNLOAD) === */
       var vcardBtn = document.getElementById('vcard-btn');
       if (vcardBtn) vcardBtn.addEventListener('click', function () {
-        var v = [
-          "BEGIN:VCARD",
-          "VERSION:3.0",
-          "N:Alam;Mohammad Mohib;;;Adv.",
-          "FN:" + APP_CONFIG.nameFull,
-          "ORG:" + APP_CONFIG.courtEn,
-          "TITLE:BA. LL.B. Advocate (" + APP_CONFIG.enrolment + ")",
-          "TEL;TYPE=CELL:+" + APP_CONFIG.phoneDigits,
-          "EMAIL;TYPE=WORK:" + APP_CONFIG.email,
-          "URL:" + APP_CONFIG.websiteUrl,
-          "END:VCARD"
-        ].join("\r\n");
-        var dataUri = "data:text/vcard;charset=utf-8," + encodeURIComponent(v);
-        var a = document.createElement('a');
-        a.href = dataUri;
-        a.download = "Adv_Mohammad_Mohib_Alam.vcf";
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
+        var summaryText = APP_CONFIG.nameFull + ' | +' + APP_CONFIG.phoneDigits + ' | ' + APP_CONFIG.email;
+
+        try {
+          if (window.AndroidBridge && typeof window.AndroidBridge.saveContact === 'function') {
+            window.AndroidBridge.saveContact(
+              APP_CONFIG.nameFull,
+              '+' + APP_CONFIG.phoneDigits,
+              APP_CONFIG.email,
+              APP_CONFIG.websiteUrl
+            );
+            return;
+          }
+        } catch (err) {}
+
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(summaryText).catch(function () {});
+          }
+        } catch (err) {}
+
+        if (/Android/i.test(navigator.userAgent || '')) {
+          showToast(currentLang === 'hi' ? 'विवरण कॉपी हो गया — डायलर खुल रहा है।' : 'Copied — opening dialer.');
+          window.location.href = 'tel:+' + APP_CONFIG.phoneDigits;
+          return;
+        }
+
+        if (navigator.share) {
+          navigator.share({
+            title: APP_CONFIG.nameFull,
+            text: APP_CONFIG.nameFull + '\n+' + APP_CONFIG.phoneDigits + '\n' + APP_CONFIG.email,
+            url: APP_CONFIG.websiteUrl
+          }).catch(function () {
+            window.location.href = 'tel:+' + APP_CONFIG.phoneDigits;
+          });
+          return;
+        }
+
+        showToast(currentLang === 'hi' ? 'विवरण कॉपी हो गया।' : 'Contact details copied.');
       });
 
       /* === 4. QR CODE DOWNLOAD / SHARE === */
@@ -1439,7 +1458,7 @@
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
         try {
           var swCode = [
-            "var C='mohib-profile-v11';",
+            "var C='mohib-profile-v13';",
             "self.addEventListener('install',function(e){e.waitUntil(caches.open(C).then(function(c){return c.addAll(['./','profile.jpg']).catch(function(){});}));self.skipWaiting();});",
             "self.addEventListener('fetch',function(e){if(e.request.method!=='GET')return;e.respondWith(caches.match(e.request).then(function(r){return r||fetch(e.request).then(function(res){if(res&&res.status===200&&res.type==='basic'){var cp=res.clone();caches.open(C).then(function(c){c.put(e.request,cp);});}return res;}).catch(function(){return caches.match('./');});}));});"
           ].join('');

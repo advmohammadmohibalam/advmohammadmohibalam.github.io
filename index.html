@@ -510,33 +510,6 @@
     </div>
   </div>
 
-
-      <div class="vc-side-label" data-en="Back Side • Scan QR Code" data-hi="पीछे का हिस्सा • QR स्कैन करें">Back Side &bull; Scan QR Code</div>
-      <div class="visiting-card-preview vc-back">
-        <div class="vc-qr-box">
-          <img id="vc-qr-img" crossorigin="anonymous" alt="Website QR">
-        </div>
-        <div class="vc-back-title" data-en="Scan to View Website" data-hi="वेबसाइट देखने के लिए स्कैन करें">Scan to View Website</div>
-        <div class="vc-back-url" id="vc-back-url-text"></div>
-      </div>
-
-            <div class="card-aspect-toggle">
-        <button id="vc-lang-toggle" type="button" class="active">Card: EN / HI</button>
-        <button id="vc-aspect-toggle" type="button">Layout: Stacked</button>
-      </div>
-      <div class="vc-actions">
-        <button id="vc-download" type="button" class="btn btn-vcard" data-en="⬇ Save Image (Gallery)" data-hi="⬇ इमेज सेव करें (गैलरी)">&#11015; Save Image (Gallery)</button>
-                <button id="vc-share-img" type="button" class="btn btn-share" data-en="📤 Share Card" data-hi="📤 कार्ड शेयर करें">&#128228; Share Card</button>
-        <button id="vc-qr-only" type="button" class="btn btn-share" data-en="🔳 QR Only" data-hi="🔳 सिर्फ़ QR">&#9635; QR Only</button>
-        <button id="vc-close" type="button" class="btn btn-email" data-en="Close" data-hi="बंद करें">Close</button>
-      </div>
-      <div id="vc-status" role="status" aria-live="polite"></div>
-      <div id="vc-preview-wrap">
-        <img id="vc-generated-img" alt="Visiting Card Preview">
-      </div>
-    </div>
-  </div>
-
   <div id="bci-modal" role="dialog" aria-modal="true" aria-label="BCI Rule 36 Disclaimer">
     <div class="modal-card">
       <h3 data-en="Disclaimer (BCI Rule 36)" data-hi="अस्वीकरण (BCI नियम 36)">Disclaimer (BCI Rule 36)</h3>
@@ -1360,7 +1333,7 @@
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
         try {
           var swCode = [
-            "var C='mohib-profile-v16';",
+            "var C='mohib-profile-v17';",
             "self.addEventListener('install',function(e){e.waitUntil(caches.open(C).then(function(c){return c.addAll(['./','profile.jpg']).catch(function(){});}));self.skipWaiting();});",
             "self.addEventListener('fetch',function(e){if(e.request.method!=='GET')return;e.respondWith(caches.match(e.request).then(function(r){return r||fetch(e.request).then(function(res){if(res&&res.status===200&&res.type==='basic'){var cp=res.clone();caches.open(C).then(function(c){c.put(e.request,cp);});}return res;}).catch(function(){return caches.match('./');});}));});"
           ].join('');

@@ -598,7 +598,6 @@
           <p class="about-text" data-en="Advocate enrolled with the Bar Council of Uttar Pradesh (Enrolment No: UP44367/26), practicing at the District &amp; Sessions Court, Varanasi. This profile is maintained purely for informational purposes in accordance with the rules of the Bar Council of India." data-hi="बार काउंसिल ऑफ उत्तर प्रदेश में पंजीकृत अधिवक्ता (एनरोलमेंट नं: UP44367/26), ज़िला एवं सत्र न्यायालय, वाराणसी में कार्यरत। यह प्रोफ़ाइल बार काउंसिल ऑफ इंडिया के नियमों के अनुसार केवल जानकारी के उद्देश्य से बनाई गई है।">
             Advocate enrolled with the Bar Council of Uttar Pradesh (Enrolment No: UP44367/26), practicing at the District &amp; Sessions Court, Varanasi. This profile is maintained purely for informational purposes in accordance with the rules of the Bar Council of India.
           </p>
-          <div class="verify-note" data-en="Informational note: Enrolment details may be verified through official Bar Council records." data-hi="जानकारी हेतु: एनरोलमेंट विवरण आधिकारिक बार काउंसिल रिकॉर्ड से सत्यापित किए जा सकते हैं।">Informational note: Enrolment details may be verified through official Bar Council records.</div>
         </div>
       </details>
 
@@ -723,8 +722,8 @@
     </div>
 
     <div class="footer">
-      <div data-en="&copy; 2026 Adv. Mohammad Mohib Alam &bull; Strictly Informational (BCI Rule 36)" data-hi="&copy; 2026 एडवोकेट मोहम्मद मोहिब आलम &bull; केवल जानकारी हेतु (BCI नियम 36)">
-        &copy; 2026 Adv. Mohammad Mohib Alam &bull; Strictly Informational (BCI Rule 36)
+      <div data-en="&copy; 2026 Adv. Mohammad Mohib Alam" data-hi="&copy; 2026 एडवोकेट मोहम्मद मोहिब आलम">
+        &copy; 2026 Adv. Mohammad Mohib Alam
       </div>
     </div>
   </div>
@@ -907,10 +906,17 @@
       }
 
       var modal = document.getElementById('bci-modal'), agreeBtn = document.getElementById('bci-agree');
-      if (modal && !localStorage.getItem('bci_agreed_v1')) modal.style.display = 'flex';
+      var todayKey = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+      var bciShownDay = '';
+      try { bciShownDay = localStorage.getItem('bci_shown_day') || ''; } catch (e) {}
+      if (modal && bciShownDay !== todayKey) {
+        modal.style.display = 'flex';
+        document.body.classList.add('modal-lock');
+      }
       if (agreeBtn) agreeBtn.addEventListener('click', function () {
-        localStorage.setItem('bci_agreed_v1', '1');
-        modal.style.display = 'none';
+        try { localStorage.setItem('bci_shown_day', todayKey); } catch (e) {}
+        if (modal) modal.style.display = 'none';
+        document.body.classList.remove('modal-lock');
       });
 
       /* === 9. HINDI / ENGLISH CONSISTENCY === */
@@ -1436,7 +1442,7 @@
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
         try {
           var swCode = [
-            "var C='mohib-profile-v9';",
+            "var C='mohib-profile-v10';",
             "self.addEventListener('install',function(e){e.waitUntil(caches.open(C).then(function(c){return c.addAll(['./','profile.jpg']).catch(function(){});}));self.skipWaiting();});",
             "self.addEventListener('fetch',function(e){if(e.request.method!=='GET')return;e.respondWith(caches.match(e.request).then(function(r){return r||fetch(e.request).then(function(res){if(res&&res.status===200&&res.type==='basic'){var cp=res.clone();caches.open(C).then(function(c){c.put(e.request,cp);});}return res;}).catch(function(){return caches.match('./');});}));});"
           ].join('');

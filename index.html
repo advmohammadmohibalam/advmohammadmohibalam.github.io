@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; img-src 'self' data: blob: https://api.qrserver.com https://advmohammadmohibalam.github.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self' https://api.qrserver.com;">
   <meta name="theme-color" content="#14233d" id="meta-theme-color">
-  <title>Adv. Mohammad Mohib Alam</title>
+  <title id="page-title">Adv. Mohammad Mohib Alam</title>
 
   <link rel="icon" type="image/png" href="profile.jpg">
   <meta name="description" content="Adv. Mohammad Mohib Alam | District & Sessions Court, Varanasi. Enrolment No: UP44367/26. Strictly informational profile compliant with BCI Rule 36.">
@@ -29,10 +30,15 @@
       try {
         localStorage.removeItem('lite_mode');
         localStorage.removeItem('hc_mode');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
         var t = localStorage.getItem('theme');
-        if (t === 'dark') document.documentElement.classList.add('boot-dark');
+        if (t === 'dark' || (!t && prefersDark)) {
+          document.documentElement.classList.add('boot-dark');
+        }
         var fs = localStorage.getItem('font_scale');
         if (fs) document.documentElement.style.setProperty('--font-scale', fs);
+        var lang = localStorage.getItem('site_lang') || 'en';
+        document.documentElement.lang = lang;
       } catch (e) {}
     })();
   </script>
@@ -43,7 +49,7 @@
       --bg: #eef1f5;
       --card: #f8f9fb;
       --text: #1e293b;
-      --muted: #5b687c;
+      --muted: #526073;
       --border: #d8dee8;
       --navy: #14233d;
       --gold: #c9a227;
@@ -57,7 +63,7 @@
       --bg: #121a27;
       --card: #1a2538;
       --text: #e6edf7;
-      --muted: #9fb0c8;
+      --muted: #a9b9cf;
       --border: #2b3b55;
       --navy: #14233d;
       --surface: #223047;
@@ -77,6 +83,7 @@
       touch-action: manipulation;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
     #progress-bar {
       position: fixed; top: 0; left: 0; height: 3px; width: 0%;
@@ -92,13 +99,22 @@
       cursor: pointer;
     }
     #splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
-    #splash img {
+    .splash-avatar {
       width: 96px; height: 96px; border-radius: 50%; border: 2px solid var(--gold);
-      object-fit: cover; object-position: center top;
       background: #000000; box-shadow: 0 0 28px rgba(201, 162, 39, 0.35); margin-bottom: 12px;
+      overflow: hidden; display: flex; align-items: center; justify-content: center;
+      color: #f3d266; font-size: 36px; font-family: 'Playfair Display', serif;
     }
+    .splash-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
     #splash h2 { font-family: 'Playfair Display', serif; font-size: 20px; letter-spacing: 0.4px; }
-    #splash small { margin-top: 6px; font-size: 11.5px; color: #cbd5e1; opacity: 0.8; }
+    #splash small { margin-top: 6px; font-size: 11.5px; color: #cbd5e1; opacity: 0.85; }
+
+    #court-notice-banner {
+      display: none; max-width: 680px; margin: 0 auto 12px;
+      background: #92400e; color: #fef3c7; text-align: center;
+      padding: 10px 14px; border-radius: 10px; font-size: 13px; font-weight: 600;
+      border: 1px solid var(--gold);
+    }
 
     #offline-banner {
       display: none; position: sticky; top: 8px; z-index: 900; max-width: 680px; margin: 0 auto 12px;
@@ -141,7 +157,7 @@
     .ctrl-group { display: flex; align-items: center; gap: 4px; }
     .ctrl-btn {
       background: rgba(255, 255, 255, 0.14); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.24);
-      padding: 5px 9px; border-radius: 18px; font-size: 11px; font-weight: 700; cursor: pointer; backdrop-filter: blur(4px);
+      padding: 5px 10px; border-radius: 18px; font-size: 11px; font-weight: 700; cursor: pointer; backdrop-filter: blur(4px);
     }
 
     .first-glance {
@@ -155,7 +171,12 @@
     #greeting-msg { font-size: 12.5px; color: #f3d266; font-weight: 600; }
     .date-pill { font-size: 11px; color: #e2e8f0; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255,255,255,0.18); padding: 2px 9px; border-radius: 20px; }
 
-    .logo-wrap { width: 108px; height: 108px; margin: 0 auto 12px; border-radius: 50%; background: #000; border: 3px solid var(--gold); box-shadow: 0 0 22px rgba(201,162,39,0.35); overflow: hidden; cursor: zoom-in; }
+    .logo-wrap {
+      width: 108px; height: 108px; margin: 0 auto 12px; border-radius: 50%;
+      background: #000; border: 3px solid var(--gold); box-shadow: 0 0 22px rgba(201,162,39,0.35);
+      overflow: hidden; cursor: zoom-in; display: flex; align-items: center; justify-content: center;
+      color: #f3d266; font-size: 40px; font-family: 'Playfair Display', serif;
+    }
     .logo { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
     .header h1 { font-family: 'Playfair Display', serif; font-size: clamp(19px, 5.2vw, 27px); font-weight: 700; white-space: nowrap; margin-bottom: 4px; }
     .header .subtitle { font-size: calc(14px * var(--font-scale)); color: #cbd5e1; margin-bottom: 10px; }
@@ -184,9 +205,12 @@
       overflow: hidden; border: 3px solid var(--gold); background: #000000;
       box-shadow: 0 18px 50px rgba(0, 0, 0, 0.65);
       transform: scale(0.86); opacity: 0; transition: transform 0.22s ease, opacity 0.22s ease;
+      display: flex; align-items: center; justify-content: center; color: #f3d266; font-size: 72px;
+      touch-action: pinch-zoom;
     }
     #photo-zoom-modal.open .zoom-frame { transform: scale(1); opacity: 1; }
     .zoom-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+    .zoom-hint { margin-top: 14px; font-size: 12px; color: #cbd5e1; opacity: 0.9; text-align: center; }
 
     .thought-strip {
       background: var(--surface); border-bottom: 1px solid var(--border);
@@ -250,7 +274,7 @@
     .btn-fb { background: #1877F2; color: #fff; }
     .btn-ig { background: #C13584; color: #fff; }
     .btn-email { background: #14233d; color: #fff; border: 1px solid rgba(255,255,255,0.12); }
-    .btn-share, .btn-pdf, .btn-clear { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .btn-share, .btn-pdf, .btn-clear, .btn-print { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
     .btn-vcard { background: var(--gold); color: #14233d; }
 
     .tool-box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
@@ -261,6 +285,7 @@
     }
     .row-2 { display: flex; gap: 8px; }
     .row-2 > * { flex: 1; }
+    .cb-note { margin-top: 8px; font-size: 11.5px; color: var(--muted); text-align: center; }
 
     .helpline-strip { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
     .hl-item {
@@ -283,14 +308,16 @@
     }
 
     .qr-section { display: none; }
-    .qr-static-wrap { display: inline-block; padding: 12px; background: #f8f9fb; border: 2px solid var(--gold); border-radius: 14px; margin-top: 6px; pointer-events: none; user-select: none; }
+    .qr-static-wrap { display: inline-block; padding: 12px; background: #f8f9fb; border: 2px solid var(--gold); border-radius: 14px; margin-top: 6px; }
     .qr-static-wrap img { display: block; border-radius: 6px; }
+    .qr-fallback { display: none; width: 160px; height: 160px; align-items: center; justify-content: center; font-size: 12px; color: #14233d; padding: 8px; text-align: center; }
     .qr-url { margin-top: 8px; font-size: 12px; color: var(--muted); font-weight: 600; }
     .qr-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-    .qr-expand-btn { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .qr-expand-btn { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 7px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    #qr-status { font-size: 11.5px; color: var(--muted); margin-top: 8px; min-height: 16px; }
 
     #qr-modal { display: none; position: fixed; inset: 0; background: #14233d; z-index: 9700; flex-direction: column; align-items: center; justify-content: center; padding: 20px; color: #fff; text-align: center; }
-    #qr-modal .qr-big-wrap { background: #f8f9fb; padding: 16px; border-radius: 18px; border: 3px solid var(--gold); margin-bottom: 14px; pointer-events: none; }
+    #qr-modal .qr-big-wrap { background: #f8f9fb; padding: 16px; border-radius: 18px; border: 3px solid var(--gold); margin-bottom: 14px; }
     #qr-modal img { display: block; width: min(76vw, 280px); height: min(76vw, 280px); }
     #qr-close { margin-top: 16px; padding: 10px 26px; border-radius: 24px; background: var(--gold); color: #14233d; font-weight: 700; border: none; cursor: pointer; }
 
@@ -315,22 +342,15 @@
       border: 1.5px solid var(--gold); background: #000;
       overflow: hidden; flex-shrink: 0;
       display: flex; align-items: center; justify-content: center;
-      font-size: 22px; color: #f3d266;
+      font-size: 26px; color: #f3d266;
     }
     .vc-photo-box img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
     .vc-matters { font-size: 12.5px; font-weight: 600; color: #f8fafc; margin-bottom: 8px; }
     .vc-meta { font-size: 12px; color: #cbd5e1; line-height: 1.65; flex: 1; min-width: 0; }
-    .vc-back {
-      text-align: center;
-      padding: 16px 14px;
-    }
+    .vc-back { text-align: center; padding: 16px 14px; }
     .vc-qr-box {
-      display: inline-block;
-      background: #f8f9fb;
-      padding: 8px;
-      border-radius: 10px;
-      border: 2px solid var(--gold);
-      margin-bottom: 8px;
+      display: inline-block; background: #f8f9fb; padding: 8px;
+      border-radius: 10px; border: 2px solid var(--gold); margin-bottom: 8px;
     }
     .vc-qr-box img { display: block; width: 132px; height: 132px; }
     .vc-back-title { font-size: 12.5px; color: #f3d266; font-weight: 700; margin-bottom: 2px; }
@@ -361,7 +381,7 @@
 
     @media print {
       body { background: #fff; padding: 0; color: #000; }
-      #splash, #bci-modal, #qr-modal, #photo-zoom-modal, #offline-banner, #busy-toast, #progress-bar, .top-controls, .sticky-bar, #top-btn, #apk-box, .qr-section, .buttons, .tools-hide-print, .vc-actions, #vc-status, #vc-preview-wrap { display: none !important; }
+      #splash, #bci-modal, #qr-modal, #photo-zoom-modal, #offline-banner, #court-notice-banner, #busy-toast, #progress-bar, .top-controls, .sticky-bar, #top-btn, #apk-box, .qr-section, .buttons, .tools-hide-print, .vc-actions, #vc-status, #vc-preview-wrap { display: none !important; }
       .container { box-shadow: none; border: 1px solid #cbd5e1; max-width: 100%; border-radius: 0; }
       .header { background: #14233d !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 22px 16px; }
       details.sec-acc { border: 1px solid #cbd5e1; }
@@ -370,48 +390,51 @@
 </head>
 <body>
 
-  <div id="progress-bar"></div>
+  <div id="progress-bar" aria-hidden="true"></div>
 
-  <div id="splash" title="Tap to skip">
-    <img src="profile.jpg" alt="Adv. Mohammad Mohib Alam">
+  <div id="splash" title="Tap to skip" role="button" tabindex="0" aria-label="Skip intro screen">
+    <div class="splash-avatar">
+      <img src="profile.jpg" alt="Adv. Mohammad Mohib Alam" onerror="this.style.display='none';this.parentNode.textContent='⚖';">
+    </div>
     <h2>Adv. Mohammad Mohib Alam</h2>
-    <small id="splash-status">Opening...</small>
+    <small id="splash-status" data-en="Opening..." data-hi="खुल रहा है...">Opening...</small>
   </div>
 
   <div id="photo-zoom-modal" role="dialog" aria-modal="true" aria-label="Profile Photo Preview">
     <div class="zoom-topbar">
       <span class="zoom-title">Adv. Mohammad Mohib Alam</span>
-      <button id="zoom-close" type="button" class="zoom-close">Close</button>
+      <button id="zoom-close" type="button" class="zoom-close" data-en="Close" data-hi="बंद करें" aria-label="Close photo preview">Close</button>
     </div>
     <div class="zoom-frame">
-      <img src="profile.jpg" alt="Adv. Mohammad Mohib Alam Full View">
+      <img src="profile.jpg" alt="Adv. Mohammad Mohib Alam Full View" onerror="this.style.display='none';this.parentNode.textContent='⚖';">
     </div>
+    <div class="zoom-hint" data-en="Pinch to zoom • Tap outside or press Back to close" data-hi="ज़ूम करने के लिए पिंच करें • बंद करने के लिए बाहर टैप करें या बैक दबाएं">Pinch to zoom &bull; Tap outside or press Back to close</div>
   </div>
 
-  <div id="qr-modal">
-    <h3 style="font-family:'Playfair Display',serif;margin-bottom:14px;">Website QR</h3>
+  <div id="qr-modal" role="dialog" aria-modal="true" aria-label="Website QR Full Screen">
+    <h3 style="font-family:'Playfair Display',serif;margin-bottom:14px;" data-en="Website QR" data-hi="वेबसाइट QR">Website QR</h3>
     <div class="qr-big-wrap">
-      <img id="qr-big-img" src="https://api.qrserver.com/v1/create-qr-code/?size=280x280&data=https://advmohammadmohibalam.github.io" alt="QR">
+      <img id="qr-big-img" crossorigin="anonymous" alt="Website QR Code">
     </div>
-    <div style="font-size:13px;color:#cbd5e1;">advmohammadmohibalam.github.io</div>
-    <button id="qr-close" type="button">Close</button>
+    <div id="qr-modal-url" style="font-size:13px;color:#cbd5e1;"></div>
+    <button id="qr-close" type="button" data-en="Close" data-hi="बंद करें">Close</button>
   </div>
 
   <!-- Front + Back Digital Visiting Card Modal -->
   <div id="vcard-modal" role="dialog" aria-modal="true" aria-label="Digital Visiting Card">
     <div class="vcard-sheet">
-      <div class="vc-side-label">Front Side</div>
+      <div class="vc-side-label" data-en="Front Side" data-hi="आगे का हिस्सा">Front Side</div>
       <div class="visiting-card-preview">
         <div class="vc-top">
           <div class="vc-name">Advocate Mohammad Mohib Alam</div>
-          <div class="vc-deg">BA. LL.B. &bull; UP44367/26</div>
+          <div class="vc-deg" id="vc-deg-text">BA. LL.B. &bull; UP44367/26</div>
         </div>
         <div class="vc-mid-row">
           <div class="vc-meta">
             <div class="vc-matters">Civil / Criminal / Revenue Matters</div>
-            <div><strong>Phone:</strong> +91 94736 22144</div>
-            <div><strong>Email:</strong> advmohib1207@gmail.com</div>
-            <div><strong>Court:</strong> District &amp; Sessions Court, Varanasi</div>
+            <div><strong data-en="Phone:" data-hi="फ़ोन:">Phone:</strong> <span id="vc-phone-text"></span></div>
+            <div><strong data-en="Email:" data-hi="ईमेल:">Email:</strong> <span id="vc-email-text"></span></div>
+            <div><strong data-en="Court:" data-hi="न्यायालय:">Court:</strong> <span data-en="District &amp; Sessions Court, Varanasi" data-hi="ज़िला एवं सत्र न्यायालय, वाराणसी">District &amp; Sessions Court, Varanasi</span></div>
           </div>
           <div class="vc-photo-box">
             <img src="profile.jpg" alt="Adv. Mohammad Mohib Alam" onerror="this.style.display='none';this.parentNode.innerHTML='&#9878;';">
@@ -419,48 +442,49 @@
         </div>
       </div>
 
-      <div class="vc-side-label">Back Side &bull; Scan for Official Profile</div>
+      <div class="vc-side-label" data-en="Back Side • Scan QR Code" data-hi="पीछे का हिस्सा • QR स्कैन करें">Back Side &bull; Scan QR Code</div>
       <div class="visiting-card-preview vc-back">
         <div class="vc-qr-box">
-          <img id="vc-qr-img" crossorigin="anonymous" src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=https://advmohammadmohibalam.github.io" alt="Website QR">
+          <img id="vc-qr-img" crossorigin="anonymous" alt="Website QR">
         </div>
-        <div class="vc-back-title">Scan to View Official Website</div>
-        <div class="vc-back-url">advmohammadmohibalam.github.io</div>
+        <div class="vc-back-title" data-en="Scan to View Website" data-hi="वेबसाइट देखने के लिए स्कैन करें">Scan to View Website</div>
+        <div class="vc-back-url" id="vc-back-url-text"></div>
       </div>
 
       <div class="vc-actions">
-        <button id="vc-download" type="button" class="btn btn-vcard">&#11015; Save Image (Gallery)</button>
-        <button id="vc-close" type="button" class="btn btn-email">Close</button>
+        <button id="vc-download" type="button" class="btn btn-vcard" data-en="⬇ Save Image (Gallery)" data-hi="⬇ इमेज सेव करें (गैलरी)">&#11015; Save Image (Gallery)</button>
+        <button id="vc-close" type="button" class="btn btn-email" data-en="Close" data-hi="बंद करें">Close</button>
       </div>
-      <div id="vc-status"></div>
+      <div id="vc-status" role="status" aria-live="polite"></div>
       <div id="vc-preview-wrap">
         <img id="vc-generated-img" alt="Visiting Card Preview">
       </div>
     </div>
   </div>
 
-  <div id="bci-modal">
+  <div id="bci-modal" role="dialog" aria-modal="true" aria-label="BCI Rule 36 Disclaimer">
     <div class="modal-card">
-      <h3>Disclaimer (BCI Rule 36)</h3>
-      <p>As per the rules of the Bar Council of India, advocates are prohibited from soliciting work or advertising. This website is strictly for informational purposes only. By clicking "I Agree", you acknowledge that you are seeking information of your own accord.</p>
-      <button id="bci-agree" type="button" class="modal-btn">I Agree &amp; Continue</button>
+      <h3 data-en="Disclaimer (BCI Rule 36)" data-hi="अस्वीकरण (BCI नियम 36)">Disclaimer (BCI Rule 36)</h3>
+      <p data-en='As per the rules of the Bar Council of India, advocates are prohibited from soliciting work or advertising. This website is strictly for informational purposes only. By clicking "I Agree", you acknowledge that you are seeking information of your own accord.' data-hi='बार काउंसिल ऑफ इंडिया के नियमों के अनुसार, अधिवक्ताओं द्वारा कार्य या विज्ञापन की याचना करना वर्जित है। यह वेबसाइट केवल जानकारी के उद्देश्य से है। "मैं सहमत हूँ" पर क्लिक करके आप स्वीकार करते हैं कि आप स्वेच्छा से जानकारी देख रहे हैं।'>As per the rules of the Bar Council of India, advocates are prohibited from soliciting work or advertising. This website is strictly for informational purposes only. By clicking "I Agree", you acknowledge that you are seeking information of your own accord.</p>
+      <button id="bci-agree" type="button" class="modal-btn" data-en="I Agree &amp; Continue" data-hi="मैं सहमत हूँ और आगे बढ़ें">I Agree &amp; Continue</button>
     </div>
   </div>
 
-  <div id="offline-banner">You are offline &mdash; Call &amp; Profile details are still available.</div>
+  <div id="court-notice-banner" role="alert"></div>
+  <div id="offline-banner" role="status" data-en="You are offline — Call &amp; Profile details are still available." data-hi="आप ऑफ़लाइन हैं — कॉल और प्रोफ़ाइल जानकारी अभी भी उपलब्ध है।">You are offline &mdash; Call &amp; Profile details are still available.</div>
 
-  <div id="busy-toast">
-    <span>Busy in Court? Send a WhatsApp message instead.</span>
-    <a id="busy-wa" href="https://wa.me/919473622144" target="_blank" rel="noopener noreferrer">WhatsApp &rarr;</a>
+  <div id="busy-toast" role="status" aria-live="polite">
+    <span data-en="Busy in Court? Send a WhatsApp message instead." data-hi="कोर्ट में व्यस्त? इसके बजाय WhatsApp संदेश भेजें।">Busy in Court? Send a WhatsApp message instead.</span>
+    <a id="busy-wa" href="#" target="_blank" rel="noopener noreferrer">WhatsApp &rarr;</a>
   </div>
 
   <div id="top-controls" class="top-controls">
     <div class="ctrl-group">
-      <button id="lang-btn" type="button" class="ctrl-btn">&#127760; हिंदी</button>
+      <button id="lang-btn" type="button" class="ctrl-btn" aria-label="Switch language">&#127760; हिंदी</button>
     </div>
     <div class="ctrl-group">
-      <button id="font-dec" type="button" class="ctrl-btn">A-</button>
-      <button id="font-inc" type="button" class="ctrl-btn">A+</button>
+      <button id="font-dec" type="button" class="ctrl-btn" aria-label="Decrease text size">A-</button>
+      <button id="font-inc" type="button" class="ctrl-btn" aria-label="Increase text size">A+</button>
     </div>
   </div>
 
@@ -471,12 +495,12 @@
         <span id="date-pill" class="date-pill"></span>
       </div>
 
-      <div id="profile-zoom-trigger" class="logo-wrap" title="Tap to zoom photo">
-        <img src="profile.jpg" alt="Adv. Mohammad Mohib Alam" class="logo">
+      <div id="profile-zoom-trigger" class="logo-wrap" title="Tap to zoom photo" role="button" tabindex="0" aria-label="Zoom profile photo">
+        <img src="profile.jpg" alt="Adv. Mohammad Mohib Alam" class="logo" onerror="this.style.display='none';this.parentNode.textContent='⚖';">
       </div>
       <h1>Adv. Mohammad Mohib Alam</h1>
       <p class="subtitle" data-en="District &amp; Sessions Court, Varanasi" data-hi="ज़िला एवं सत्र न्यायालय, वाराणसी">District &amp; Sessions Court, Varanasi</p>
-      <span class="badge" data-en="Enrolment No: UP44367/26" data-hi="एनरोलमेंट नं: UP44367/26">Enrolment No: UP44367/26</span>
+      <span class="badge" id="enrolment-badge" data-en="Enrolment No: UP44367/26" data-hi="एनरोलमेंट नं: UP44367/26">Enrolment No: UP44367/26</span>
     </div>
 
     <div class="thought-strip">
@@ -515,14 +539,15 @@
         <summary data-en="Connect" data-hi="संपर्क करें">Connect</summary>
         <div class="sec-body">
           <div class="buttons">
-            <a id="call-btn" href="tel:+919473622144" class="btn btn-call">&#128222; <span data-en="Call Now" data-hi="कॉल करें">Call Now</span></a>
-            <a id="wa-btn" href="https://wa.me/919473622144" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">&#128172; WhatsApp</a>
-            <a href="https://www.linkedin.com/in/advmohammadmohibalam" target="_blank" rel="noopener noreferrer" class="btn btn-linkedin">LinkedIn</a>
-            <a href="https://www.facebook.com/share/154sGed44PA/" target="_blank" rel="noopener noreferrer" class="btn btn-fb">Facebook</a>
-            <a href="https://www.instagram.com/advmohammadmohibalam?gwpx=aDdwZmJqMzN6dDNv" target="_blank" rel="noopener noreferrer" class="btn btn-ig">Instagram</a>
-            <a href="mailto:advmohib1207@gmail.com?subject=Inquiry%20via%20Official%20Profile" class="btn btn-email">&#9993; advmohib1207@gmail.com</a>
+            <a id="call-btn" href="#" class="btn btn-call">&#128222; <span data-en="Call Now" data-hi="कॉल करें">Call Now</span></a>
+            <a id="wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">&#128172; WhatsApp</a>
+            <a id="linkedin-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-linkedin">LinkedIn</a>
+            <a id="fb-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-fb">Facebook</a>
+            <a id="ig-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-ig">Instagram</a>
+            <a id="email-link" href="#" class="btn btn-email">&#9993; <span id="email-text"></span></a>
             <button id="vcard-btn" type="button" class="btn btn-vcard">&#128100; <span data-en="Save Contact" data-hi="नंबर सेव करें">Save Contact</span></button>
             <button id="pdf-btn" type="button" class="btn btn-pdf">&#128199; <span data-en="Visiting Card" data-hi="विजिटिंग कार्ड">Visiting Card</span></button>
+            <button id="print-btn" type="button" class="btn btn-print">&#128424; <span data-en="Print / PDF" data-hi="प्रिंट / PDF">Print / PDF</span></button>
             <button id="share-btn" type="button" class="btn btn-share">&#128228; <span data-en="Share Profile" data-hi="प्रोफ़ाइल शेयर करें">Share Profile</span></button>
           </div>
         </div>
@@ -559,16 +584,20 @@
               </div>
               <div>
                 <label for="cb-phone" data-en="Phone" data-hi="फोन नंबर">Phone</label>
-                <input id="cb-phone" class="tool-input" type="tel" placeholder="10-digit number">
+                <input id="cb-phone" class="tool-input" type="tel" placeholder="10-digit number" inputmode="numeric">
               </div>
             </div>
             <label for="cb-time" data-en="Preferred Time" data-hi="संपर्क का समय">Preferred Time</label>
             <select id="cb-time" class="tool-select">
-              <option>Evening</option>
-              <option>Afternoon</option>
-              <option>Anytime Today</option>
+              <option value="Evening" data-en="Evening" data-hi="शाम">Evening</option>
+              <option value="Afternoon" data-en="Afternoon" data-hi="दोपहर">Afternoon</option>
+              <option value="Anytime Today" data-en="Anytime Today" data-hi="आज किसी भी समय">Anytime Today</option>
             </select>
-            <button id="cb-send" type="button" class="btn btn-call" style="width:100%;">&#128222; <span data-en="Send Callback Request" data-hi="कॉल-बैक अनुरोध भेजें">Send Callback Request</span></button>
+            <div class="buttons">
+              <button id="cb-send" type="button" class="btn btn-call">&#128222; <span data-en="Send Callback Request" data-hi="कॉल-बैक अनुरोध भेजें">Send Callback Request</span></button>
+              <button id="cb-clear" type="button" class="btn btn-clear" style="flex:0 0 auto;" aria-label="Clear callback form">&#128465; <span data-en="Clear" data-hi="साफ़ करें">Clear</span></button>
+            </div>
+            <div class="cb-note" data-en="Form clears automatically after sending for privacy." data-hi="गोपनीयता के लिए भेजने के बाद फ़ॉर्म अपने-आप साफ़ हो जाता है।">Form clears automatically after sending for privacy.</div>
           </div>
         </div>
       </details>
@@ -577,10 +606,10 @@
         <summary data-en="Emergency Helplines (India)" data-hi="आपातकालीन हेल्पलाइन (भारत)">Emergency Helplines (India)</summary>
         <div class="sec-body">
           <div class="helpline-strip">
-            <a href="tel:112" class="hl-item"><strong>112</strong><span>Police / Emergency</span></a>
-            <a href="tel:1090" class="hl-item"><strong>1090</strong><span>UP Women Power Line</span></a>
-            <a href="tel:1098" class="hl-item"><strong>1098</strong><span>Childline</span></a>
-            <a href="tel:1930" class="hl-item"><strong>1930</strong><span>Cyber Crime</span></a>
+            <a href="tel:112" class="hl-item"><strong>112</strong><span data-en="Police / Emergency" data-hi="पुलिस / आपातकालीन">Police / Emergency</span></a>
+            <a href="tel:1090" class="hl-item"><strong>1090</strong><span data-en="UP Women Power Line" data-hi="महिला पावर लाइन">UP Women Power Line</span></a>
+            <a href="tel:1098" class="hl-item"><strong>1098</strong><span data-en="Childline" data-hi="चाइल्डलाइन">Childline</span></a>
+            <a href="tel:1930" class="hl-item"><strong>1930</strong><span data-en="Cyber Crime" data-hi="साइबर क्राइम">Cyber Crime</span></a>
           </div>
         </div>
       </details>
@@ -588,19 +617,22 @@
       <div id="apk-box" class="apk-section">
         <h3 data-en="Official Android App" data-hi="आधिकारिक एंड्रॉइड ऐप">Official Android App</h3>
         <p data-en="Download the official Android app for quick access." data-hi="तुरंत एक्सेस के लिए आधिकारिक एंड्रॉइड ऐप डाउनलोड करें।">Download the official Android app for quick access.</p>
-        <a href="https://github.com/advmohammadmohibalam/advmohammadmohibalam.github.io/releases/download/v1.0/Adv-Md-Mohib-Alam.apk" download="Adv-Md-Mohib-Alam.apk" class="btn-apk">&#11015; <span data-en="Download Android App (APK)" data-hi="एंड्रॉइड ऐप डाउनलोड करें (APK)">Download Android App (APK)</span></a>
+        <a id="apk-link" href="#" download="Adv-Md-Mohib-Alam.apk" class="btn-apk">&#11015; <span data-en="Download Android App (APK)" data-hi="एंड्रॉइड ऐप डाउनलोड करें (APK)">Download Android App (APK)</span></a>
       </div>
 
-      <!-- App Mode QR: Website Only -->
+      <!-- App Mode QR: Website Only (With Download / Share) -->
       <div id="qr-box" class="qr-section">
         <h3 data-en="Scan Website QR" data-hi="वेबसाइट QR स्कैन करें">Scan Website QR</h3>
-        <div class="qr-static-wrap" aria-label="Website QR Code (Scan only)">
-          <img id="qr-img" src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https://advmohammadmohibalam.github.io" alt="Website QR Code" width="160" height="160">
+        <div class="qr-static-wrap" aria-label="Website QR Code">
+          <img id="qr-img" crossorigin="anonymous" alt="Website QR Code" width="160" height="160">
+          <div id="qr-fallback" class="qr-fallback" data-en="QR unavailable offline. Visit:" data-hi="ऑफ़लाइन होने से QR उपलब्ध नहीं। पता:">QR unavailable offline.</div>
         </div>
-        <div class="qr-url">advmohammadmohibalam.github.io</div>
+        <div class="qr-url" id="qr-url-text"></div>
         <div class="qr-actions">
-          <button id="qr-expand" type="button" class="qr-expand-btn">&#128269; Full Screen QR</button>
+          <button id="qr-expand" type="button" class="qr-expand-btn" data-en="🔍 Full Screen QR" data-hi="🔍 फुल स्क्रीन QR">&#128269; Full Screen QR</button>
+          <button id="qr-share" type="button" class="qr-expand-btn" data-en="📤 Share / Save QR" data-hi="📤 QR शेयर / सेव करें">&#128228; Share / Save QR</button>
         </div>
+        <div id="qr-status" role="status" aria-live="polite"></div>
       </div>
     </div>
 
@@ -615,12 +647,72 @@
   <button id="top-btn" type="button" aria-label="Back to top">&uarr;</button>
 
   <nav id="sticky-bar" class="sticky-bar" aria-label="Quick Actions">
-    <a href="tel:+919473622144"><span>&#128222;</span><span data-en="Call" data-hi="कॉल">Call</span></a>
-    <a id="wa-sticky" href="https://wa.me/919473622144" target="_blank" rel="noopener noreferrer"><span>&#128172;</span><span>WhatsApp</span></a>
+    <a id="call-sticky" href="#"><span>&#128222;</span><span data-en="Call" data-hi="कॉल">Call</span></a>
+    <a id="wa-sticky" href="#" target="_blank" rel="noopener noreferrer"><span>&#128172;</span><span>WhatsApp</span></a>
   </nav>
 
   <script>
     (function () {
+      /* === 20. SINGLE SOURCE OF TRUTH FOR LINKS & CONFIG === */
+      var APP_CONFIG = {
+        name: "Adv. Mohammad Mohib Alam",
+        nameFull: "Advocate Mohammad Mohib Alam",
+        enrolment: "UP44367/26",
+        courtEn: "District & Sessions Court, Varanasi",
+        courtHi: "ज़िला एवं सत्र न्यायालय, वाराणसी",
+        phoneDigits: "919473622144",
+        phoneDisplay: "+91 94736 22144",
+        email: "advmohib1207@gmail.com",
+        websiteUrl: "https://advmohammadmohibalam.github.io",
+        websiteLabel: "advmohammadmohibalam.github.io",
+        linkedin: "https://www.linkedin.com/in/advmohammadmohibalam",
+        facebook: "https://www.facebook.com/share/154sGed44PA/",
+        instagram: "https://www.instagram.com/advmohammadmohibalam?gwpx=aDdwZmJqMzN6dDNv",
+        apkUrl: "https://github.com/advmohammadmohibalam/advmohammadmohibalam.github.io/releases/download/v1.0/Adv-Md-Mohib-Alam.apk",
+        photoPath: "profile.jpg",
+        qrApi: "https://api.qrserver.com/v1/create-qr-code/",
+        /* === 13. COURT HOLIDAY / NOTICE TOGGLE (default OFF) === */
+        SHOW_COURT_NOTICE: false,
+        NOTICE_EN: "Notice: Court is closed today.",
+        NOTICE_HI: "सूचना: आज न्यायालय बंद है।"
+      };
+
+      var qr160 = APP_CONFIG.qrApi + "?size=160x160&data=" + encodeURIComponent(APP_CONFIG.websiteUrl);
+      var qr280 = APP_CONFIG.qrApi + "?size=280x280&data=" + encodeURIComponent(APP_CONFIG.websiteUrl);
+
+      function setHref(id, url) { var el = document.getElementById(id); if (el) el.href = url; }
+      function setText(id, txt) { var el = document.getElementById(id); if (el) el.textContent = txt; }
+
+      setHref('call-btn', 'tel:+' + APP_CONFIG.phoneDigits);
+      setHref('call-sticky', 'tel:+' + APP_CONFIG.phoneDigits);
+      setHref('linkedin-link', APP_CONFIG.linkedin);
+      setHref('fb-link', APP_CONFIG.facebook);
+      setHref('ig-link', APP_CONFIG.instagram);
+      setHref('email-link', 'mailto:' + APP_CONFIG.email);
+      setHref('apk-link', APP_CONFIG.apkUrl);
+
+      setText('email-text', APP_CONFIG.email);
+      setText('vc-phone-text', APP_CONFIG.phoneDisplay);
+      setText('vc-email-text', APP_CONFIG.email);
+      setText('vc-back-url-text', APP_CONFIG.websiteLabel);
+      setText('qr-url-text', APP_CONFIG.websiteLabel);
+      setText('qr-modal-url', APP_CONFIG.websiteLabel);
+
+      var qrImgEl = document.getElementById('qr-img');
+      var qrFallback = document.getElementById('qr-fallback');
+      if (qrImgEl) {
+        qrImgEl.onerror = function () {
+          qrImgEl.style.display = 'none';
+          if (qrFallback) qrFallback.style.display = 'flex';
+        };
+        qrImgEl.src = qr160;
+      }
+      var qrBigEl = document.getElementById('qr-big-img');
+      if (qrBigEl) qrBigEl.src = qr280;
+      var vcQrEl = document.getElementById('vc-qr-img');
+      if (vcQrEl) vcQrEl.src = qr280;
+
+      /* === 11. ZERO-FLASH SYSTEM THEME SYNC === */
       var root = document.documentElement;
       function syncThemeFromSystem() {
         var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -640,7 +732,10 @@
 
       var splash = document.getElementById('splash');
       function hideSplash() { if (splash) splash.classList.add('hide'); }
-      if (splash) splash.addEventListener('click', hideSplash);
+      if (splash) {
+        splash.addEventListener('click', hideSplash);
+        splash.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') hideSplash(); });
+      }
       window.addEventListener('load', function () { setTimeout(hideSplash, 650); });
 
       var now = new Date();
@@ -649,8 +744,12 @@
       var greetHi = hour < 12 ? "सुप्रभात" : (hour < 17 ? "शुभ दोपहर" : "शुभ संध्या");
       var greetEl = document.getElementById('greeting-msg');
       var datePill = document.getElementById('date-pill');
-      if (datePill) {
-        try { datePill.textContent = now.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) {}
+
+      function updateDate(lang) {
+        if (!datePill) return;
+        try {
+          datePill.textContent = now.toLocaleDateString(lang === 'hi' ? 'hi-IN' : 'en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+        } catch (e) {}
       }
       function updateGreeting(lang) {
         if (greetEl) greetEl.textContent = lang === 'hi' ? greetHi : greetEn;
@@ -694,11 +793,20 @@
         thoughtEl.textContent = lang === 'hi' ? item.hi : item.en;
       }
 
-      var waMsg = encodeURIComponent(greetEn + " Adv. Mohammad Mohib Alam, mujhe ek legal matter ke baare mein baat karni hai.");
-      var waUrl = "https://wa.me/919473622144?text=" + waMsg;
-      ['wa-btn', 'wa-sticky', 'busy-wa'].forEach(function (id) {
-        var el = document.getElementById(id); if (el) el.href = waUrl;
-      });
+      /* === 13. COURT NOTICE BANNER === */
+      var noticeBanner = document.getElementById('court-notice-banner');
+      function updateNotice(lang) {
+        if (!noticeBanner) return;
+        if (APP_CONFIG.SHOW_COURT_NOTICE) {
+          noticeBanner.textContent = lang === 'hi' ? APP_CONFIG.NOTICE_HI : APP_CONFIG.NOTICE_EN;
+          noticeBanner.style.display = 'block';
+        } else {
+          noticeBanner.style.display = 'none';
+        }
+      }
+
+      var waUrl = "https://wa.me/" + APP_CONFIG.phoneDigits;
+      ['wa-btn', 'wa-sticky', 'busy-wa'].forEach(function (id) { setHref(id, waUrl); });
 
       var callBtn = document.getElementById('call-btn'), busyToast = document.getElementById('busy-toast');
       if (callBtn && busyToast) {
@@ -712,65 +820,117 @@
 
       var modal = document.getElementById('bci-modal'), agreeBtn = document.getElementById('bci-agree');
       if (modal && !localStorage.getItem('bci_agreed_v1')) modal.style.display = 'flex';
-      if (agreeBtn) agreeBtn.addEventListener('click', function () { localStorage.setItem('bci_agreed_v1', '1'); modal.style.display = 'none'; });
+      if (agreeBtn) agreeBtn.addEventListener('click', function () {
+        localStorage.setItem('bci_agreed_v1', '1');
+        modal.style.display = 'none';
+      });
 
+      /* === 9. HINDI / ENGLISH CONSISTENCY === */
       var langBtn = document.getElementById('lang-btn'), currentLang = localStorage.getItem('site_lang') || 'en';
       function applyLang(lang) {
-        currentLang = lang; localStorage.setItem('site_lang', lang);
+        currentLang = lang;
+        document.documentElement.lang = lang;
+        try { localStorage.setItem('site_lang', lang); } catch (e) {}
         if (langBtn) langBtn.innerHTML = lang === 'en' ? '&#127760; हिंदी' : '&#127760; EN';
-        document.querySelectorAll('[data-en]').forEach(function (el) { el.innerHTML = el.getAttribute('data-' + lang); });
+        document.title = lang === 'hi' ? "एडवोकेट मोहम्मद मोहिब आलम" : APP_CONFIG.name;
+        document.querySelectorAll('[data-en]').forEach(function (el) {
+          el.innerHTML = el.getAttribute('data-' + lang);
+        });
+        var cbName = document.getElementById('cb-name');
+        var cbPhone = document.getElementById('cb-phone');
+        if (cbName) cbName.placeholder = lang === 'hi' ? 'आपका नाम' : 'Your name';
+        if (cbPhone) cbPhone.placeholder = lang === 'hi' ? '10 अंकों का नंबर' : '10-digit number';
         updateGreeting(lang);
+        updateDate(lang);
         updateThought(lang);
+        updateNotice(lang);
       }
       applyLang(currentLang);
       if (langBtn) langBtn.addEventListener('click', function () { applyLang(currentLang === 'en' ? 'hi' : 'en'); });
 
-      // WhatsApp DP style full-screen photo zoom
+      /* === 12. WHATSAPP DP STYLE PHOTO ZOOM + BACK BUTTON SUPPORT === */
       var zoomTrigger = document.getElementById('profile-zoom-trigger');
       var zoomModal = document.getElementById('photo-zoom-modal');
       var zoomClose = document.getElementById('zoom-close');
-      function openZoom() { if (zoomModal) zoomModal.classList.add('open'); }
-      function closeZoom() { if (zoomModal) zoomModal.classList.remove('open'); }
-      if (zoomTrigger) zoomTrigger.addEventListener('click', openZoom);
-      if (zoomClose) zoomClose.addEventListener('click', function (e) { e.stopPropagation(); closeZoom(); });
-      if (zoomModal) zoomModal.addEventListener('click', function (e) { if (e.target === zoomModal) closeZoom(); });
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeZoom(); });
+      var zoomOpenState = false;
+      function openZoom() {
+        if (!zoomModal || zoomOpenState) return;
+        zoomModal.classList.add('open');
+        zoomOpenState = true;
+        try { history.pushState({ photoZoom: true }, ''); } catch (e) {}
+      }
+      function closeZoom(fromPop) {
+        if (!zoomModal || !zoomOpenState) return;
+        zoomModal.classList.remove('open');
+        zoomOpenState = false;
+        if (!fromPop && history.state && history.state.photoZoom) {
+          try { history.back(); } catch (e) {}
+        }
+      }
+      if (zoomTrigger) {
+        zoomTrigger.addEventListener('click', openZoom);
+        zoomTrigger.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') openZoom(); });
+      }
+      if (zoomClose) zoomClose.addEventListener('click', function (e) { e.stopPropagation(); closeZoom(false); });
+      if (zoomModal) zoomModal.addEventListener('click', function (e) { if (e.target === zoomModal) closeZoom(false); });
+      window.addEventListener('popstate', function () { if (zoomOpenState) closeZoom(true); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeZoom(false); });
 
+      /* === 10. FONT SIZE PERSISTENCE === */
       var fontScale = parseFloat(localStorage.getItem('font_scale') || '1');
       var fDec = document.getElementById('font-dec'), fInc = document.getElementById('font-inc');
       if (fDec) fDec.addEventListener('click', function () {
         fontScale = Math.max(0.88, +(fontScale - 0.06).toFixed(2));
         document.documentElement.style.setProperty('--font-scale', fontScale);
-        localStorage.setItem('font_scale', fontScale);
+        try { localStorage.setItem('font_scale', fontScale); } catch (e) {}
       });
       if (fInc) fInc.addEventListener('click', function () {
         fontScale = Math.min(1.22, +(fontScale + 0.06).toFixed(2));
         document.documentElement.style.setProperty('--font-scale', fontScale);
-        localStorage.setItem('font_scale', fontScale);
+        try { localStorage.setItem('font_scale', fontScale); } catch (e) {}
       });
 
+      /* === 15. CALLBACK DRAFT AUTO-CLEAR === */
+      var cbNameEl = document.getElementById('cb-name');
+      var cbPhoneEl = document.getElementById('cb-phone');
+      var cbTimeEl = document.getElementById('cb-time');
       var cbSend = document.getElementById('cb-send');
+      var cbClear = document.getElementById('cb-clear');
+      function clearCallbackForm() {
+        if (cbNameEl) cbNameEl.value = '';
+        if (cbPhoneEl) cbPhoneEl.value = '';
+        if (cbTimeEl) cbTimeEl.selectedIndex = 0;
+        try { localStorage.removeItem('cb_draft'); } catch (e) {}
+      }
+      if (cbClear) cbClear.addEventListener('click', clearCallbackForm);
       if (cbSend) cbSend.addEventListener('click', function () {
-        var n = (document.getElementById('cb-name').value || '').trim() || 'Not provided';
-        var p = (document.getElementById('cb-phone').value || '').trim() || 'Not provided';
-        var t = document.getElementById('cb-time').value;
-        var msg = greetEn + " Adv. Mohammad Mohib Alam,\nCallback Request:\nName: " + n + "\nPhone: " + p + "\nPreferred Time: " + t;
-        window.open("https://wa.me/919473622144?text=" + encodeURIComponent(msg), "_blank");
+        var n = (cbNameEl && cbNameEl.value.trim()) || (currentLang === 'hi' ? 'उल्लेख नहीं' : 'Not provided');
+        var p = (cbPhoneEl && cbPhoneEl.value.trim()) || (currentLang === 'hi' ? 'उल्लेख नहीं' : 'Not provided');
+        var t = cbTimeEl ? cbTimeEl.value : 'Evening';
+        var msg = (currentLang === 'hi' ? greetHi : greetEn) + " " + APP_CONFIG.name + ",\nCallback Request:\nName: " + n + "\nPhone: " + p + "\nPreferred Time: " + t;
+        window.open("https://wa.me/" + APP_CONFIG.phoneDigits + "?text=" + encodeURIComponent(msg), "_blank", "noopener,noreferrer");
+        clearCallbackForm();
       });
 
-      // Save Contact (.vcf) — Android WebView compatible data URI
+      /* === 6. PRINT / SAVE AS PDF MODE === */
+      var printBtn = document.getElementById('print-btn');
+      if (printBtn) printBtn.addEventListener('click', function () {
+        window.print();
+      });
+
+      /* === 5. CLEAN vCARD (.vcf) === */
       var vcardBtn = document.getElementById('vcard-btn');
       if (vcardBtn) vcardBtn.addEventListener('click', function () {
         var v = [
           "BEGIN:VCARD",
           "VERSION:3.0",
           "N:Alam;Mohammad Mohib;;;Adv.",
-          "FN:Advocate Mohammad Mohib Alam",
-          "ORG:District & Sessions Court, Varanasi",
-          "TITLE:BA. LL.B. Advocate (UP44367/26)",
-          "TEL;TYPE=CELL:+919473622144",
-          "EMAIL:advmohib1207@gmail.com",
-          "URL:https://advmohammadmohibalam.github.io",
+          "FN:" + APP_CONFIG.nameFull,
+          "ORG:" + APP_CONFIG.courtEn,
+          "TITLE:BA. LL.B. Advocate (" + APP_CONFIG.enrolment + ")",
+          "TEL;TYPE=CELL:+" + APP_CONFIG.phoneDigits,
+          "EMAIL;TYPE=WORK:" + APP_CONFIG.email,
+          "URL:" + APP_CONFIG.websiteUrl,
           "END:VCARD"
         ].join("\r\n");
         var dataUri = "data:text/vcard;charset=utf-8," + encodeURIComponent(v);
@@ -782,7 +942,55 @@
         document.body.removeChild(a);
       });
 
-      // Visiting Card Modal + WebView-Safe PNG Save (photo aligned from Civil/Criminal/Revenue row)
+      /* === 4. QR CODE DOWNLOAD / SHARE === */
+      var qrShareBtn = document.getElementById('qr-share');
+      var qrStatus = document.getElementById('qr-status');
+      if (qrShareBtn) qrShareBtn.addEventListener('click', function () {
+        if (qrStatus) qrStatus.textContent = currentLang === 'hi' ? 'QR तैयार हो रहा है...' : 'Preparing QR...';
+        var img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = function () {
+          try {
+            var c = document.createElement('canvas');
+            c.width = 400; c.height = 460;
+            var cx = c.getContext('2d');
+            cx.fillStyle = '#f8f9fb'; cx.fillRect(0, 0, 400, 460);
+            cx.drawImage(img, 40, 30, 320, 320);
+            cx.fillStyle = '#14233d';
+            cx.font = 'bold 20px sans-serif';
+            cx.textAlign = 'center';
+            cx.fillText(APP_CONFIG.name, 200, 390);
+            cx.font = '15px sans-serif';
+            cx.fillStyle = '#526073';
+            cx.fillText(APP_CONFIG.websiteLabel, 200, 422);
+            c.toBlob(function (blob) {
+              if (!blob) {
+                if (qrStatus) qrStatus.textContent = currentLang === 'hi' ? 'QR सेव नहीं हो सका।' : 'Could not prepare QR.';
+                return;
+              }
+              var file = new File([blob], 'Adv_Mohib_Alam_QR.png', { type: 'image/png' });
+              if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                navigator.share({ files: [file], title: APP_CONFIG.name + ' QR' }).catch(function () {});
+              } else {
+                var u = URL.createObjectURL(blob);
+                var a = document.createElement('a');
+                a.href = u; a.download = 'Adv_Mohib_Alam_QR.png';
+                document.body.appendChild(a); a.click(); document.body.removeChild(a);
+                setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
+              }
+              if (qrStatus) qrStatus.textContent = currentLang === 'hi' ? 'QR तैयार!' : 'QR ready!';
+            }, 'image/png');
+          } catch (e) {
+            if (qrStatus) qrStatus.textContent = currentLang === 'hi' ? 'इंटरनेट कनेक्शन जांचें।' : 'Check internet connection.';
+          }
+        };
+        img.onerror = function () {
+          if (qrStatus) qrStatus.textContent = currentLang === 'hi' ? 'QR लोड नहीं हुआ (ऑफ़लाइन)।' : 'QR failed to load (offline).';
+        };
+        img.src = qr280;
+      });
+
+      /* === VISITING CARD MODAL + PNG SAVE === */
       var pdfBtn = document.getElementById('pdf-btn');
       var vcardModal = document.getElementById('vcard-modal');
       var vcClose = document.getElementById('vc-close');
@@ -815,7 +1023,7 @@
       }
 
       function generateVisitingCardPNG() {
-        if (vcStatus) vcStatus.textContent = 'Preparing image...';
+        if (vcStatus) vcStatus.textContent = currentLang === 'hi' ? 'इमेज तैयार हो रही है...' : 'Preparing image...';
         var W = 1080, H = 1280;
         var canvas = document.createElement('canvas');
         canvas.width = W; canvas.height = H;
@@ -847,11 +1055,11 @@
           ctx.textAlign = 'left';
           ctx.fillStyle = '#ffffff';
           ctx.font = 'bold 46px serif';
-          ctx.fillText('Advocate Mohammad Mohib Alam', 105, 178);
+          ctx.fillText(APP_CONFIG.nameFull, 105, 178);
 
           ctx.fillStyle = '#f3d266';
           ctx.font = 'bold 26px sans-serif';
-          ctx.fillText('BA. LL.B.  •  UP44367/26', 105, 232);
+          ctx.fillText('BA. LL.B.  •  ' + APP_CONFIG.enrolment, 105, 232);
 
           ctx.strokeStyle = 'rgba(201,162,39,0.55)';
           ctx.lineWidth = 2;
@@ -863,9 +1071,9 @@
 
           ctx.fillStyle = '#cbd5e1';
           ctx.font = '25px sans-serif';
-          ctx.fillText('Phone: +91 94736 22144', 105, 398);
-          ctx.fillText('Email: advmohib1207@gmail.com', 105, 444);
-          ctx.fillText('Court: District & Sessions Court, Varanasi', 105, 496);
+          ctx.fillText('Phone: ' + APP_CONFIG.phoneDisplay, 105, 398);
+          ctx.fillText('Email: ' + APP_CONFIG.email, 105, 444);
+          ctx.fillText('Court: ' + APP_CONFIG.courtEn, 105, 496);
 
           // Photo aligned right next to Civil / Criminal / Revenue Matters
           var bx = W - 295, by = 308, bw = 190, bh = 190;
@@ -906,31 +1114,29 @@
           ctx.fillStyle = '#f3d266';
           ctx.font = 'bold 30px sans-serif';
           ctx.textAlign = 'center';
-          ctx.fillText('Scan to Visit Official Website', W / 2, 1110);
+          ctx.fillText('Scan to Visit Website', W / 2, 1110);
           ctx.fillStyle = '#cbd5e1';
           ctx.font = '24px sans-serif';
-          ctx.fillText('advmohammadmohibalam.github.io', W / 2, 1152);
+          ctx.fillText(APP_CONFIG.websiteLabel, W / 2, 1152);
 
-          var pngUrl = '';
           try {
-            pngUrl = canvas.toDataURL('image/png');
-            if (vcGeneratedImg) vcGeneratedImg.src = pngUrl;
+            if (vcGeneratedImg) vcGeneratedImg.src = canvas.toDataURL('image/png');
             if (vcPreviewWrap) vcPreviewWrap.style.display = 'block';
           } catch (e) {}
 
           canvas.toBlob(function (blob) {
             if (!blob) {
-              if (vcStatus) vcStatus.textContent = 'Long-press the card image below to save to Gallery.';
+              if (vcStatus) vcStatus.textContent = currentLang === 'hi' ? 'गैलरी में सेव करने के लिए नीचे इमेज पर देर तक दबाएं।' : 'Long-press the card image below to save to Gallery.';
               return;
             }
             var file = new File([blob], 'Adv_Mohammad_Mohib_Alam_Visiting_Card.png', { type: 'image/png' });
             if (navigator.canShare && navigator.canShare({ files: [file] })) {
-              navigator.share({ files: [file], title: 'Advocate Visiting Card' })
+              navigator.share({ files: [file], title: APP_CONFIG.name + ' Visiting Card' })
                 .then(function () {
-                  if (vcStatus) vcStatus.textContent = 'Shared / Save option opened.';
+                  if (vcStatus) vcStatus.textContent = currentLang === 'hi' ? 'शेयर / सेव विकल्प खुल गया।' : 'Shared / Save option opened.';
                 })
                 .catch(function () {
-                  if (vcStatus) vcStatus.textContent = 'Long-press the image below to save to Gallery.';
+                  if (vcStatus) vcStatus.textContent = currentLang === 'hi' ? 'गैलरी में सेव करने के लिए नीचे इमेज पर देर तक दबाएं।' : 'Long-press the image below to save to Gallery.';
                 });
               return;
             }
@@ -944,7 +1150,7 @@
               document.body.removeChild(a);
               setTimeout(function () { URL.revokeObjectURL(objUrl); }, 4000);
             } catch (e) {}
-            if (vcStatus) vcStatus.textContent = 'If not in Gallery, long-press the card image below to Save.';
+            if (vcStatus) vcStatus.textContent = currentLang === 'hi' ? 'अगर गैलरी में न आए तो नीचे इमेज पर देर तक दबाकर सेव करें।' : 'If not in Gallery, long-press the card image below to Save.';
           }, 'image/png');
         }
 
@@ -958,22 +1164,26 @@
         qr.crossOrigin = 'anonymous';
         qr.onload = function () { qrImg = qr; checkDone(); };
         qr.onerror = function () { checkDone(); };
-        qr.src = 'https://api.qrserver.com/v1/create-qr-code/?size=280x280&data=' + encodeURIComponent('https://advmohammadmohibalam.github.io');
+        qr.src = qr280;
 
         var ph = new Image();
         ph.crossOrigin = 'anonymous';
         ph.onload = function () { photoImg = ph; checkDone(); };
         ph.onerror = function () { checkDone(); };
-        ph.src = 'profile.jpg';
+        ph.src = APP_CONFIG.photoPath;
       }
 
       if (vcDownload) vcDownload.addEventListener('click', generateVisitingCardPNG);
 
       var shareBtn = document.getElementById('share-btn');
       if (shareBtn) shareBtn.addEventListener('click', function () {
-        var sd = { title: "Adv. Mohammad Mohib Alam", text: "District & Sessions Court, Varanasi", url: "https://advmohammadmohibalam.github.io" };
+        var sd = {
+          title: APP_CONFIG.name,
+          text: currentLang === 'hi' ? APP_CONFIG.courtHi : APP_CONFIG.courtEn,
+          url: APP_CONFIG.websiteUrl
+        };
         if (navigator.share) navigator.share(sd).catch(function () {});
-        else window.open("https://wa.me/?text=" + encodeURIComponent(sd.title + " - " + sd.url), "_blank");
+        else window.open("https://wa.me/?text=" + encodeURIComponent(sd.title + " - " + sd.url), "_blank", "noopener,noreferrer");
       });
 
       var isApp = /; wv\)|\bWebView\b/i.test(navigator.userAgent || "") || window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
@@ -1007,6 +1217,19 @@
       var offB = document.getElementById('offline-banner');
       function updOn() { if (offB) offB.style.display = navigator.onLine ? 'none' : 'block'; }
       window.addEventListener('online', updOn); window.addEventListener('offline', updOn); updOn();
+
+      /* === 7. OFFLINE CACHE (LIGHTWEIGHT SERVICE WORKER IF SUPPORTED) === */
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        try {
+          var swCode = [
+            "var C='mohib-profile-v1';",
+            "self.addEventListener('install',function(e){e.waitUntil(caches.open(C).then(function(c){return c.addAll(['./','profile.jpg']).catch(function(){});}));self.skipWaiting();});",
+            "self.addEventListener('fetch',function(e){if(e.request.method!=='GET')return;e.respondWith(caches.match(e.request).then(function(r){return r||fetch(e.request).then(function(res){if(res&&res.status===200&&res.type==='basic'){var cp=res.clone();caches.open(C).then(function(c){c.put(e.request,cp);});}return res;}).catch(function(){return caches.match('./');});}));});"
+          ].join('');
+          var swBlob = new Blob([swCode], { type: 'application/javascript' });
+          navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(function () {});
+        } catch (e) {}
+      }
     })();
   </script>
 </body>

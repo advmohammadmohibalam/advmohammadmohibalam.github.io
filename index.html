@@ -50,6 +50,8 @@
       try {
         localStorage.removeItem('lite_mode');
         localStorage.removeItem('hc_mode');
+        localStorage.removeItem('data_saver');
+        localStorage.removeItem('one_hand');
         var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
         var t = localStorage.getItem('theme');
         if (t === 'dark' || (!t && prefersDark)) {
@@ -602,23 +604,8 @@
       <strong data-en="Legal Thought" data-hi="विधिक विचार">Legal Thought</strong>
       <span id="daily-thought">Justice should not only be done, but should manifestly and undoubtedly be seen to be done.</span>
     </div>
-    <nav class="quick-chips" aria-label="Quick section jump">
-      <a href="#sec-about" class="chip-btn active" data-en="About" data-hi="परिचय">About</a>
-      <a href="#sec-practice" class="chip-btn" data-en="Practice" data-hi="कार्य क्षेत्र">Practice</a>
-      <a href="#sec-connect" class="chip-btn" data-en="Connect" data-hi="संपर्क">Connect</a>
-      <a href="#sec-edu" class="chip-btn" data-en="Education" data-hi="शिक्षा">Education</a>
-      <a href="#sec-callback" class="chip-btn" data-en="Callback" data-hi="कॉल-बैक">Callback</a>
-      <a href="#sec-helpline" class="chip-btn" data-en="Helpline" data-hi="हेल्पलाइन">Helpline</a>
-    </nav>
 
     <div class="content">
-            <div class="util-bar tools-hide-print" role="group" aria-label="Profile utilities">
-        <button id="toggle-all-sec" type="button" class="util-pill" data-en="Expand / Collapse" data-hi="खोलें / बंद करें">Expand / Collapse</button>
-        <button id="font-reset" type="button" class="util-pill" data-en="Font 100%" data-hi="फ़ॉन्ट 100%">Font 100%</button>
-        <button id="saver-btn" type="button" class="util-pill" data-en="Data Saver" data-hi="डेटा सेवर">Data Saver</button>
-        <button id="onehand-btn" type="button" class="util-pill" data-en="One-Handed" data-hi="वन-हैंडेड">One-Handed</button>
-        <button id="emerg-card-btn" type="button" class="util-pill" data-en="Emergency Card" data-hi="आपातकालीन कार्ड">Emergency Card</button>
-      </div>
       <details id="sec-about" class="sec-acc" open>
         <summary data-en="About" data-hi="परिचय">About</summary>
         <div class="sec-body">
@@ -1413,65 +1400,6 @@
         }
       });
 
-      // 8. Font Reset (100%)
-      var fontReset = document.getElementById('font-reset');
-      if (fontReset) fontReset.addEventListener('click', function () {
-        fontScale = 1;
-        document.documentElement.style.setProperty('--font-scale', 1);
-        try { localStorage.setItem('font_scale', '1'); } catch (err) {}
-        showToast(currentLang === 'hi' ? 'फ़ॉन्ट 100% हो गया' : 'Font reset to 100%');
-      });
-
-      // 26. Expand / Collapse All accordions
-      var toggleAllBtn = document.getElementById('toggle-all-sec');
-      if (toggleAllBtn) toggleAllBtn.addEventListener('click', function () {
-        var secs = Array.prototype.slice.call(document.querySelectorAll('details.sec-acc'));
-        var anyOpen = secs.some(function (d) { return d.open; });
-        secs.forEach(function (d) { d.open = !anyOpen; });
-        showToast(anyOpen ? (currentLang === 'hi' ? 'सभी सेक्शन बंद' : 'Collapsed all') : (currentLang === 'hi' ? 'सभी सेक्शन खुले' : 'Expanded all'));
-      });
-
-      // 33. Low-Bandwidth / Data-Saver Mode
-      var saverBtn = document.getElementById('saver-btn');
-      var saverOn = false;
-      try { saverOn = localStorage.getItem('data_saver') === '1'; } catch (err) {}
-      function syncSaver() {
-        document.body.classList.toggle('data-saver', saverOn);
-        if (saverBtn) saverBtn.classList.toggle('on', saverOn);
-      }
-      syncSaver();
-      if (saverBtn) saverBtn.addEventListener('click', function () {
-        saverOn = !saverOn;
-        try { localStorage.setItem('data_saver', saverOn ? '1' : '0'); } catch (err) {}
-        syncSaver();
-        showToast(saverOn ? (currentLang === 'hi' ? 'डेटा सेवर चालू' : 'Data Saver ON') : (currentLang === 'hi' ? 'डेटा सेवर बंद' : 'Data Saver OFF'));
-      });
-
-      // 34. One-Handed Reachability Toggle
-      var onehandBtn = document.getElementById('onehand-btn');
-      var onehandOn = false;
-      try { onehandOn = localStorage.getItem('one_hand') === '1'; } catch (err) {}
-      function syncOneHand() {
-        document.body.classList.toggle('one-hand-mode', onehandOn);
-        if (onehandBtn) onehandBtn.classList.toggle('on', onehandOn);
-      }
-      syncOneHand();
-      if (onehandBtn) onehandBtn.addEventListener('click', function () {
-        onehandOn = !onehandOn;
-        try { localStorage.setItem('one_hand', onehandOn ? '1' : '0'); } catch (err) {}
-        syncOneHand();
-        showToast(onehandOn ? (currentLang === 'hi' ? 'वन-हैंडेड मोड चालू' : 'One-Handed ON') : (currentLang === 'hi' ? 'वन-हैंडेड मोड बंद' : 'One-Handed OFF'));
-      });
-
-      // 37. Offline Emergency Card Export (Print/View)
-      var emergBtn = document.getElementById('emerg-card-btn');
-      if (emergBtn) emergBtn.addEventListener('click', function () {
-        var hSec = document.getElementById('sec-helpline');
-        if (hSec) hSec.open = true;
-        showToast(currentLang === 'hi' ? 'आपातकालीन कार्ड प्रिंट/PDF के लिए तैयार' : 'Emergency card ready to Print/PDF');
-        setTimeout(function () { window.print(); }, 250);
-      });
-
       // 7. Callback 10-digit soft hint
       var cbHint = document.getElementById('cb-hint');
       if (cbPhoneEl && cbHint) {
@@ -1483,18 +1411,6 @@
             : '';
         });
       }
-
-      // 9. Scroll-spy active chip
-      var chipLinks = Array.prototype.slice.call(document.querySelectorAll('.chip-btn'));
-      var spySecs = chipLinks.map(function (a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
-      window.addEventListener('scroll', function () {
-        var pos = (window.pageYOffset || 0) + 120;
-        var activeId = null;
-        spySecs.forEach(function (sec) { if (sec.offsetTop <= pos) activeId = sec.id; });
-        chipLinks.forEach(function (a) {
-          a.classList.toggle('active', activeId && a.getAttribute('href') === '#' + activeId);
-        });
-      }, { passive: true });
 
       // 10. Print auto-restore toast
       window.addEventListener('afterprint', function () {
@@ -1534,10 +1450,10 @@
       // 28. Build timestamp sync
       var stampEl = document.querySelector('.updated-stamp');
       if (stampEl) {
-        stampEl.setAttribute('data-en', 'Profile updated: Dec 2026 (v5)');
-        stampEl.setAttribute('data-hi', 'प्रोफ़ाइल अपडेट: दिसंबर 2026 (v5)');
-        if (currentLang === 'hi') stampEl.textContent = 'प्रोफ़ाइल अपडेट: दिसंबर 2026 (v5)';
-        else stampEl.textContent = 'Profile updated: Dec 2026 (v5)';
+        stampEl.setAttribute('data-en', 'Profile updated: Dec 2026 (v6)');
+        stampEl.setAttribute('data-hi', 'प्रोफ़ाइल अपडेट: दिसंबर 2026 (v6)');
+        if (currentLang === 'hi') stampEl.textContent = 'प्रोफ़ाइल अपडेट: दिसंबर 2026 (v6)';
+        else stampEl.textContent = 'Profile updated: Dec 2026 (v6)';
       }
 
       var offB = document.getElementById('offline-banner');
@@ -1555,7 +1471,7 @@
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
         try {
           var swCode = [
-            "var C='mohib-profile-v5';",
+            "var C='mohib-profile-v6';",
             "self.addEventListener('install',function(e){e.waitUntil(caches.open(C).then(function(c){return c.addAll(['./','profile.jpg']).catch(function(){});}));self.skipWaiting();});",
             "self.addEventListener('fetch',function(e){if(e.request.method!=='GET')return;e.respondWith(caches.match(e.request).then(function(r){return r||fetch(e.request).then(function(res){if(res&&res.status===200&&res.type==='basic'){var cp=res.clone();caches.open(C).then(function(c){c.put(e.request,cp);});}return res;}).catch(function(){return caches.match('./');});}));});"
           ].join('');

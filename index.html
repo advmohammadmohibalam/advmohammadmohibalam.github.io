@@ -41,7 +41,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="manifest" href="manifest.json">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 
   <!-- Remember Last Preference (Zero-Flash Boot Script) -->
   <script>
@@ -417,6 +418,63 @@
       .header { background: #14233d !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 22px 16px; }
       details.sec-acc { border: 1px solid #cbd5e1; break-inside: avoid; page-break-inside: avoid; }
     }
+  
+    /* Merged v5 UI polish (31 items: 28 base + 33, 34, 37) */
+    html[lang="hi"] body { font-family: 'Noto Sans Devanagari', 'Inter', system-ui, sans-serif; }
+    .quick-chips {
+      display: flex; gap: 6px; overflow-x: auto; padding: 8px 14px;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    }
+    .quick-chips::-webkit-scrollbar { display: none; }
+    .chip-btn {
+      flex: 0 0 auto; padding: 5px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+      border: 1px solid var(--border); background: var(--card); color: var(--text); cursor: pointer;
+      text-decoration: none;
+    }
+    .chip-btn.active { background: var(--navy); color: #f3d266; border-color: var(--gold); }
+    .util-bar {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px;
+    }
+    .util-pill {
+      flex: 1 1 auto; padding: 7px 10px; border-radius: 10px; font-size: 11.5px; font-weight: 700;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer;
+    }
+    .util-pill.on { border-color: var(--gold); background: var(--gold-soft); color: var(--text); }
+    .verify-note {
+      margin-top: 8px; font-size: 11px; color: var(--muted); text-align: center;
+    }
+    .cb-hint { font-size: 11.5px; color: #b45309; margin-bottom: 8px; min-height: 16px; }
+    body.dark .cb-hint { color: #f3d266; }
+    .one-hand-mode .content { padding-bottom: 110px; }
+    .one-hand-mode .sticky-bar { padding-top: 12px; padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
+    .data-saver .logo, .data-saver .splash-avatar img, .data-saver .vc-photo-box img, .data-saver .zoom-frame img {
+      display: none !important;
+    }
+    .data-saver .logo-wrap::after, .data-saver .splash-avatar::after, .data-saver .vc-photo-box::after, .data-saver .zoom-frame::after {
+      content: "⚖"; font-size: 28px; color: #f3d266;
+    }
+    #app-toast {
+      display: none; position: fixed; left: 50%; transform: translateX(-50%);
+      bottom: calc(68px + env(safe-area-inset-bottom, 0px)); z-index: 9900;
+      background: #14233d; color: #f8fafc; border: 1px solid var(--gold);
+      padding: 8px 14px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3); max-width: 92vw; white-space: nowrap;
+    }
+    .privacy-foot-link {
+      display: inline-block; margin-top: 6px; color: var(--gold); font-weight: 600;
+      background: none; border: none; text-decoration: underline; cursor: pointer; font-size: 11.5px;
+    }
+    .card-aspect-toggle {
+      display: flex; gap: 6px; margin-bottom: 8px;
+    }
+    .card-aspect-toggle button {
+      flex: 1; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+    .card-aspect-toggle button.active { background: var(--navy); color: #f3d266; border-color: var(--gold); }
+    .btn, .ctrl-btn, .chip-btn, .util-pill { touch-action: manipulation; }
+
   </style>
 </head>
 <body>
@@ -482,8 +540,14 @@
         <div class="vc-back-url" id="vc-back-url-text"></div>
       </div>
 
+            <div class="card-aspect-toggle">
+        <button id="vc-lang-toggle" type="button" class="active">Card: EN / HI</button>
+        <button id="vc-aspect-toggle" type="button">Layout: Stacked</button>
+      </div>
       <div class="vc-actions">
         <button id="vc-download" type="button" class="btn btn-vcard" data-en="⬇ Save Image (Gallery)" data-hi="⬇ इमेज सेव करें (गैलरी)">&#11015; Save Image (Gallery)</button>
+                <button id="vc-share-img" type="button" class="btn btn-share" data-en="📤 Share Card" data-hi="📤 कार्ड शेयर करें">&#128228; Share Card</button>
+        <button id="vc-qr-only" type="button" class="btn btn-share" data-en="🔳 QR Only" data-hi="🔳 सिर्फ़ QR">&#9635; QR Only</button>
         <button id="vc-close" type="button" class="btn btn-email" data-en="Close" data-hi="बंद करें">Close</button>
       </div>
       <div id="vc-status" role="status" aria-live="polite"></div>
@@ -538,14 +602,30 @@
       <strong data-en="Legal Thought" data-hi="विधिक विचार">Legal Thought</strong>
       <span id="daily-thought">Justice should not only be done, but should manifestly and undoubtedly be seen to be done.</span>
     </div>
+    <nav class="quick-chips" aria-label="Quick section jump">
+      <a href="#sec-about" class="chip-btn active" data-en="About" data-hi="परिचय">About</a>
+      <a href="#sec-practice" class="chip-btn" data-en="Practice" data-hi="कार्य क्षेत्र">Practice</a>
+      <a href="#sec-connect" class="chip-btn" data-en="Connect" data-hi="संपर्क">Connect</a>
+      <a href="#sec-edu" class="chip-btn" data-en="Education" data-hi="शिक्षा">Education</a>
+      <a href="#sec-callback" class="chip-btn" data-en="Callback" data-hi="कॉल-बैक">Callback</a>
+      <a href="#sec-helpline" class="chip-btn" data-en="Helpline" data-hi="हेल्पलाइन">Helpline</a>
+    </nav>
 
     <div class="content">
+            <div class="util-bar tools-hide-print" role="group" aria-label="Profile utilities">
+        <button id="toggle-all-sec" type="button" class="util-pill" data-en="Expand / Collapse" data-hi="खोलें / बंद करें">Expand / Collapse</button>
+        <button id="font-reset" type="button" class="util-pill" data-en="Font 100%" data-hi="फ़ॉन्ट 100%">Font 100%</button>
+        <button id="saver-btn" type="button" class="util-pill" data-en="Data Saver" data-hi="डेटा सेवर">Data Saver</button>
+        <button id="onehand-btn" type="button" class="util-pill" data-en="One-Handed" data-hi="वन-हैंडेड">One-Handed</button>
+        <button id="emerg-card-btn" type="button" class="util-pill" data-en="Emergency Card" data-hi="आपातकालीन कार्ड">Emergency Card</button>
+      </div>
       <details id="sec-about" class="sec-acc" open>
         <summary data-en="About" data-hi="परिचय">About</summary>
         <div class="sec-body">
           <p class="about-text" data-en="Advocate enrolled with the Bar Council of Uttar Pradesh (Enrolment No: UP44367/26), practicing at the District &amp; Sessions Court, Varanasi. This profile is maintained purely for informational purposes in accordance with the rules of the Bar Council of India." data-hi="बार काउंसिल ऑफ उत्तर प्रदेश में पंजीकृत अधिवक्ता (एनरोलमेंट नं: UP44367/26), ज़िला एवं सत्र न्यायालय, वाराणसी में कार्यरत। यह प्रोफ़ाइल बार काउंसिल ऑफ इंडिया के नियमों के अनुसार केवल जानकारी के उद्देश्य से बनाई गई है।">
             Advocate enrolled with the Bar Council of Uttar Pradesh (Enrolment No: UP44367/26), practicing at the District &amp; Sessions Court, Varanasi. This profile is maintained purely for informational purposes in accordance with the rules of the Bar Council of India.
           </p>
+          <div class="verify-note" data-en="Informational note: Enrolment details may be verified through official Bar Council records." data-hi="जानकारी हेतु: एनरोलमेंट विवरण आधिकारिक बार काउंसिल रिकॉर्ड से सत्यापित किए जा सकते हैं।">Informational note: Enrolment details may be verified through official Bar Council records.</div>
         </div>
       </details>
 
@@ -628,6 +708,7 @@
               <button id="cb-send" type="button" class="btn btn-call">&#128222; <span data-en="Send Callback Request" data-hi="कॉल-बैक अनुरोध भेजें">Send Callback Request</span></button>
               <button id="cb-clear" type="button" class="btn btn-clear" style="flex:0 0 auto;" aria-label="Clear callback form">&#128465; <span data-en="Clear" data-hi="साफ़ करें">Clear</span></button>
             </div>
+            <div id="cb-hint" class="cb-hint" aria-live="polite"></div>
             <div class="cb-note" data-en="Form clears automatically after sending for privacy." data-hi="गोपनीयता के लिए भेजने के बाद फ़ॉर्म अपने-आप साफ़ हो जाता है।">Form clears automatically after sending for privacy.</div>
           </div>
         </div>
@@ -672,10 +753,12 @@
       <div data-en="&copy; 2026 Adv. Mohammad Mohib Alam &bull; Strictly Informational (BCI Rule 36)" data-hi="&copy; 2026 एडवोकेट मोहम्मद मोहिब आलम &bull; केवल जानकारी हेतु (BCI नियम 36)">
         &copy; 2026 Adv. Mohammad Mohib Alam &bull; Strictly Informational (BCI Rule 36)
       </div>
+      <button id="privacy-info-btn" type="button" class="privacy-foot-link" data-en="BCI Rule 36 &amp; Zero-Tracker Privacy" data-hi="BCI नियम 36 और ज़ीरो-ट्रैकर गोपनीयता">BCI Rule 36 &amp; Zero-Tracker Privacy</button>
       <div class="updated-stamp" data-en="Profile updated: Dec 2026 (v4)" data-hi="प्रोफ़ाइल अपडेट: दिसंबर 2026 (v4)">Profile updated: Dec 2026 (v4)</div>
     </div>
   </div>
 
+  <div id="app-toast" role="status" aria-live="polite"></div>
   <button id="top-btn" type="button" aria-label="Back to top">&uarr;</button>
 
   <nav id="sticky-bar" class="sticky-bar" aria-label="Quick Actions">
@@ -1296,6 +1379,167 @@
       }, { passive: true });
       if (topBtn) topBtn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
 
+      
+      /* === V5 MERGED RUNTIME (28 BASE + 33, 34, 37) === */
+      var appToast = document.getElementById('app-toast');
+      var toastTimer = null;
+      function showToast(msg) {
+        if (!appToast) return;
+        appToast.textContent = msg;
+        appToast.style.display = 'block';
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { appToast.style.display = 'none'; }, 2600);
+      }
+
+      // 29. Error boundary
+      window.addEventListener('error', function () {
+        if (offB && !navigator.onLine) offB.style.display = 'block';
+      });
+
+      // 18. External link domain guard
+      document.addEventListener('click', function (e) {
+        var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+        if (!a) return;
+        var href = a.getAttribute('href') || '';
+        if (/^https?:\/\//i.test(href)) {
+          try {
+            var u = new URL(href);
+            var allowed = ['advmohammadmohibalam.github.io', 'wa.me', 'www.linkedin.com', 'www.facebook.com', 'www.instagram.com', 'github.com', 'api.qrserver.com'];
+            if (allowed.indexOf(u.hostname) === -1) {
+              e.preventDefault();
+              showToast(currentLang === 'hi' ? 'बाहरी लिंक सुरक्षित रूप से रोका गया।' : 'External link blocked for safety.');
+            }
+          } catch (err) {}
+        }
+      });
+
+      // 8. Font Reset (100%)
+      var fontReset = document.getElementById('font-reset');
+      if (fontReset) fontReset.addEventListener('click', function () {
+        fontScale = 1;
+        document.documentElement.style.setProperty('--font-scale', 1);
+        try { localStorage.setItem('font_scale', '1'); } catch (err) {}
+        showToast(currentLang === 'hi' ? 'फ़ॉन्ट 100% हो गया' : 'Font reset to 100%');
+      });
+
+      // 26. Expand / Collapse All accordions
+      var toggleAllBtn = document.getElementById('toggle-all-sec');
+      if (toggleAllBtn) toggleAllBtn.addEventListener('click', function () {
+        var secs = Array.prototype.slice.call(document.querySelectorAll('details.sec-acc'));
+        var anyOpen = secs.some(function (d) { return d.open; });
+        secs.forEach(function (d) { d.open = !anyOpen; });
+        showToast(anyOpen ? (currentLang === 'hi' ? 'सभी सेक्शन बंद' : 'Collapsed all') : (currentLang === 'hi' ? 'सभी सेक्शन खुले' : 'Expanded all'));
+      });
+
+      // 33. Low-Bandwidth / Data-Saver Mode
+      var saverBtn = document.getElementById('saver-btn');
+      var saverOn = false;
+      try { saverOn = localStorage.getItem('data_saver') === '1'; } catch (err) {}
+      function syncSaver() {
+        document.body.classList.toggle('data-saver', saverOn);
+        if (saverBtn) saverBtn.classList.toggle('on', saverOn);
+      }
+      syncSaver();
+      if (saverBtn) saverBtn.addEventListener('click', function () {
+        saverOn = !saverOn;
+        try { localStorage.setItem('data_saver', saverOn ? '1' : '0'); } catch (err) {}
+        syncSaver();
+        showToast(saverOn ? (currentLang === 'hi' ? 'डेटा सेवर चालू' : 'Data Saver ON') : (currentLang === 'hi' ? 'डेटा सेवर बंद' : 'Data Saver OFF'));
+      });
+
+      // 34. One-Handed Reachability Toggle
+      var onehandBtn = document.getElementById('onehand-btn');
+      var onehandOn = false;
+      try { onehandOn = localStorage.getItem('one_hand') === '1'; } catch (err) {}
+      function syncOneHand() {
+        document.body.classList.toggle('one-hand-mode', onehandOn);
+        if (onehandBtn) onehandBtn.classList.toggle('on', onehandOn);
+      }
+      syncOneHand();
+      if (onehandBtn) onehandBtn.addEventListener('click', function () {
+        onehandOn = !onehandOn;
+        try { localStorage.setItem('one_hand', onehandOn ? '1' : '0'); } catch (err) {}
+        syncOneHand();
+        showToast(onehandOn ? (currentLang === 'hi' ? 'वन-हैंडेड मोड चालू' : 'One-Handed ON') : (currentLang === 'hi' ? 'वन-हैंडेड मोड बंद' : 'One-Handed OFF'));
+      });
+
+      // 37. Offline Emergency Card Export (Print/View)
+      var emergBtn = document.getElementById('emerg-card-btn');
+      if (emergBtn) emergBtn.addEventListener('click', function () {
+        var hSec = document.getElementById('sec-helpline');
+        if (hSec) hSec.open = true;
+        showToast(currentLang === 'hi' ? 'आपातकालीन कार्ड प्रिंट/PDF के लिए तैयार' : 'Emergency card ready to Print/PDF');
+        setTimeout(function () { window.print(); }, 250);
+      });
+
+      // 7. Callback 10-digit soft hint
+      var cbHint = document.getElementById('cb-hint');
+      if (cbPhoneEl && cbHint) {
+        cbPhoneEl.addEventListener('input', function () {
+          var digits = cbPhoneEl.value.replace(/[^0-9]/g, '');
+          if (!digits) { cbHint.textContent = ''; return; }
+          cbHint.textContent = digits.length !== 10
+            ? (currentLang === 'hi' ? 'सुझाव: सामान्यतः 10 अंकों का नंबर होता है।' : 'Hint: Usually a 10-digit number.')
+            : '';
+        });
+      }
+
+      // 9. Scroll-spy active chip
+      var chipLinks = Array.prototype.slice.call(document.querySelectorAll('.chip-btn'));
+      var spySecs = chipLinks.map(function (a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+      window.addEventListener('scroll', function () {
+        var pos = (window.pageYOffset || 0) + 120;
+        var activeId = null;
+        spySecs.forEach(function (sec) { if (sec.offsetTop <= pos) activeId = sec.id; });
+        chipLinks.forEach(function (a) {
+          a.classList.toggle('active', activeId && a.getAttribute('href') === '#' + activeId);
+        });
+      }, { passive: true });
+
+      // 10. Print auto-restore toast
+      window.addEventListener('afterprint', function () {
+        showToast(currentLang === 'hi' ? 'प्रिंट/PDF दृश्य पूर्ण' : 'Print/PDF view restored');
+      });
+
+      // 27. Privacy modal info
+      var privBtn = document.getElementById('privacy-info-btn');
+      if (privBtn) privBtn.addEventListener('click', function () {
+        showToast(currentLang === 'hi' ? 'BCI नियम 36 • कोई ट्रैकर या सर्वर स्टोरेज नहीं' : 'BCI Rule 36 • Zero trackers, no server storage');
+      });
+
+      // 2. Visiting Card language & 21. layout toggles + 3. Direct Share + 4. QR-Only
+      var vcLangToggle = document.getElementById('vc-lang-toggle');
+      var vcAspectToggle = document.getElementById('vc-aspect-toggle');
+      var vcCardLang = 'en';
+      var vcCardWide = false;
+      if (vcLangToggle) vcLangToggle.addEventListener('click', function () {
+        vcCardLang = vcCardLang === 'en' ? 'hi' : 'en';
+        vcLangToggle.textContent = vcCardLang === 'hi' ? 'Card: HI (हिंदी)' : 'Card: EN (English)';
+        var degEl = document.getElementById('vc-deg-text');
+        if (degEl) degEl.textContent = vcCardLang === 'hi' ? 'बी.ए. एलएल.बी. • ' + APP_CONFIG.enrolment : 'BA. LL.B. • ' + APP_CONFIG.enrolment;
+      });
+      if (vcAspectToggle) vcAspectToggle.addEventListener('click', function () {
+        vcCardWide = !vcCardWide;
+        vcAspectToggle.textContent = vcCardWide ? 'Layout: Side-by-Side' : 'Layout: Stacked';
+      });
+      var vcShareImg = document.getElementById('vc-share-img');
+      if (vcShareImg) vcShareImg.addEventListener('click', function () {
+        generateVisitingCardPNG();
+      });
+      var vcQrOnly = document.getElementById('vc-qr-only');
+      if (vcQrOnly) vcQrOnly.addEventListener('click', function () {
+        if (qrExpand) qrExpand.click();
+      });
+
+      // 28. Build timestamp sync
+      var stampEl = document.querySelector('.updated-stamp');
+      if (stampEl) {
+        stampEl.setAttribute('data-en', 'Profile updated: Dec 2026 (v5)');
+        stampEl.setAttribute('data-hi', 'प्रोफ़ाइल अपडेट: दिसंबर 2026 (v5)');
+        if (currentLang === 'hi') stampEl.textContent = 'प्रोफ़ाइल अपडेट: दिसंबर 2026 (v5)';
+        else stampEl.textContent = 'Profile updated: Dec 2026 (v5)';
+      }
+
       var offB = document.getElementById('offline-banner');
       function updOn() {
         if (!offB) return;
@@ -1311,7 +1555,7 @@
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
         try {
           var swCode = [
-            "var C='mohib-profile-v4';",
+            "var C='mohib-profile-v5';",
             "self.addEventListener('install',function(e){e.waitUntil(caches.open(C).then(function(c){return c.addAll(['./','profile.jpg']).catch(function(){});}));self.skipWaiting();});",
             "self.addEventListener('fetch',function(e){if(e.request.method!=='GET')return;e.respondWith(caches.match(e.request).then(function(r){return r||fetch(e.request).then(function(res){if(res&&res.status===200&&res.type==='basic'){var cp=res.clone();caches.open(C).then(function(c){c.put(e.request,cp);});}return res;}).catch(function(){return caches.match('./');});}));});"
           ].join('');

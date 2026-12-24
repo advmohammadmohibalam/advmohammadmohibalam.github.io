@@ -109,12 +109,6 @@
     }
     :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
-    #progress-bar {
-      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
-      background: linear-gradient(90deg, var(--gold), #f3d266);
-      z-index: 9800;
-    }
-
     /* Fast Splash */
     #splash {
       position: fixed; inset: 0; background: #14233d; z-index: 9999;
@@ -475,8 +469,6 @@
 </head>
 <body>
 
-  <div id="progress-bar" aria-hidden="true"></div>
-
   <div id="splash" title="Tap to skip" role="button" tabindex="0" aria-label="Skip intro screen">
     <div class="splash-avatar">
       <img src="profile.jpg" alt="Adv. Mohammad Mohib Alam" onerror="this.style.display='none';this.parentNode.textContent='⚖';">
@@ -610,7 +602,7 @@
         </div>
       </details>
 
-      <details id="sec-practice" class="sec-acc" open>
+      <details id="sec-practice" class="sec-acc">
         <summary data-en="Practice Areas (Informational)" data-hi="कार्य क्षेत्र (जानकारी हेतु)">Practice Areas (Informational)</summary>
         <div class="sec-body">
           <div class="practice-grid">
@@ -1345,11 +1337,10 @@
         if (vcOpenState) closeVcModal(true);
       });
 
-      var progressBar = document.getElementById('progress-bar'), topControls = document.getElementById('top-controls'), stickyBar = document.getElementById('sticky-bar'), topBtn = document.getElementById('top-btn'), lastScroll = 0;
+      var topControls = document.getElementById('top-controls'), stickyBar = document.getElementById('sticky-bar'), topBtn = document.getElementById('top-btn'), lastScroll = 0;
       window.addEventListener('scroll', function () {
         var st = window.pageYOffset || document.documentElement.scrollTop;
         var docH = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-        if (progressBar && docH > 0) progressBar.style.width = ((st / docH) * 100) + '%';
         if (topControls) topControls.classList.toggle('scrolled', st > 40);
         if (stickyBar) stickyBar.classList.toggle('hidden', st > lastScroll && st > 120);
         lastScroll = st <= 0 ? 0 : st;
@@ -1445,7 +1436,7 @@
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
         try {
           var swCode = [
-            "var C='mohib-profile-v8';",
+            "var C='mohib-profile-v9';",
             "self.addEventListener('install',function(e){e.waitUntil(caches.open(C).then(function(c){return c.addAll(['./','profile.jpg']).catch(function(){});}));self.skipWaiting();});",
             "self.addEventListener('fetch',function(e){if(e.request.method!=='GET')return;e.respondWith(caches.match(e.request).then(function(r){return r||fetch(e.request).then(function(res){if(res&&res.status===200&&res.type==='basic'){var cp=res.clone();caches.open(C).then(function(c){c.put(e.request,cp);});}return res;}).catch(function(){return caches.match('./');});}));});"
           ].join('');

@@ -7,7 +7,26 @@
   <meta name="theme-color" content="#14233d" id="meta-theme-color">
   <title id="page-title">Adv. Mohammad Mohib Alam</title>
 
+    <link rel="canonical" href="https://advmohammadmohibalam.github.io/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Attorney",
+    "name": "Adv. Mohammad Mohib Alam",
+    "url": "https://advmohammadmohibalam.github.io/",
+    "image": "https://advmohammadmohibalam.github.io/profile.jpg",
+    "telephone": "+91-94736-22144",
+    "email": "advmohib1207@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Varanasi",
+      "addressRegion": "UP",
+      "addressCountry": "IN"
+    }
+  }
+  </script>
   <link rel="icon" type="image/png" href="profile.jpg">
+  <link rel="apple-touch-icon" href="profile.jpg">
   <meta name="description" content="Adv. Mohammad Mohib Alam | District & Sessions Court, Varanasi. Enrolment No: UP44367/26. Strictly informational profile compliant with BCI Rule 36.">
   <meta property="og:title" content="Adv. Mohammad Mohib Alam">
   <meta property="og:description" content="District & Sessions Court, Varanasi | Enrolment No: UP44367/26">
@@ -179,8 +198,8 @@
       overflow: hidden; cursor: zoom-in; aspect-ratio: 1 / 1; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
       color: #f3d266; font-size: 40px; font-family: 'Playfair Display', serif;
     }
-    .logo { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
-    .header h1 { font-family: 'Playfair Display', serif; font-size: clamp(19px, 5.2vw, 27px); font-weight: 700; white-space: nowrap; margin-bottom: 4px; }
+    .logo { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; aspect-ratio: 1 / 1; -webkit-user-select: none; user-select: none; }
+    .header h1 { font-family: 'Playfair Display', serif; font-size: clamp(18px, 5vw, 27px); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 4px; }
     .header .subtitle { font-size: calc(14px * var(--font-scale)); color: #cbd5e1; margin-bottom: 10px; }
     .badge { display: inline-block; background: var(--gold-soft); border: 1px solid rgba(201,162,39,0.45); color: #f8e5a0; font-size: 12px; font-weight: 600; padding: 5px 14px; border-radius: 20px; }
 
@@ -202,6 +221,7 @@
       background: rgba(255, 255, 255, 0.14); color: #ffffff; border: 1px solid rgba(201, 162, 39, 0.5);
       border-radius: 999px; padding: 6px 14px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
+    @media (orientation: landscape) and (max-height: 520px) { .zoom-frame { width: min(44vh, 260px); } }
     .zoom-frame {
       width: min(88vw, 420px); aspect-ratio: 1 / 1; border-radius: 50%;
       overflow: hidden; border: 3px solid var(--gold); background: #000000;
@@ -210,7 +230,8 @@
       display: flex; align-items: center; justify-content: center; color: #f3d266; font-size: 72px;
       touch-action: pinch-zoom;
     }
-    #photo-zoom-modal.open .zoom-frame { transform: scale(1); opacity: 1; }
+    #photo-zoom-modal.open @media (orientation: landscape) and (max-height: 520px) { .zoom-frame { width: min(44vh, 260px); } }
+    .zoom-frame { transform: scale(1); opacity: 1; }
     .zoom-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
     .zoom-hint { margin-top: 14px; font-size: 12px; color: #cbd5e1; opacity: 0.9; text-align: center; }
 
@@ -221,7 +242,7 @@
     }
     .thought-strip strong { color: var(--gold); font-style: normal; font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase; margin-right: 6px; }
 
-    .content { padding: 18px 16px 22px; display: grid; gap: 12px; }
+    .content { padding: 18px 16px 22px; display: grid; gap: 10px; }
 
     details.sec-acc {
       background: var(--card); border: 1px solid var(--border); border-radius: 14px;
@@ -312,7 +333,7 @@
 
     .qr-section { display: none; }
     .qr-static-wrap { display: inline-block; padding: 12px; background: #f8f9fb; border: 2px solid var(--gold); border-radius: 14px; margin-top: 6px; }
-    .qr-static-wrap img { display: block; border-radius: 6px; }
+    .qr-static-wrap img { display: block; border-radius: 6px; -webkit-touch-callout: default; }
     .qr-fallback { display: none; width: 160px; height: 160px; align-items: center; justify-content: center; font-size: 12px; color: #14233d; padding: 8px; text-align: center; }
     .qr-url { margin-top: 8px; font-size: 12px; color: var(--muted); font-weight: 600; }
     .qr-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
@@ -337,9 +358,9 @@
       margin-bottom: 12px;
     }
     .vc-top { border-bottom: 1px solid rgba(201,162,39,0.4); padding-bottom: 10px; margin-bottom: 10px; }
-    .vc-name { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 700; color: #ffffff; white-space: nowrap; }
+    .vc-name { font-family: 'Playfair Display', serif; font-size: clamp(14.5px, 4.2vw, 17px); font-weight: 700; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .vc-deg { font-size: 12px; color: #f3d266; font-weight: 600; }
-    .vc-mid-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .vc-mid-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
     .vc-photo-box {
       width: 96px; height: 96px; border-radius: 14px;
       border: 1.5px solid var(--gold); background: #000;
@@ -367,7 +388,7 @@
     .updated-stamp { margin-top: 6px; font-size: 11px; opacity: 0.85; }
 
     #top-btn {
-      position: fixed; right: 14px; bottom: 76px; width: 40px; height: 40px; border-radius: 50%;
+      position: fixed; right: 14px; bottom: calc(74px + env(safe-area-inset-bottom, 0px)); width: 40px; height: 40px; border-radius: 50%;
       background: var(--navy); color: var(--gold); border: 1.5px solid var(--gold);
       font-size: 18px; display: none; align-items: center; justify-content: center; cursor: pointer; z-index: 820;
     }
@@ -382,8 +403,14 @@
     .modal-card p { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
     .modal-btn { width: 100%; padding: 12px; background: #14233d; color: #fff; border: 1px solid var(--gold); border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; }
 
+    details.sec-acc { scroll-margin-top: 56px; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
     .modal-lock { overflow: hidden !important; }
     @media print {
+      @page { margin: 12mm; }
       body { background: #fff; padding: 0; color: #000; }
       #splash, #bci-modal, #qr-modal, #photo-zoom-modal, #offline-banner, #court-notice-banner, #busy-toast, #progress-bar, .top-controls, .sticky-bar, #top-btn, #apk-box, .qr-section, .buttons, .tools-hide-print, .vc-actions, #vc-status, #vc-preview-wrap { display: none !important; }
       .container { box-shadow: none; border: 1px solid #cbd5e1; max-width: 100%; border-radius: 0; }
@@ -620,6 +647,7 @@
 
       <div id="apk-box" class="apk-section">
         <h3 data-en="Official Android App" data-hi="आधिकारिक एंड्रॉइड ऐप">Official Android App</h3>
+        <span id="apk-version-tag" style="display:inline-block;font-size:11px;font-weight:700;color:var(--gold);margin-bottom:4px;">v1.0</span>
         <p data-en="Download the official Android app for quick access." data-hi="तुरंत एक्सेस के लिए आधिकारिक एंड्रॉइड ऐप डाउनलोड करें।">Download the official Android app for quick access.</p>
         <a id="apk-link" href="#" download="Adv-Md-Mohib-Alam.apk" class="btn-apk">&#11015; <span data-en="Download Android App (APK)" data-hi="एंड्रॉइड ऐप डाउनलोड करें (APK)">Download Android App (APK)</span></a>
       </div>
@@ -644,7 +672,7 @@
       <div data-en="&copy; 2026 Adv. Mohammad Mohib Alam &bull; Strictly Informational (BCI Rule 36)" data-hi="&copy; 2026 एडवोकेट मोहम्मद मोहिब आलम &bull; केवल जानकारी हेतु (BCI नियम 36)">
         &copy; 2026 Adv. Mohammad Mohib Alam &bull; Strictly Informational (BCI Rule 36)
       </div>
-      <div class="updated-stamp" data-en="Profile updated: December 2026" data-hi="प्रोफ़ाइल अपडेट: दिसंबर 2026">Profile updated: December 2026</div>
+      <div class="updated-stamp" data-en="Profile updated: Dec 2026 (v4)" data-hi="प्रोफ़ाइल अपडेट: दिसंबर 2026 (v4)">Profile updated: Dec 2026 (v4)</div>
     </div>
   </div>
 
@@ -687,12 +715,12 @@
       function setHref(id, url) { var el = document.getElementById(id); if (el) el.href = url; }
       function setText(id, txt) { var el = document.getElementById(id); if (el) el.textContent = txt; }
 
-      setHref('call-btn', 'tel:+' + APP_CONFIG.phoneDigits);
+      setHref('call-btn', 'tel:+' + APP_CONFIG.phoneDigits); var cbEl = document.getElementById('call-btn'); if (cbEl) cbEl.setAttribute('rel', 'external');
       setHref('call-sticky', 'tel:+' + APP_CONFIG.phoneDigits);
       setHref('linkedin-link', APP_CONFIG.linkedin);
       setHref('fb-link', APP_CONFIG.facebook);
       setHref('ig-link', APP_CONFIG.instagram);
-      setHref('email-link', 'mailto:' + APP_CONFIG.email);
+      setHref('email-link', 'mailto:' + APP_CONFIG.email + '?subject=' + encodeURIComponent('Informational Inquiry - ' + APP_CONFIG.enrolment));
       setHref('apk-link', APP_CONFIG.apkUrl);
 
       setText('email-text', APP_CONFIG.email);
@@ -740,7 +768,8 @@
         splash.addEventListener('click', hideSplash);
         splash.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') hideSplash(); });
       }
-      window.addEventListener('load', function () { setTimeout(hideSplash, 650); });
+      window.addEventListener('load', function () { setTimeout(hideSplash, 650);
+      setTimeout(hideSplash, 1500); });
 
       var now = new Date();
       var hour = now.getHours();
@@ -753,7 +782,9 @@
         if (!datePill) return;
         try {
           datePill.textContent = now.toLocaleDateString(lang === 'hi' ? 'hi-IN' : 'en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
-        } catch (e) {}
+        } catch (e) {
+          datePill.textContent = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+        }
       }
       function updateGreeting(lang) {
         if (greetEl) greetEl.textContent = lang === 'hi' ? greetHi : greetEn;
@@ -910,8 +941,10 @@
       }
       if (cbClear) cbClear.addEventListener('click', clearCallbackForm);
       if (cbSend) cbSend.addEventListener('click', function () {
-        var n = (cbNameEl && cbNameEl.value.trim()) || (currentLang === 'hi' ? 'उल्लेख नहीं' : 'Not provided');
-        var p = (cbPhoneEl && cbPhoneEl.value.trim()) || (currentLang === 'hi' ? 'उल्लेख नहीं' : 'Not provided');
+        if (cbNameEl) cbNameEl.value = cbNameEl.value.trim();
+        if (cbPhoneEl) cbPhoneEl.value = cbPhoneEl.value.replace(/[^0-9+]/g, '').trim();
+        var n = (cbNameEl && cbNameEl.value) || (currentLang === 'hi' ? 'उल्लेख नहीं' : 'Not provided');
+        var p = (cbPhoneEl && cbPhoneEl.value) || (currentLang === 'hi' ? 'उल्लेख नहीं' : 'Not provided');
         var t = cbTimeEl ? cbTimeEl.value : 'Evening';
         var msg = (currentLang === 'hi' ? greetHi : greetEn) + " " + APP_CONFIG.name + ",\nCallback Request:\nName: " + n + "\nPhone: " + p + "\nPreferred Time: " + t;
         window.open("https://wa.me/" + APP_CONFIG.phoneDigits + "?text=" + encodeURIComponent(msg), "_blank", "noopener,noreferrer");
@@ -1010,11 +1043,10 @@
         if (vcPreviewWrap) vcPreviewWrap.style.display = 'none';
         vcardModal.style.display = 'flex';
         document.body.classList.add('modal-lock');
+        vcOpenState = true;
+        try { history.pushState({ vcModal: true }, ''); } catch (e) {}
       });
-      if (vcClose && vcardModal) vcClose.addEventListener('click', function () {
-        vcardModal.style.display = 'none';
-        document.body.classList.remove('modal-lock');
-      });
+      if (vcClose && vcardModal) vcClose.addEventListener('click', function () { closeVcModal(false); });
 
       function roundRectPath(ctx, x, y, w, h, r) {
         ctx.beginPath();
@@ -1201,15 +1233,55 @@
 
       var wakeLock = null;
       var qrExpand = document.getElementById('qr-expand'), qrModal = document.getElementById('qr-modal'), qrClose = document.getElementById('qr-close');
-      if (qrExpand && qrModal) qrExpand.addEventListener('click', async function () {
-        qrModal.style.display = 'flex';
-        document.body.classList.add('modal-lock');
-        try { if ('wakeLock' in navigator) wakeLock = await navigator.wakeLock.request('screen'); } catch (e) {}
-      });
-      if (qrClose && qrModal) qrClose.addEventListener('click', function () {
+      var qrRetryCount = 0;
+      function retryQrLoad() {
+        if (qrRetryCount >= 2 || !qrImgEl) return;
+        qrRetryCount++;
+        setTimeout(function () {
+          if (navigator.onLine) {
+            if (qrFallback) qrFallback.style.display = 'none';
+            qrImgEl.style.display = 'block';
+            qrImgEl.src = qr160 + '&retry=' + qrRetryCount;
+          }
+        }, 1800 * qrRetryCount);
+      }
+      if (qrImgEl) {
+        var origErr = qrImgEl.onerror;
+        qrImgEl.onerror = function () {
+          if (origErr) origErr();
+          retryQrLoad();
+        };
+      }
+      var qrOpenState = false, vcOpenState = false;
+      function closeQrModal(fromPop) {
+        if (!qrModal || !qrOpenState) return;
         qrModal.style.display = 'none';
         document.body.classList.remove('modal-lock');
+        qrOpenState = false;
         try { if (wakeLock) { wakeLock.release(); wakeLock = null; } } catch (e) {}
+        if (!fromPop && history.state && history.state.qrModal) { try { history.back(); } catch (e) {} }
+      }
+      function closeVcModal(fromPop) {
+        if (!vcardModal || !vcOpenState) return;
+        vcardModal.style.display = 'none';
+        document.body.classList.remove('modal-lock');
+        vcOpenState = false;
+        if (vcGeneratedImg) vcGeneratedImg.removeAttribute('src');
+        if (!fromPop && history.state && history.state.vcModal) { try { history.back(); } catch (e) {} }
+      }
+      if (qrExpand && qrModal) qrExpand.addEventListener('click', async function () {
+        if (qrBigEl && navigator.onLine) qrBigEl.src = qr280;
+        qrModal.style.display = 'flex';
+        document.body.classList.add('modal-lock');
+        qrOpenState = true;
+        try { history.pushState({ qrModal: true }, ''); } catch (e) {}
+        try { if ('wakeLock' in navigator) wakeLock = await navigator.wakeLock.request('screen'); } catch (e) {}
+      });
+      if (qrClose && qrModal) qrClose.addEventListener('click', function () { closeQrModal(false); });
+      window.addEventListener('popstate', function () {
+        if (zoomOpenState) closeZoom(true);
+        if (qrOpenState) closeQrModal(true);
+        if (vcOpenState) closeVcModal(true);
       });
 
       var progressBar = document.getElementById('progress-bar'), topControls = document.getElementById('top-controls'), stickyBar = document.getElementById('sticky-bar'), topBtn = document.getElementById('top-btn'), lastScroll = 0;
@@ -1239,12 +1311,12 @@
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
         try {
           var swCode = [
-            "var C='mohib-profile-v2';",
+            "var C='mohib-profile-v4';",
             "self.addEventListener('install',function(e){e.waitUntil(caches.open(C).then(function(c){return c.addAll(['./','profile.jpg']).catch(function(){});}));self.skipWaiting();});",
             "self.addEventListener('fetch',function(e){if(e.request.method!=='GET')return;e.respondWith(caches.match(e.request).then(function(r){return r||fetch(e.request).then(function(res){if(res&&res.status===200&&res.type==='basic'){var cp=res.clone();caches.open(C).then(function(c){c.put(e.request,cp);});}return res;}).catch(function(){return caches.match('./');});}));});"
           ].join('');
           var swBlob = new Blob([swCode], { type: 'application/javascript' });
-          navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(function () {});
+          navigator.serviceWorker.register(URL.createObjectURL(swBlob), { updateViaCache: 'none' }).then(function (reg) { reg.update().catch(function () {}); }).catch(function () {});
         } catch (e) {}
       }
     })();

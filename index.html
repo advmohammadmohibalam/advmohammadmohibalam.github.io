@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#0b162c" id="meta-theme-color">
+  <meta name="theme-color" content="#14233d" id="meta-theme-color">
   <title>Adv. Mohammad Mohib Alam</title>
 
   <link rel="icon" type="image/png" href="profile.jpg">
@@ -27,10 +27,10 @@
   <script>
     (function () {
       try {
+        localStorage.removeItem('lite_mode');
+        localStorage.removeItem('hc_mode');
         var t = localStorage.getItem('theme');
         if (t === 'dark') document.documentElement.classList.add('boot-dark');
-        if (localStorage.getItem('lite_mode') === '1') document.documentElement.classList.add('boot-lite');
-        if (localStorage.getItem('hc_mode') === '1') document.documentElement.classList.add('boot-hc');
         var fs = localStorage.getItem('font_scale');
         if (fs) document.documentElement.style.setProperty('--font-scale', fs);
       } catch (e) {}
@@ -39,61 +39,29 @@
 
   <style>
     :root {
-      --bg: #f4f5f7;
-      --card: #ffffff;
+      /* Dim / Soft White ("White Roshni" -> Dimmed) */
+      --bg: #eef1f5;
+      --card: #f8f9fb;
       --text: #1e293b;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --navy: #0b162c;
+      --muted: #5b687c;
+      --border: #d8dee8;
+      --navy: #14233d;
       --gold: #c9a227;
       --gold-soft: rgba(201, 162, 39, 0.14);
-      --surface: #f8fafc;
-      --shadow: 0 10px 30px rgba(11, 22, 44, 0.08);
+      --surface: #e6ebf2;
+      --shadow: 0 10px 28px rgba(20, 35, 61, 0.08);
       --font-scale: 1;
     }
     html.boot-dark body, body.dark {
-      --bg: #070d19;
-      --card: #0f1a2e;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --border: #1e2e4a;
-      --navy: #060b14;
-      --surface: #15233d;
-      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-    }
-    html.boot-lite body, body.lite {
-      --bg: #000000;
-      --card: #000000;
-      --text: #ffffff;
-      --muted: #a1a1aa;
-      --border: #27272a;
-      --navy: #000000;
-      --surface: #09090b;
-      --shadow: none;
-    }
-    body.lite * {
-      animation: none !important;
-      transition: none !important;
-    }
-    html.boot-hc body, body.hc {
-      --bg: #ffffff;
-      --card: #ffffff;
-      --text: #000000;
-      --muted: #111827;
-      --border: #000000;
-      --navy: #000000;
-      --gold: #8a6400;
-      --gold-soft: #fff8dc;
-      --surface: #ffffff;
-      --shadow: none;
-    }
-    body.hc .header {
-      background: #000000 !important;
-      color: #ffffff !important;
-      border-bottom: 4px solid #f3d266 !important;
-    }
-    body.hc .ctrl-btn, body.hc .btn, body.hc details.sec-acc {
-      border-width: 2px !important;
+      /* Light Black / Soft Slate Dark */
+      --bg: #121a27;
+      --card: #1a2538;
+      --text: #e6edf7;
+      --muted: #9fb0c8;
+      --border: #2b3b55;
+      --navy: #14233d;
+      --surface: #223047;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -118,7 +86,7 @@
 
     /* Fast Splash */
     #splash {
-      position: fixed; inset: 0; background: #0b162c; z-index: 9999;
+      position: fixed; inset: 0; background: #14233d; z-index: 9999;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       color: #ffffff; transition: opacity 0.4s ease, visibility 0.4s ease;
       cursor: pointer;
@@ -139,7 +107,7 @@
 
     #busy-toast {
       display: none; position: fixed; left: 16px; right: 16px; bottom: 84px; z-index: 920;
-      max-width: 480px; margin: 0 auto; background: #0b162c; color: #fff; border: 1px solid var(--gold);
+      max-width: 480px; margin: 0 auto; background: #14233d; color: #fff; border: 1px solid var(--gold);
       padding: 12px 14px; border-radius: 12px; font-size: 13px; box-shadow: 0 10px 26px rgba(0,0,0,0.35);
       align-items: center; justify-content: space-between; gap: 10px;
     }
@@ -156,7 +124,7 @@
       background-image:
         radial-gradient(circle at 50% 0%, rgba(201,162,39,0.18), transparent 62%),
         repeating-linear-gradient(45deg, rgba(201, 162, 39, 0.04) 0px, rgba(201, 162, 39, 0.04) 1px, transparent 1px, transparent 14px),
-        linear-gradient(160deg, var(--navy) 0%, #152544 100%);
+        linear-gradient(160deg, var(--navy) 0%, #1d3154 100%);
       color: #ffffff; text-align: center; padding: 62px 18px 24px; border-bottom: 3px solid var(--gold);
     }
     .crest-label {
@@ -171,17 +139,14 @@
       transition: background-color 0.25s ease, box-shadow 0.25s ease;
     }
     .top-controls.scrolled {
-      background: rgba(11, 22, 44, 0.95);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+      background: rgba(20, 35, 61, 0.94);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
       backdrop-filter: blur(6px);
     }
     .ctrl-group { display: flex; align-items: center; gap: 4px; }
     .ctrl-btn {
-      background: rgba(255, 255, 255, 0.13); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.24);
-      padding: 5px 8px; border-radius: 18px; font-size: 11px; font-weight: 700; cursor: pointer; backdrop-filter: blur(4px);
-    }
-    .ctrl-btn.active {
-      background: var(--gold); color: #0b162c; border-color: #f3d266;
+      background: rgba(255, 255, 255, 0.14); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 5px 9px; border-radius: 18px; font-size: 11px; font-weight: 700; cursor: pointer; backdrop-filter: blur(4px);
     }
 
     .first-glance {
@@ -262,9 +227,9 @@
     .btn-linkedin { background: #0A66C2; color: #fff; }
     .btn-fb { background: #1877F2; color: #fff; }
     .btn-ig { background: #C13584; color: #fff; }
-    .btn-email { background: #0b162c; color: #fff; border: 1px solid rgba(255,255,255,0.12); }
+    .btn-email { background: #14233d; color: #fff; border: 1px solid rgba(255,255,255,0.12); }
     .btn-share, .btn-pdf, .btn-clear { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
-    .btn-vcard { background: var(--gold); color: #0b162c; }
+    .btn-vcard { background: var(--gold); color: #14233d; }
 
     .tool-box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
     .tool-box label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; color: var(--muted); }
@@ -296,28 +261,28 @@
     .apk-section p { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
     .btn-apk {
       display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 12px 24px;
-      background: linear-gradient(135deg, #0b162c 0%, #1e3a8a 100%); color: #fff; text-decoration: none;
+      background: linear-gradient(135deg, #14233d 0%, #244375 100%); color: #fff; text-decoration: none;
       border-radius: 10px; font-size: 14px; font-weight: 600; border: 1px solid rgba(201,162,39,0.45);
     }
 
     .qr-section { display: none; }
-    .qr-static-wrap { display: inline-block; padding: 12px; background: #fff; border: 2px solid var(--gold); border-radius: 14px; margin-top: 6px; pointer-events: none; user-select: none; }
+    .qr-static-wrap { display: inline-block; padding: 12px; background: #f8f9fb; border: 2px solid var(--gold); border-radius: 14px; margin-top: 6px; pointer-events: none; user-select: none; }
     .qr-static-wrap img { display: block; border-radius: 6px; }
     .qr-url { margin-top: 8px; font-size: 12px; color: var(--muted); font-weight: 600; }
     .qr-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     .qr-expand-btn { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; cursor: pointer; }
 
-    #qr-modal { display: none; position: fixed; inset: 0; background: #0b162c; z-index: 9700; flex-direction: column; align-items: center; justify-content: center; padding: 20px; color: #fff; text-align: center; }
-    #qr-modal .qr-big-wrap { background: #fff; padding: 16px; border-radius: 18px; border: 3px solid var(--gold); margin-bottom: 14px; pointer-events: none; }
+    #qr-modal { display: none; position: fixed; inset: 0; background: #14233d; z-index: 9700; flex-direction: column; align-items: center; justify-content: center; padding: 20px; color: #fff; text-align: center; }
+    #qr-modal .qr-big-wrap { background: #f8f9fb; padding: 16px; border-radius: 18px; border: 3px solid var(--gold); margin-bottom: 14px; pointer-events: none; }
     #qr-modal img { display: block; width: min(76vw, 280px); height: min(76vw, 280px); }
-    #qr-close { margin-top: 16px; padding: 10px 26px; border-radius: 24px; background: var(--gold); color: #0b162c; font-weight: 700; border: none; cursor: pointer; }
+    #qr-close { margin-top: 16px; padding: 10px 26px; border-radius: 24px; background: var(--gold); color: #14233d; font-weight: 700; border: none; cursor: pointer; }
 
     /* Front + Back Digital Visiting Card Modal */
-    #vcard-modal { display: none; position: fixed; inset: 0; background: rgba(7,13,25,0.88); backdrop-filter: blur(4px); z-index: 9600; align-items: center; justify-content: center; padding: 14px; overflow-y: auto; }
+    #vcard-modal { display: none; position: fixed; inset: 0; background: rgba(18,26,39,0.88); backdrop-filter: blur(4px); z-index: 9600; align-items: center; justify-content: center; padding: 14px; overflow-y: auto; }
     .vcard-sheet { width: 100%; max-width: 440px; background: var(--card); border: 1px solid var(--gold); border-radius: 16px; padding: 16px; margin: auto; }
     .vc-side-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--gold); font-weight: 700; margin: 4px 0 6px; text-align: center; }
     .visiting-card-preview {
-      background: linear-gradient(155deg, #0b162c, #152544);
+      background: linear-gradient(155deg, #14233d, #1f355c);
       color: #f8fafc;
       border: 1.5px solid var(--gold);
       border-radius: 14px;
@@ -327,7 +292,7 @@
     .vc-top { border-bottom: 1px solid rgba(201,162,39,0.4); padding-bottom: 10px; margin-bottom: 10px; }
     .vc-name { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 700; color: #ffffff; white-space: nowrap; }
     .vc-deg { font-size: 12px; color: #f3d266; font-weight: 600; }
-    .vc-bottom-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+    .vc-bottom-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .vc-photo-box {
       width: 78px; height: 78px; border-radius: 14px;
       border: 1.5px solid var(--gold); background: #000;
@@ -337,14 +302,14 @@
     }
     .vc-photo-box img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
     .vc-matters { font-size: 12.5px; color: #e2e8f0; margin-bottom: 8px; }
-    .vc-meta { font-size: 12px; color: #cbd5e1; line-height: 1.55; flex: 1; min-width: 0; }
+    .vc-meta { font-size: 12px; color: #cbd5e1; line-height: 1.6; flex: 1; min-width: 0; }
     .vc-back {
       text-align: center;
       padding: 16px 14px;
     }
     .vc-qr-box {
       display: inline-block;
-      background: #fff;
+      background: #f8f9fb;
       padding: 8px;
       border-radius: 10px;
       border: 2px solid var(--gold);
@@ -371,17 +336,17 @@
     .sticky-bar.hidden { transform: translateY(105%); }
     .sticky-bar a { text-decoration: none; color: var(--text); font-size: 12px; font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 2px; }
 
-    #bci-modal { position: fixed; inset: 0; background: rgba(7,13,25,0.78); backdrop-filter: blur(4px); z-index: 9500; display: none; align-items: center; justify-content: center; padding: 20px; }
+    #bci-modal { position: fixed; inset: 0; background: rgba(18,26,39,0.82); backdrop-filter: blur(4px); z-index: 9500; display: none; align-items: center; justify-content: center; padding: 20px; }
     .modal-card { background: var(--card); color: var(--text); max-width: 480px; width: 100%; border-radius: 16px; padding: 22px 18px; border: 1px solid var(--gold); }
     .modal-card h3 { font-family: 'Playfair Display', serif; font-size: 19px; margin-bottom: 10px; }
     .modal-card p { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
-    .modal-btn { width: 100%; padding: 12px; background: #0b162c; color: #fff; border: 1px solid var(--gold); border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .modal-btn { width: 100%; padding: 12px; background: #14233d; color: #fff; border: 1px solid var(--gold); border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; }
 
     @media print {
       body { background: #fff; padding: 0; color: #000; }
       #splash, #bci-modal, #qr-modal, #offline-banner, #busy-toast, #progress-bar, .top-controls, .sticky-bar, #top-btn, #apk-box, .qr-section, .buttons, .tools-hide-print, .vc-actions, #vc-status, #vc-preview-wrap { display: none !important; }
       .container { box-shadow: none; border: 1px solid #cbd5e1; max-width: 100%; border-radius: 0; }
-      .header { background: #0b162c !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 22px 16px; }
+      .header { background: #14233d !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 22px 16px; }
       details.sec-acc { border: 1px solid #cbd5e1; }
     }
   </style>
@@ -465,14 +430,10 @@
   <div id="top-controls" class="top-controls">
     <div class="ctrl-group">
       <button id="lang-btn" type="button" class="ctrl-btn">&#127760; हिंदी</button>
-      <button id="speak-btn" type="button" class="ctrl-btn" aria-label="Read Aloud">&#128266; Listen</button>
     </div>
     <div class="ctrl-group">
       <button id="font-dec" type="button" class="ctrl-btn">A-</button>
       <button id="font-inc" type="button" class="ctrl-btn">A+</button>
-      <button id="hc-btn" type="button" class="ctrl-btn" title="High-Contrast Mode">HC</button>
-      <button id="theme-btn" type="button" class="ctrl-btn" title="Dark Mode">&#127769;</button>
-      <button id="lite-btn" type="button" class="ctrl-btn" title="Lite OLED Mode">&#9889;</button>
     </div>
   </div>
 
@@ -663,9 +624,21 @@
   <script>
     (function () {
       var root = document.documentElement;
-      if (root.classList.contains('boot-dark')) document.body.classList.add('dark');
-      if (root.classList.contains('boot-lite')) document.body.classList.add('lite');
-      if (root.classList.contains('boot-hc')) document.body.classList.add('hc');
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      function syncThemeFromSystem() {
+        var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.body.classList.toggle('dark', dark);
+        try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+        var metaTheme = document.getElementById('meta-theme-color');
+        if (metaTheme) metaTheme.setAttribute('content', dark ? '#121a27' : '#14233d');
+      }
+      if (root.classList.contains('boot-dark') || prefersDark) document.body.classList.add('dark');
+      syncThemeFromSystem();
+      if (window.matchMedia) {
+        var mq = window.matchMedia('(prefers-color-scheme: dark)');
+        if (mq.addEventListener) mq.addEventListener('change', syncThemeFromSystem);
+        else if (mq.addListener) mq.addListener(syncThemeFromSystem);
+      }
 
       var splash = document.getElementById('splash');
       function hideSplash() { if (splash) splash.classList.add('hide'); }
@@ -718,39 +691,6 @@
       if (modal && !localStorage.getItem('bci_agreed_v1')) modal.style.display = 'flex';
       if (agreeBtn) agreeBtn.addEventListener('click', function () { localStorage.setItem('bci_agreed_v1', '1'); modal.style.display = 'none'; });
 
-      var themeBtn = document.getElementById('theme-btn'), liteBtn = document.getElementById('lite-btn'), hcBtn = document.getElementById('hc-btn'), metaTheme = document.getElementById('meta-theme-color');
-      function syncModeUI() {
-        var isDark = document.body.classList.contains('dark');
-        var isLite = document.body.classList.contains('lite');
-        var isHC = document.body.classList.contains('hc');
-        if (themeBtn) themeBtn.innerHTML = isDark ? '&#9728;&#65039;' : '&#127769;';
-        if (liteBtn) liteBtn.classList.toggle('active', isLite);
-        if (hcBtn) hcBtn.classList.toggle('active', isHC);
-        if (metaTheme) metaTheme.setAttribute('content', isHC || isLite ? '#000000' : (isDark ? '#060b14' : '#0b162c'));
-      }
-      syncModeUI();
-      if (themeBtn) themeBtn.addEventListener('click', function () {
-        document.body.classList.remove('lite', 'hc');
-        localStorage.setItem('lite_mode', '0'); localStorage.setItem('hc_mode', '0');
-        var next = !document.body.classList.contains('dark');
-        document.body.classList.toggle('dark', next);
-        localStorage.setItem('theme', next ? 'dark' : 'light');
-        syncModeUI();
-      });
-      if (liteBtn) liteBtn.addEventListener('click', function () {
-        document.body.classList.remove('hc'); localStorage.setItem('hc_mode', '0');
-        var on = document.body.classList.toggle('lite');
-        localStorage.setItem('lite_mode', on ? '1' : '0');
-        syncModeUI();
-      });
-      if (hcBtn) hcBtn.addEventListener('click', function () {
-        document.body.classList.remove('dark', 'lite');
-        localStorage.setItem('theme', 'light'); localStorage.setItem('lite_mode', '0');
-        var on = document.body.classList.toggle('hc');
-        localStorage.setItem('hc_mode', on ? '1' : '0');
-        syncModeUI();
-      });
-
       var langBtn = document.getElementById('lang-btn'), currentLang = localStorage.getItem('site_lang') || 'en';
       function applyLang(lang) {
         currentLang = lang; localStorage.setItem('site_lang', lang);
@@ -760,20 +700,6 @@
       }
       applyLang(currentLang);
       if (langBtn) langBtn.addEventListener('click', function () { applyLang(currentLang === 'en' ? 'hi' : 'en'); });
-
-      var speakBtn = document.getElementById('speak-btn');
-      if (speakBtn) {
-        speakBtn.addEventListener('click', function () {
-          if (!('speechSynthesis' in window)) return;
-          window.speechSynthesis.cancel();
-          var text = currentLang === 'hi'
-            ? "एडवोकेट मोहम्मद मोहिब आलम, ज़िला एवं सत्र न्यायालय, वाराणसी। एनरोलमेंट नंबर UP 44367/26।"
-            : "Advocate Mohammad Mohib Alam, District and Sessions Court, Varanasi. Enrolment Number UP 44367/26.";
-          var utter = new SpeechSynthesisUtterance(text);
-          utter.lang = currentLang === 'hi' ? 'hi-IN' : 'en-IN';
-          window.speechSynthesis.speak(utter);
-        });
-      }
 
       var fontScale = parseFloat(localStorage.getItem('font_scale') || '1');
       var fDec = document.getElementById('font-dec'), fInc = document.getElementById('font-inc');
@@ -842,7 +768,7 @@
         document.body.removeChild(a);
       });
 
-      // Visiting Card Modal + WebView-Safe PNG Save (with profile.jpg in lower-right)
+      // Visiting Card Modal + WebView-Safe PNG Save (aligned vertically with text details)
       var pdfBtn = document.getElementById('pdf-btn');
       var vcardModal = document.getElementById('vcard-modal');
       var vcClose = document.getElementById('vc-close');
@@ -881,13 +807,13 @@
         canvas.width = W; canvas.height = H;
         var ctx = canvas.getContext('2d');
 
-        ctx.fillStyle = '#070d19';
+        ctx.fillStyle = '#121a27';
         ctx.fillRect(0, 0, W, H);
 
         function drawCardBox(y, h) {
           var grad = ctx.createLinearGradient(60, y, W - 60, y + h);
-          grad.addColorStop(0, '#0b162c');
-          grad.addColorStop(1, '#152544');
+          grad.addColorStop(0, '#14233d');
+          grad.addColorStop(1, '#1f355c');
           roundRectPath(ctx, 60, y, W - 120, h, 34);
           ctx.fillStyle = grad;
           ctx.fill();
@@ -897,16 +823,13 @@
         }
 
         function drawFrontAndBack(qrImg, photoImg) {
-          // Front Label
           ctx.fillStyle = '#f3d266';
           ctx.font = 'bold 24px sans-serif';
           ctx.textAlign = 'center';
           ctx.fillText('FRONT SIDE', W / 2, 54);
 
-          // Front Card
           drawCardBox(76, 520);
 
-          // Name in single line (top)
           ctx.textAlign = 'left';
           ctx.fillStyle = '#ffffff';
           ctx.font = 'bold 46px serif';
@@ -930,10 +853,9 @@
           ctx.fillText('Email: advmohib1207@gmail.com', 105, 444);
           ctx.fillText('Court: District & Sessions Court, Varanasi', 105, 496);
 
-          // Lower-right profile.jpg box
-          var bx = W - 295, by = 374, bw = 190, bh = 190;
+          var bx = W - 277, by = 344, bw = 172, bh = 172;
           ctx.save();
-          roundRectPath(ctx, bx, by, bw, bh, 26);
+          roundRectPath(ctx, bx, by, bw, bh, 24);
           ctx.fillStyle = '#000000';
           ctx.fill();
           ctx.lineWidth = 4;
@@ -950,18 +872,16 @@
           }
           ctx.restore();
 
-          // Back Label
           ctx.fillStyle = '#f3d266';
           ctx.font = 'bold 24px sans-serif';
           ctx.textAlign = 'center';
           ctx.fillText('BACK SIDE  •  SCAN QR CODE', W / 2, 650);
 
-          // Back Card
           drawCardBox(672, 540);
 
           if (qrImg) {
             roundRectPath(ctx, (W - 320) / 2, 725, 320, 320, 22);
-            ctx.fillStyle = '#ffffff';
+            ctx.fillStyle = '#f8f9fb';
             ctx.fill();
             ctx.lineWidth = 5;
             ctx.strokeStyle = '#c9a227';

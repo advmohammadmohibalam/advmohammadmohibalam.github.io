@@ -496,28 +496,20 @@
     <div id="qr-modal-url" style="font-size:13px;color:#cbd5e1;"></div>
     <button id="qr-close" type="button" data-en="Close" data-hi="बंद करें">Close</button>
   </div>
-
-  <!-- Front + Back Digital Visiting Card Modal -->
-  <div id="vcard-modal" role="dialog" aria-modal="true" aria-label="Digital Visiting Card">
+  <!-- Direct Visiting Card Image Preview Modal -->
+  <div id="vcard-modal" role="dialog" aria-modal="true" aria-label="Visiting Card Image">
     <div class="vcard-sheet">
-      <div class="vc-side-label" data-en="Front Side" data-hi="आगे का हिस्सा">Front Side</div>
-      <div class="visiting-card-preview">
-        <div class="vc-top">
-          <div class="vc-name">Advocate Mohammad Mohib Alam</div>
-          <div class="vc-deg" id="vc-deg-text">BA. LL.B. &bull; UP44367/26</div>
-        </div>
-        <div class="vc-mid-row">
-          <div class="vc-meta">
-            <div class="vc-matters">Civil / Criminal / Revenue Matters</div>
-            <div><strong data-en="Phone:" data-hi="फ़ोन:">Phone:</strong> <span id="vc-phone-text"></span></div>
-            <div><strong data-en="Email:" data-hi="ईमेल:">Email:</strong> <span id="vc-email-text"></span></div>
-            <div><strong data-en="Court:" data-hi="न्यायालय:">Court:</strong> <span data-en="District &amp; Sessions Court, Varanasi" data-hi="ज़िला एवं सत्र न्यायालय, वाराणसी">District &amp; Sessions Court, Varanasi</span></div>
-          </div>
-          <div class="vc-photo-box">
-            <img src="profile.jpg" alt="Adv. Mohammad Mohib Alam" onerror="this.style.display='none';this.parentNode.innerHTML='&#9878;';">
-          </div>
-        </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <span style="font-family:'Playfair Display',serif;color:#f3d266;font-size:15px;font-weight:700;" data-en="Visiting Card" data-hi="विजिटिंग कार्ड">Visiting Card</span>
+        <button id="vc-close" type="button" class="btn btn-email" style="flex:0 0 auto;padding:6px 14px;" data-en="Close" data-hi="बंद करें">Close</button>
       </div>
+      <div id="vc-preview-wrap" style="display:block;margin-top:0;">
+        <img id="vc-generated-img" alt="Visiting Card">
+      </div>
+      <div id="vc-status" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
 
       <div class="vc-side-label" data-en="Back Side • Scan QR Code" data-hi="पीछे का हिस्सा • QR स्कैन करें">Back Side &bull; Scan QR Code</div>
       <div class="visiting-card-preview vc-back">
@@ -1053,24 +1045,16 @@
         img.src = qr280;
       });
 
-      /* === VISITING CARD MODAL + PNG SAVE === */
+      /* === DIRECT VISITING CARD DOWNLOAD & OPEN === */
       var pdfBtn = document.getElementById('pdf-btn');
       var vcardModal = document.getElementById('vcard-modal');
       var vcClose = document.getElementById('vc-close');
-      var vcDownload = document.getElementById('vc-download');
       var vcStatus = document.getElementById('vc-status');
       var vcPreviewWrap = document.getElementById('vc-preview-wrap');
       var vcGeneratedImg = document.getElementById('vc-generated-img');
 
-      if (pdfBtn && vcardModal) pdfBtn.addEventListener('click', function () {
-        if (vcStatus) vcStatus.textContent = '';
-        if (vcPreviewWrap) vcPreviewWrap.style.display = 'none';
-        vcardModal.style.display = 'flex';
-        document.body.classList.add('modal-lock');
-        vcOpenState = true;
-        try { history.pushState({ vcModal: true }, ''); } catch (e) {}
-      });
       if (vcClose && vcardModal) vcClose.addEventListener('click', function () { closeVcModal(false); });
+      if (vcardModal) vcardModal.addEventListener('click', function (e) { if (e.target === vcardModal) closeVcModal(false); });
 
       function roundRectPath(ctx, x, y, w, h, r) {
         ctx.beginPath();
@@ -1086,13 +1070,18 @@
         ctx.closePath();
       }
 
-      function generateVisitingCardPNG() {
-        if (vcStatus) vcStatus.textContent = currentLang === 'hi' ? 'इमेज तैयार हो रही है...' : 'Preparing image...';
+      function downloadAndOpenVisitingCard() {
+        if (vcardModal) {
+          vcardModal.style.display = 'flex';
+          document.body.classList.add('modal-lock');
+          vcOpenState = true;
+          try { history.pushState({ vcModal: true }, ''); } catch (e) {}
+        }
+        if (vcStatus) vcStatus.textContent = currentLang === 'hi' ? 'डाउनलोड हो रहा है...' : 'Downloading...';
         var W = 1080, H = 1280;
         var canvas = document.createElement('canvas');
         canvas.width = W; canvas.height = H;
         var ctx = canvas.getContext('2d');
-
         ctx.fillStyle = '#121a27';
         ctx.fillRect(0, 0, W, H);
 
@@ -1113,7 +1102,6 @@
           ctx.font = 'bold 24px sans-serif';
           ctx.textAlign = 'center';
           ctx.fillText('FRONT SIDE', W / 2, 54);
-
           drawCardBox(76, 520);
 
           ctx.textAlign = 'left';
@@ -1139,7 +1127,6 @@
           ctx.fillText('Email: ' + APP_CONFIG.email, 105, 444);
           ctx.fillText('Court: ' + APP_CONFIG.courtEn, 105, 496);
 
-          // Photo aligned right next to Civil / Criminal / Revenue Matters
           var bx = W - 295, by = 308, bw = 190, bh = 190;
           ctx.save();
           roundRectPath(ctx, bx, by, bw, bh, 24);
@@ -1163,7 +1150,6 @@
           ctx.font = 'bold 24px sans-serif';
           ctx.textAlign = 'center';
           ctx.fillText('BACK SIDE  •  SCAN QR CODE', W / 2, 650);
-
           drawCardBox(672, 540);
 
           if (qrImg) {
@@ -1183,38 +1169,27 @@
           ctx.font = '24px sans-serif';
           ctx.fillText(APP_CONFIG.websiteLabel, W / 2, 1152);
 
+          var dataUrl = '';
           try {
-            if (vcGeneratedImg) vcGeneratedImg.src = canvas.toDataURL('image/png');
+            dataUrl = canvas.toDataURL('image/png');
+            if (vcGeneratedImg) vcGeneratedImg.src = dataUrl;
             if (vcPreviewWrap) vcPreviewWrap.style.display = 'block';
           } catch (e) {}
 
           canvas.toBlob(function (blob) {
-            if (!blob) {
-              if (vcStatus) vcStatus.textContent = currentLang === 'hi' ? 'गैलरी में सेव करने के लिए नीचे इमेज पर देर तक दबाएं।' : 'Long-press the card image below to save to Gallery.';
-              return;
+            if (blob) {
+              try {
+                var objUrl = URL.createObjectURL(blob);
+                var a = document.createElement('a');
+                a.href = objUrl;
+                a.download = 'Adv_Mohammad_Mohib_Alam_Visiting_Card.png';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(function () { URL.revokeObjectURL(objUrl); }, 5000);
+              } catch (e) {}
             }
-            var file = new File([blob], 'Adv_Mohammad_Mohib_Alam_Visiting_Card.png', { type: 'image/png' });
-            if (navigator.canShare && navigator.canShare({ files: [file] })) {
-              navigator.share({ files: [file], title: APP_CONFIG.name + ' Visiting Card' })
-                .then(function () {
-                  if (vcStatus) vcStatus.textContent = currentLang === 'hi' ? 'शेयर / सेव विकल्प खुल गया।' : 'Shared / Save option opened.';
-                })
-                .catch(function () {
-                  if (vcStatus) vcStatus.textContent = currentLang === 'hi' ? 'गैलरी में सेव करने के लिए नीचे इमेज पर देर तक दबाएं।' : 'Long-press the image below to save to Gallery.';
-                });
-              return;
-            }
-            try {
-              var objUrl = URL.createObjectURL(blob);
-              var a = document.createElement('a');
-              a.href = objUrl;
-              a.download = 'Adv_Mohammad_Mohib_Alam_Visiting_Card.png';
-              document.body.appendChild(a);
-              a.click();
-              document.body.removeChild(a);
-              setTimeout(function () { URL.revokeObjectURL(objUrl); }, 4000);
-            } catch (e) {}
-            if (vcStatus) vcStatus.textContent = currentLang === 'hi' ? 'अगर गैलरी में न आए तो नीचे इमेज पर देर तक दबाकर सेव करें।' : 'If not in Gallery, long-press the card image below to Save.';
+            if (vcStatus) vcStatus.textContent = currentLang === 'hi' ? 'डाउनलोड शुरू हो गया — इमेज खुली है।' : 'Download started — image opened.';
           }, 'image/png');
         }
 
@@ -1223,7 +1198,6 @@
           loaded++;
           if (loaded === 2) drawFrontAndBack(qrImg, photoImg);
         }
-
         var qr = new Image();
         qr.crossOrigin = 'anonymous';
         qr.onload = function () { qrImg = qr; checkDone(); };
@@ -1237,7 +1211,9 @@
         ph.src = APP_CONFIG.photoPath;
       }
 
-      if (vcDownload) vcDownload.addEventListener('click', generateVisitingCardPNG);
+      if (pdfBtn) pdfBtn.addEventListener('click', downloadAndOpenVisitingCard);
+
+
 
       var shareBtn = document.getElementById('share-btn');
       if (shareBtn) shareBtn.addEventListener('click', function () {
@@ -1368,29 +1344,6 @@
         showToast(currentLang === 'hi' ? 'प्रिंट/PDF दृश्य पूर्ण' : 'Print/PDF view restored');
       });
 
-      // 2. Visiting Card language & 21. layout toggles + 3. Direct Share + 4. QR-Only
-      var vcLangToggle = document.getElementById('vc-lang-toggle');
-      var vcAspectToggle = document.getElementById('vc-aspect-toggle');
-      var vcCardLang = 'en';
-      var vcCardWide = false;
-      if (vcLangToggle) vcLangToggle.addEventListener('click', function () {
-        vcCardLang = vcCardLang === 'en' ? 'hi' : 'en';
-        vcLangToggle.textContent = vcCardLang === 'hi' ? 'Card: HI (हिंदी)' : 'Card: EN (English)';
-        var degEl = document.getElementById('vc-deg-text');
-        if (degEl) degEl.textContent = vcCardLang === 'hi' ? 'बी.ए. एलएल.बी. • ' + APP_CONFIG.enrolment : 'BA. LL.B. • ' + APP_CONFIG.enrolment;
-      });
-      if (vcAspectToggle) vcAspectToggle.addEventListener('click', function () {
-        vcCardWide = !vcCardWide;
-        vcAspectToggle.textContent = vcCardWide ? 'Layout: Side-by-Side' : 'Layout: Stacked';
-      });
-      var vcShareImg = document.getElementById('vc-share-img');
-      if (vcShareImg) vcShareImg.addEventListener('click', function () {
-        generateVisitingCardPNG();
-      });
-      var vcQrOnly = document.getElementById('vc-qr-only');
-      if (vcQrOnly) vcQrOnly.addEventListener('click', function () {
-        if (qrExpand) qrExpand.click();
-      });
 
       var offB = document.getElementById('offline-banner');
       function updOn() {
@@ -1407,7 +1360,7 @@
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
         try {
           var swCode = [
-            "var C='mohib-profile-v15';",
+            "var C='mohib-profile-v16';",
             "self.addEventListener('install',function(e){e.waitUntil(caches.open(C).then(function(c){return c.addAll(['./','profile.jpg']).catch(function(){});}));self.skipWaiting();});",
             "self.addEventListener('fetch',function(e){if(e.request.method!=='GET')return;e.respondWith(caches.match(e.request).then(function(r){return r||fetch(e.request).then(function(res){if(res&&res.status===200&&res.type==='basic'){var cp=res.clone();caches.open(C).then(function(c){c.put(e.request,cp);});}return res;}).catch(function(){return caches.match('./');});}));});"
           ].join('');
